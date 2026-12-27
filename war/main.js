@@ -1363,7 +1363,7 @@ function create_options_dlg()
     })
 
     add_option_select(g_opt_dlg, "Memory Panel Width:", "mem_width", [256, 128, 64, 32, 16], change_board_width)
-    const autoSave = add_option_select(g_opt_dlg, "Auto-save:", "auto_save", ["Never auto-save", "Always auto-save", "Forget after 15 min"], changed_auto_save, 2)
+    const autoSave = add_option_select(g_opt_dlg, "Auto-save:", "auto_save", ["Never auto-save", "Always auto-save", "Forget after 15 min"], changed_auto_save, 1)
     autoSave.sel.classList.add('opt_auto_save_sel')
     add_auto_save_warning(g_opt_dlg, autoSave.sel)
     add_option_checkbox(g_opt_dlg, "Alternate opcode color", "opcode_alt_col", changed_alt_opcode_color)
