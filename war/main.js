@@ -450,14 +450,21 @@ function arrayRemove(arr, value) {
 // The add functions below are also called while loading saved state, so only the button handlers save.
 function triggerAddPlayer()
 {
-    addPlayersPanel()
-    js_save_state()
+    selectNewWarrior(addPlayersPanel())
 }
 
 function triggerAddZombie()
 {
-    addZombieCode()
-    js_save_state()
+    selectNewWarrior(addZombieCode())
+}
+
+function selectNewWarrior(label)
+{
+    if (label === undefined)
+        return // nothing was added
+    const btn = document.getElementById("sel_code_w1_" + label)
+    btn.click() // this also saves
+    btn.parentElement.scrollIntoView({block:"nearest", inline:"nearest"})
 }
 
 function addPlayersPanel() {
@@ -466,7 +473,7 @@ function addPlayersPanel() {
     if (g_usedLetters.length >= 20)
         return; // max players
 
-    addPlayerPanel_as("Player " + g_nextLetter, false)
+    return addPlayerPanel_as("Player " + g_nextLetter, false)
 }
 
 function addPlayerPanel_as(name, wtype)
@@ -634,7 +641,7 @@ var g_nextZombNum = 1
 function addZombieCode(force=false) {
     if (!force && addZombieBtn.getAttribute("disabled") == "true")
         return;
-    addZombieCode_as("Zombie " + g_nextZombNum)
+    return addZombieCode_as("Zombie " + g_nextZombNum)
 }
 
 function addZombieCode_as(name) {
