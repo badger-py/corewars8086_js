@@ -3,7 +3,7 @@ var __gwtModuleFunction = $wnd.codewars_js;
 var $sendStats = __gwtModuleFunction.__sendStats;
 $sendStats('moduleStartup', 'moduleEvalStart');
 var $gwt_version = "2.13.1";
-var $strongName = 'E1DF11A2FFD41A51F7577C4882F88893';
+var $strongName = 'CF01B9DA872E6E97F66931FF6E910CBB';
 var $gwt = {};
 var $doc = $wnd.document;
 var $moduleName, $moduleBase;
@@ -5852,6 +5852,8 @@ defineProperties($calcGridStep, {'name':{'value':'il.co.codeguru.corewars8086.gu
 function $canvasSizeChanged(this$static, w, h){
   this$static.CANVAS_HEIGHT = h;
   this$static.CANVAS_WIDTH = w;
+  this$static.m_dpr = $wnd.devicePixelRatio || 1;
+  this$static.ctx.setTransform(this$static.m_dpr, 0, 0, this$static.m_dpr, 0, 0);
   this$static.VIS_WIDTH_PX = this$static.CANVAS_WIDTH - 45 - 20;
   this$static.VIS_HEIGHT_PX = this$static.CANVAS_HEIGHT - 20 - 45;
   this$static.VIS_WIDTH = this$static.VIS_WIDTH_PX / this$static.DOT_SIZE | 0;
@@ -5871,7 +5873,7 @@ function $clear(this$static){
     this$static._data[i] = -1;
     this$static._flags[i] = 0;
   }
-  this$static.ctx.setTransform(1, 0, 0, 1, 0, 0);
+  this$static.ctx.setTransform(this$static.m_dpr, 0, 0, this$static.m_dpr, 0, 0);
   $wnd.js_resetZoom();
 }
 
@@ -5939,6 +5941,15 @@ function $exportMethods(this$static){
 
 $exportMethods.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$exportMethods';
 defineProperties($exportMethods, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$exportMethods'}});
+function $fillCell(this$static, x_0, y_0){
+  var left, origin_0, origin0, origin1, origin2, top_0;
+  left = (origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale);
+  top_0 = (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale);
+  this$static.ctx.fillRect(left, top_0, (origin2 = this$static.m_zrX + 45 , ($snapToPixel(this$static, (x_0 + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin2) - origin2) / this$static.m_zrHscale - left), (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y_0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale - top_0));
+}
+
+$fillCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillCell';
+defineProperties($fillCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillCell'}});
 function $initStartWar(this$static, war){
   var addr, x_0, y_0;
   this$static.m_mem = war.m_core;
@@ -6096,7 +6107,7 @@ function $moveCursor(this$static, dx, dy){
 $moveCursor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$moveCursor';
 defineProperties($moveCursor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$moveCursor'}});
 function $paint(this$static){
-  var barHeight, col, frameHeight, frameWidth, rx, ry, scaledDot, step, textVisible, x_0, x0, xcoord, y_0, y0, ycoord;
+  var barHeight, col, frameHeight, frameWidth, frameX, frameY, pixel, rx, ry, scaledDot, step, textVisible, x_0, x0, xcoord, y_0, y0, ycoord;
   this$static.m_marginColor = themeColor('--map-margin');
   this$static.m_fieldColor = themeColor('--map-field');
   this$static.m_gridColor = themeColor('--map-grid');
@@ -6104,7 +6115,7 @@ function $paint(this$static){
   this$static.m_labelColor = themeColor('--map-label');
   this$static.m_gridStep = $calcGridStep(this$static);
   this$static.ctx.fillStyle = this$static.m_marginColor;
-  this$static.ctx.fillRect(0, 0, this$static.CANVAS_WIDTH, this$static.CANVAS_HEIGHT);
+  this$static.ctx.fillRect(0, 0, this$static.CANVAS_WIDTH + 1, this$static.CANVAS_HEIGHT + 1);
   $saveAndEnter(this$static);
   this$static.ctx.fillStyle = this$static.m_fieldColor;
   this$static.ctx.fillRect(0, 0, this$static.BOARD_WIDTH_PX, this$static.BOARD_HEIGHT_PX);
@@ -6121,13 +6132,16 @@ function $paint(this$static){
   this$static.ctx.restore();
   this$static.ctx.save();
   this$static.ctx.fillStyle = this$static.m_marginColor;
-  this$static.ctx.fillRect(0, 0, 45, this$static.CANVAS_HEIGHT);
-  this$static.ctx.fillRect(0, this$static.CANVAS_HEIGHT - 45, this$static.CANVAS_WIDTH, 45);
+  this$static.ctx.fillRect(0, 0, 45, this$static.CANVAS_HEIGHT + 1);
+  this$static.ctx.fillRect(0, this$static.CANVAS_HEIGHT - 45, this$static.CANVAS_WIDTH + 1, 46);
   frameWidth = $wnd.Math.min(this$static.VIS_WIDTH_PX, this$static.BOARD_WIDTH_PX * this$static.m_zrHscale);
   frameHeight = $wnd.Math.min(this$static.VIS_HEIGHT_PX, this$static.BOARD_HEIGHT_PX * this$static.m_zrVscale);
   this$static.ctx.strokeStyle = this$static.m_borderColor;
-  this$static.ctx.lineWidth = 1;
-  this$static.ctx.strokeRect(44.5, 19.5, $wnd.Math.ceil(frameWidth) + 1, $wnd.Math.ceil(frameHeight) + 1);
+  pixel = 1 / this$static.m_dpr;
+  frameX = $wnd.Math.floor(45 * this$static.m_dpr + 0.5) / this$static.m_dpr - pixel / 2;
+  frameY = $wnd.Math.floor(20 * this$static.m_dpr + 0.5) / this$static.m_dpr - pixel / 2;
+  this$static.ctx.lineWidth = pixel;
+  this$static.ctx.strokeRect(frameX, frameY, $wnd.Math.floor(frameWidth * this$static.m_dpr + 0.5) / this$static.m_dpr + pixel, $wnd.Math.floor(frameHeight * this$static.m_dpr + 0.5) / this$static.m_dpr + pixel);
   this$static.ctx.font = '12px monospace';
   this$static.ctx.textBaseline = 'middle';
   step = this$static.m_gridStep;
@@ -6140,7 +6154,7 @@ function $paint(this$static){
     if (ycoord + scaledDot < 20 || ycoord > this$static.CANVAS_HEIGHT - 45)
       continue;
     this$static.ctx.fillText(hex4(ry * this$static.BOARD_WIDTH), 6, ycoord + scaledDot / 2);
-    this$static.ctx.fillRect(39, ycoord + scaledDot / 2 - 0.5, 5, 1);
+    this$static.ctx.fillRect(39, $wnd.Math.floor((ycoord + scaledDot / 2 - 0.5) * this$static.m_dpr + 0.5) / this$static.m_dpr, 5, $wnd.Math.floor(this$static.m_dpr + 0.5) / this$static.m_dpr);
   }
   this$static.ctx.restore();
   this$static.ctx.save();
@@ -6155,7 +6169,7 @@ function $paint(this$static){
     if (xcoord + scaledDot < 45 || xcoord > this$static.CANVAS_WIDTH - 20)
       continue;
     this$static.ctx.fillText(($clinit_Format() , hex_chars[(rx & 240) >> 4] + ('' + hex_chars[rx & 15])), xcoord - 7 + scaledDot / 2, barHeight + 20);
-    this$static.ctx.fillRect(xcoord + scaledDot / 2 - 0.5, barHeight + 1, 1, 5);
+    this$static.ctx.fillRect($wnd.Math.floor((xcoord + scaledDot / 2 - 0.5) * this$static.m_dpr + 0.5) / this$static.m_dpr, barHeight + 1, $wnd.Math.floor(this$static.m_dpr + 0.5) / this$static.m_dpr, 5);
   }
   this$static.ctx.restore();
   $paintRegPtrLines(this$static);
@@ -6189,22 +6203,23 @@ function $paintCursor(this$static, isOn){
 $paintCursor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintCursor';
 defineProperties($paintCursor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintCursor'}});
 function $paintEmptyCell(this$static, x_0, y_0){
+  var origin_0, origin0, origin1, origin2, origin3, origin4, origin5, origin6;
   this$static.ctx.fillStyle = this$static.m_fieldColor;
-  this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, this$static.DOT_SIZE, this$static.DOT_SIZE);
+  $fillCell(this$static, x_0, y_0);
   this$static.ctx.fillStyle = this$static.m_gridColor;
-  x_0 > 0 && x_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, 1 / this$static.m_zrHscale, this$static.DOT_SIZE);
-  y_0 > 0 && y_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, this$static.DOT_SIZE, 1 / this$static.m_zrVscale);
+  x_0 > 0 && x_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect((origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale), 1 / (this$static.m_zrHscale * this$static.m_dpr), (origin2 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y_0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin2) - origin2) / this$static.m_zrVscale - (origin3 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin3) - origin3) / this$static.m_zrVscale)));
+  y_0 > 0 && y_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect((origin4 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin4) - origin4) / this$static.m_zrHscale), (origin5 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin5) - origin5) / this$static.m_zrVscale), (origin6 = this$static.m_zrX + 45 , ($snapToPixel(this$static, (x_0 + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin6) - origin6) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)), 1 / (this$static.m_zrVscale * this$static.m_dpr));
 }
 
 $paintEmptyCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyCell';
 defineProperties($paintEmptyCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyCell'}});
 function $paintGrid(this$static){
-  var x_0, y_0;
+  var origin_0, origin0, x_0, y_0;
   this$static.ctx.fillStyle = this$static.m_gridColor;
   for (x_0 = this$static.m_gridStep; x_0 < this$static.BOARD_WIDTH; x_0 += this$static.m_gridStep)
-    this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, 0, 1 / this$static.m_zrHscale, this$static.BOARD_HEIGHT_PX);
+    this$static.ctx.fillRect((origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), 0, 1 / (this$static.m_zrHscale * this$static.m_dpr), this$static.BOARD_HEIGHT_PX);
   for (y_0 = this$static.m_gridStep; y_0 < this$static.BOARD_HEIGHT; y_0 += this$static.m_gridStep)
-    this$static.ctx.fillRect(0, y_0 * this$static.DOT_SIZE, this$static.BOARD_WIDTH_PX, 1 / this$static.m_zrVscale);
+    this$static.ctx.fillRect(0, (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale), this$static.BOARD_WIDTH_PX, 1 / (this$static.m_zrVscale * this$static.m_dpr));
 }
 
 $paintGrid.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintGrid';
@@ -6220,7 +6235,7 @@ function $paintMemCellBack(this$static, x_0, y_0){
   col = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), cellVal, ipHere, altColor);
   if (col) {
     this$static.ctx.fillStyle = col.m_str;
-    this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, this$static.DOT_SIZE, this$static.DOT_SIZE);
+    $fillCell(this$static, x_0, y_0);
   }
   return col;
 }
@@ -6231,9 +6246,9 @@ function $paintPixel(this$static, number, color_0, value_0){
   var needClip;
   needClip = this$static.competition.speed_0 != 50000;
   needClip && $saveAndEnter(this$static);
-  this$static.ctx.setTransform(this$static.m_zrHscale, 0, 0, this$static.m_zrVscale, this$static.m_zrX + 45, this$static.m_zrY + 20);
+  this$static.ctx.setTransform(this$static.m_zrHscale * this$static.m_dpr, 0, 0, this$static.m_zrVscale * this$static.m_dpr, (this$static.m_zrX + 45) * this$static.m_dpr, (this$static.m_zrY + 20) * this$static.m_dpr);
   $paintPixel_0(this$static, number % this$static.BOARD_WIDTH, number / this$static.BOARD_WIDTH | 0, color_0, value_0, true);
-  needClip?this$static.ctx.restore():this$static.ctx.setTransform(1, 0, 0, 1, 0, 0);
+  needClip?this$static.ctx.restore():this$static.ctx.setTransform(this$static.m_dpr, 0, 0, this$static.m_dpr, 0, 0);
 }
 
 $paintPixel.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintPixel';
@@ -6248,7 +6263,7 @@ function $paintPixel_0(this$static, x_0, y_0, colorByte, value_0, doResetAltOpco
   if (colorByte != -1) {
     color_0 = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), colorByte, false, altColor);
     this$static.ctx.fillStyle = color_0.m_str;
-    this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, this$static.DOT_SIZE, this$static.DOT_SIZE);
+    $fillCell(this$static, x_0, y_0);
   }
    else {
     $paintEmptyCell(this$static, x_0, y_0);
@@ -6268,7 +6283,7 @@ function $paintPointer(this$static, number, colorByte){
   altColor = this$static.m_alt_opcode_color && (this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] & 2) != 0;
   color_0 = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), colorByte, true, altColor);
   this$static.ctx.fillStyle = color_0.m_str;
-  this$static.ctx.fillRect(x_0 * this$static.DOT_SIZE, y_0 * this$static.DOT_SIZE, this$static.DOT_SIZE, this$static.DOT_SIZE);
+  $fillCell(this$static, x_0, y_0);
   this$static.m_showContent && $paintTextValue(this$static, x_0, y_0, color_0);
   this$static.ctx.restore();
 }
@@ -6383,7 +6398,7 @@ defineProperties($registerManullyChanged, {'name':{'value':'il.co.codeguru.corew
 function $saveAndEnter(this$static){
   this$static.ctx.save();
   this$static.ctx.clip(this$static.m_memclip);
-  this$static.ctx.setTransform(this$static.m_zrHscale, 0, 0, this$static.m_zrVscale, this$static.m_zrX + 45, this$static.m_zrY + 20);
+  this$static.ctx.setTransform(this$static.m_zrHscale * this$static.m_dpr, 0, 0, this$static.m_zrVscale * this$static.m_dpr, (this$static.m_zrX + 45) * this$static.m_dpr, (this$static.m_zrY + 20) * this$static.m_dpr);
 }
 
 $saveAndEnter.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$saveAndEnter';
@@ -6419,6 +6434,12 @@ function $set_values(this$static, x_0, y_0, v){
 
 $set_values.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$set_values';
 defineProperties($set_values, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$set_values'}});
+function $snapToPixel(this$static, v){
+  return $wnd.Math.floor(v * this$static.m_dpr + 0.5) / this$static.m_dpr;
+}
+
+$snapToPixel.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$snapToPixel';
+defineProperties($snapToPixel, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$snapToPixel'}});
 function Canvas_0(){
   var cw;
   JComponent_0.call(this, 'warCanvas');
@@ -6454,6 +6475,12 @@ function Canvas_0(){
 
 Canvas_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.Canvas';
 defineProperties(Canvas_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.Canvas'}});
+function devicePixelRatio_0(){
+  return $wnd.devicePixelRatio || 1;
+}
+
+devicePixelRatio_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.devicePixelRatio';
+defineProperties(devicePixelRatio_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.devicePixelRatio'}});
 function initZoom(marginTop, marginLeft){
   $wnd.WC_MARGIN_TOP = marginTop;
   $wnd.WC_MARGIN_LEFT = marginLeft;
@@ -6504,7 +6531,7 @@ _.j_change_board_width_0 = function j_change_board_width(bw){
   this.BOARD_HEIGHT_PX = this.BOARD_HEIGHT * this.DOT_SIZE;
   $redoTransform(this);
   $canvasSizeChanged(this, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
-  this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+  this.ctx.setTransform(this.m_dpr, 0, 0, this.m_dpr, 0, 0);
   $wnd.js_resetZoom();
 }
 ;
@@ -6645,6 +6672,7 @@ _.m_blinkOn = false;
 _.m_currentWar = null;
 _.m_cursorX = 0;
 _.m_cursorY = 0;
+_.m_dpr = 1;
 _.m_gridStep = 32;
 _.m_indebug = false;
 _.m_mem = null;
@@ -8013,8 +8041,6 @@ var Lil_co_codeguru_corewars8086_gui_ColorHolder_2_classLit = createForClass('il
 function $clinit_ColumnGraph(){
   $clinit_ColumnGraph = emptyMethod;
   BLACK = 'black';
-  BACKGROUND = '#fdfdfd';
-  BLACK_STROKE = '#000000';
 }
 
 $clinit_ColumnGraph.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph.$clinit';
@@ -8168,16 +8194,17 @@ function $js_clear_code_buttons_colors(){
 $js_clear_code_buttons_colors.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph.$js_clear_code_buttons_colors';
 defineProperties($js_clear_code_buttons_colors, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph.$js_clear_code_buttons_colors'}});
 function $paintGraphs(this$static, style){
-  var bot_names, bottom_margin, col, col_half, col_top, columnHeight, columnWidth, height, height1, height2, i, name_font, numPlayers, px_col, px_col_mid, show_rank, startHeight, use_arr, width_0, width1, width2, y_0;
+  var bot_names, bottom_margin, col, col_half, col_top, columnHeight, columnWidth, height, height1, height2, i, name_font, numPlayers, px_col, px_col_mid, show_rank, startHeight, textColor, use_arr, width_0, width1, width2, y_0;
   this$static.lastStyle = style;
   if (this$static.columns == null)
     return;
   width_0 = castToNative(this$static.m_element, $wnd.HTMLCanvasElement).width;
   height = castToNative(this$static.m_element, $wnd.HTMLCanvasElement).height;
-  this$static.ctx.fillStyle = BACKGROUND;
+  textColor = themeColor('--text');
+  this$static.ctx.fillStyle = themeColor('--panel');
   this$static.ctx.fillRect(0, 0, width_0, height);
   this$static.ctx.font = '18px monospace,sans-serif';
-  this$static.ctx.strokeStyle = BLACK_STROKE;
+  this$static.ctx.strokeStyle = themeColor('--text');
   this$static.ctx.lineWidth = 2;
   use_arr = $getSortedCols(this$static);
   name_font = '' + $wnd.g_graph_opt.bar_name_size + 'px monospace,sans-serif';
@@ -8207,7 +8234,7 @@ function $paintGraphs(this$static, style){
         this$static.ctx.fillText(use_arr[i].name_0, i * columnWidth + 5, height - bottom_margin + 17 - 2);
       }
        else {
-        this$static.ctx.fillStyle = BLACK;
+        this$static.ctx.fillStyle = textColor;
         this$static.ctx.textAlign = 'start';
         this$static.ctx.fillText(col.nameStart, px_col + 5, col_top - 5);
         this$static.ctx.save();
@@ -8216,6 +8243,7 @@ function $paintGraphs(this$static, style){
         this$static.ctx.textAlign = 'right';
         this$static.ctx.textBaseline = 'middle';
         this$static.ctx.font = name_font;
+        this$static.ctx.fillStyle = BLACK;
         this$static.ctx.fillText(col.name_0, 0, 0);
         this$static.ctx.restore();
       }
@@ -8236,12 +8264,13 @@ function $paintGraphs(this$static, style){
       this$static.ctx.fillRect(0, y_0, width1, columnHeight - 5);
       this$static.ctx.fillStyle = col.col2;
       this$static.ctx.fillRect(width1, y_0, width2, columnHeight - 5);
-      this$static.ctx.fillStyle = BLACK;
+      this$static.ctx.fillStyle = textColor;
       this$static.ctx.textAlign = 'start';
       this$static.ctx.fillText(col.nameStart, width1 + width2 + 5, y_0 + col_half);
       this$static.ctx.save();
       this$static.ctx.textAlign = 'right';
       this$static.ctx.font = name_font;
+      this$static.ctx.fillStyle = BLACK;
       this$static.ctx.fillText(col.name_0, width1 + width2 - 5, y_0 + col_half);
       this$static.ctx.restore();
       show_rank && col.rank != -1 && $paintRank(this$static, col.rank, round_int(width1 + width2 + 65), y_0 + col_half);
@@ -8392,7 +8421,7 @@ defineClass(137, 44, {}, ColumnGraph);
 _.maxValue = 0;
 _.reduceFactorX = 0;
 _.reduceFactorY = 0;
-var BACKGROUND, BLACK, BLACK_STROKE;
+var BLACK;
 var Lil_co_codeguru_corewars8086_gui_ColumnGraph_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph', 137);
 function $$init_9(this$static){
 }

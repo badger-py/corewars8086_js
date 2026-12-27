@@ -55,8 +55,6 @@ public class ColumnGraph extends JComponent<HTMLCanvasElement> {
     private static final int BOTTOM_MARGIN = 30;
 
     private static final CanvasRenderingContext2D.FillStyleUnionType BLACK = CanvasRenderingContext2D.FillStyleUnionType.of("black");
-    private static final CanvasRenderingContext2D.FillStyleUnionType BACKGROUND = CanvasRenderingContext2D.FillStyleUnionType.of("#fdfdfd");
-    private static final CanvasRenderingContext2D.StrokeStyleUnionType BLACK_STROKE = CanvasRenderingContext2D.StrokeStyleUnionType.of("#000000");
 
     private CanvasRenderingContext2D ctx;
 
@@ -334,10 +332,12 @@ public class ColumnGraph extends JComponent<HTMLCanvasElement> {
             return;
         int width = m_element.width, height = m_element.height;
 
-        ctx.fillStyle = BACKGROUND;
+        CanvasRenderingContext2D.FillStyleUnionType textColor = CanvasRenderingContext2D.FillStyleUnionType.of(Canvas.themeColor("--text"));
+
+        ctx.fillStyle = CanvasRenderingContext2D.FillStyleUnionType.of(Canvas.themeColor("--panel"));
         ctx.fillRect(0, 0, width, height);
         ctx.font = "18px monospace,sans-serif";
-        ctx.strokeStyle = BLACK_STROKE;
+        ctx.strokeStyle = CanvasRenderingContext2D.StrokeStyleUnionType.of(Canvas.themeColor("--text"));
         ctx.lineWidth = 2;
 
         PlayerColumn[] use_arr = getSortedCols();
@@ -381,7 +381,7 @@ public class ColumnGraph extends JComponent<HTMLCanvasElement> {
                 }
                 else
                 {
-                    ctx.fillStyle = BLACK;
+                    ctx.fillStyle = textColor;
         
                     // print the nameStart at the top
                     ctx.textAlign = "start";
@@ -394,6 +394,7 @@ public class ColumnGraph extends JComponent<HTMLCanvasElement> {
                     ctx.textAlign = "right";
                     ctx.textBaseline = "middle";
                     ctx.font = name_font;
+                    ctx.fillStyle = BLACK;
                     ctx.fillText(col.name, 0, 0);
                     ctx.restore();
                 }
@@ -420,13 +421,14 @@ public class ColumnGraph extends JComponent<HTMLCanvasElement> {
                 ctx.fillStyle = col.col2;
                 ctx.fillRect(width1, y, width2, columnHeight-5);
                 
-                ctx.fillStyle = BLACK;
+                ctx.fillStyle = textColor;
                 ctx.textAlign = "start";
                 ctx.fillText(col.nameStart, width1 + width2 + 5, y + col_half);
 
                 ctx.save();
                 ctx.textAlign = "right";
                 ctx.font = name_font;
+                ctx.fillStyle = BLACK;
                 ctx.fillText(col.name,  width1 + width2 - 5, y + col_half);
                 ctx.restore();
 

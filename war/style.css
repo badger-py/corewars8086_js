@@ -676,11 +676,6 @@ input:disabled + .sc-btn:active,
     vertical-align: 1px;
     width: 100px;
 }
-#fixed_load_addr {
-    visibility: hidden;
-    opacity: 0;
-    transition: all 0.12s ease-in-out;
-}
 #seed_edit {
 
 }

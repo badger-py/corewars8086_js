@@ -104,6 +104,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
     private String m_marginColor, m_fieldColor, m_gridColor, m_borderColor, m_labelColor;
     private int m_gridStep = 32;
+    private double m_dpr = 1; // screen pixels in a css pixel
 
     private boolean m_showContent = false;
     private Path2D m_memclip, m_coordXclip, m_coordYclip;
@@ -203,6 +204,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     {
         CANVAS_HEIGHT = h;
         CANVAS_WIDTH = w;
+        m_dpr = devicePixelRatio();
+        resetTransform(); // changing the size of the canvas element resets it
 
         VIS_WIDTH_PX = CANVAS_WIDTH - MARGIN_LEFT - MARGIN_RIGHT;
         VIS_HEIGHT_PX = CANVAS_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM;
@@ -234,7 +237,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         if (needClip)
             ctx.restore();
         else
-            ctx.setTransform(1,0,0,1,0,0);
+            resetTransform();
 	}
 
 	private void paintPixel(int x, int y, byte colorByte, byte value, boolean doResetAltOpcode) {
@@ -257,7 +260,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         if (colorByte != -1) {
             color = ColorHolder.getInstance().getColor(colorByte, false, altColor);
             ctx.fillStyle = FillStyleUnionType.of(color.toString());
-            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
+            fillCell(x, y);
         }
         else {
             // color remains null so that fill text would keep it gray
@@ -271,20 +274,49 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     // background of a cell nobody wrote to, including the part of the grid that goes through it
     private void paintEmptyCell(int x, int y) {
         ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
-        ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
+        fillCell(x, y);
         ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
         if (x > 0 && x % m_gridStep == 0)
-            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, 1/m_zrHscale, DOT_SIZE);
+            ctx.fillRect(cellX(x), cellY(y), 1/(m_zrHscale*m_dpr), cellY(y+1) - cellY(y));
         if (y > 0 && y % m_gridStep == 0)
-            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, 1/m_zrVscale);
+            ctx.fillRect(cellX(x), cellY(y), cellX(x+1) - cellX(x), 1/(m_zrVscale*m_dpr));
+    }
+
+    // The canvas has a pixel for every pixel of the screen, m_dpr of them for each css pixel.
+    // Everything here is in css pixels.
+    private static native double devicePixelRatio() /*-{
+        return $wnd.devicePixelRatio || 1
+    }-*/;
+
+    private void resetTransform() {
+        ctx.setTransform(m_dpr, 0, 0, m_dpr, 0, 0);
+    }
+
+    private double snapToPixel(double v) {
+        return Math.floor(v * m_dpr + 0.5) / m_dpr;
+    }
+
+    // Start of a cell in transformed coordinates, on a whole screen pixel so that there are no seams between cells
+    private double cellX(int x) {
+        double origin = m_zrX + MARGIN_LEFT;
+        return (snapToPixel(x * DOT_SIZE * m_zrHscale + origin) - origin) / m_zrHscale;
+    }
+    private double cellY(int y) {
+        double origin = m_zrY + MARGIN_TOP;
+        return (snapToPixel(y * DOT_SIZE * m_zrVscale + origin) - origin) / m_zrVscale;
+    }
+
+    private void fillCell(int x, int y) {
+        double left = cellX(x), top = cellY(y);
+        ctx.fillRect(left, top, cellX(x+1) - left, cellY(y+1) - top);
     }
 
     private void paintGrid() {
         ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
         for (int x = m_gridStep; x < BOARD_WIDTH; x += m_gridStep)
-            ctx.fillRect(x * DOT_SIZE, 0, 1/m_zrHscale, BOARD_HEIGHT_PX);
+            ctx.fillRect(cellX(x), 0, 1/(m_zrHscale*m_dpr), BOARD_HEIGHT_PX);
         for (int y = m_gridStep; y < BOARD_HEIGHT; y += m_gridStep)
-            ctx.fillRect(0, y * DOT_SIZE, BOARD_WIDTH_PX, 1/m_zrVscale);
+            ctx.fillRect(0, cellY(y), BOARD_WIDTH_PX, 1/(m_zrVscale*m_dpr));
     }
 
     // how many cells between grid lines and axis labels, less when zoomed in
@@ -302,7 +334,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     }
 
     // the colors are defined in theme.css
-    private static native String themeColor(String name) /*-{
+    static native String themeColor(String name) /*-{
         return $wnd.getComputedStyle($doc.documentElement).getPropertyValue(name).trim()
     }-*/;
 
@@ -338,7 +370,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 	    Color color = ColorHolder.getInstance().getColor(colorByte, true, altColor);
 
         ctx.fillStyle = FillStyleUnionType.of(color.toString());
-        ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
+        fillCell(x, y);
         if (m_showContent)
             paintTextValue(x, y, color);
 
@@ -415,7 +447,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             _flags[i] = 0;
         }
 
-		ctx.setTransform(1,0,0,1,0,0);
+		resetTransform();
 
 
         //ctx.clip(m_memclip);
@@ -444,7 +476,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
         if (col != null) {
             ctx.fillStyle = FillStyleUnionType.of(col.toString());
-            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
+            fillCell(x, y);
         }
 	    return col;
     }
@@ -467,7 +499,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         m_gridStep = calcGridStep();
 
 		ctx.fillStyle = FillStyleUnionType.of(m_marginColor);
-        ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT); // TBD remove this
+        ctx.fillRect(0, 0, CANVAS_WIDTH + 1, CANVAS_HEIGHT + 1); // +1 to cover the last pixel when the size in screen pixels is rounded up
 
         saveAndEnter();
 
@@ -504,17 +536,19 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
 		//ctx.setTransform(1, 0, 0,1, 0, 0);
 		ctx.fillStyle = FillStyleUnionType.of(m_marginColor);
-		ctx.fillRect(0,0, MARGIN_LEFT, CANVAS_HEIGHT);
+		ctx.fillRect(0,0, MARGIN_LEFT, CANVAS_HEIGHT + 1);
         //ctx.fillRect(0,0, CANVAS_WIDTH, MARGIN_SIZE);
         //ctx.fillRect(CANVAS_WIDTH-MARGIN_SIZE,0, MARGIN_SIZE, CANVAS_HEIGHT);
-        ctx.fillRect(0,CANVAS_HEIGHT-MARGIN_BOTTOM, CANVAS_WIDTH, MARGIN_BOTTOM);
+        ctx.fillRect(0,CANVAS_HEIGHT-MARGIN_BOTTOM, CANVAS_WIDTH + 1, MARGIN_BOTTOM + 1);
 
         // frame around the visible part of the memory
         double frameWidth = Math.min(VIS_WIDTH_PX, BOARD_WIDTH_PX*m_zrHscale);
         double frameHeight = Math.min(VIS_HEIGHT_PX, BOARD_HEIGHT_PX*m_zrVscale);
         ctx.strokeStyle = StrokeStyleUnionType.of(m_borderColor);
-        ctx.lineWidth = 1;
-        ctx.strokeRect(MARGIN_LEFT - 0.5, MARGIN_TOP - 0.5, Math.ceil(frameWidth) + 1, Math.ceil(frameHeight) + 1);
+        double pixel = 1/m_dpr;
+        double frameX = snapToPixel(MARGIN_LEFT) - pixel/2, frameY = snapToPixel(MARGIN_TOP) - pixel/2;
+        ctx.lineWidth = pixel;
+        ctx.strokeRect(frameX, frameY, snapToPixel(frameWidth) + pixel, snapToPixel(frameHeight) + pixel);
 
         ctx.font = "12px monospace";
         ctx.textBaseline = "middle";
@@ -531,7 +565,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             if (ycoord + scaledDot < MARGIN_TOP || ycoord > CANVAS_HEIGHT-MARGIN_BOTTOM)
                 continue;
             ctx.fillText(Format.hex4(ry*BOARD_WIDTH), 6, ycoord + scaledDot/2);
-            ctx.fillRect(39, ycoord + scaledDot/2 - 0.5, 5, 1);
+            ctx.fillRect(39, snapToPixel(ycoord + scaledDot/2 - 0.5), 5, snapToPixel(1));
         }
 
         ctx.restore(); // back to full clip
@@ -553,7 +587,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             if (xcoord + scaledDot < MARGIN_LEFT || xcoord > CANVAS_WIDTH-MARGIN_RIGHT)
                 continue;
             ctx.fillText(Format.hex2(rx), xcoord-7+scaledDot/2, barHeight + 20);
-            ctx.fillRect(xcoord + scaledDot/2 - 0.5, barHeight+1, 1, 5);
+            ctx.fillRect(snapToPixel(xcoord + scaledDot/2 - 0.5), barHeight+1, snapToPixel(1), 5);
         }
 
         ctx.restore(); // back to full clip
@@ -688,7 +722,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     }-*/;
     
     private void transformToCtx() {
-        ctx.setTransform(m_zrHscale, 0, 0, m_zrVscale, m_zrX+MARGIN_LEFT, m_zrY+MARGIN_TOP);
+        ctx.setTransform(m_zrHscale*m_dpr, 0, 0, m_zrVscale*m_dpr, (m_zrX+MARGIN_LEFT)*m_dpr, (m_zrY+MARGIN_TOP)*m_dpr);
     }
 
     private void redoTransform() {
@@ -728,7 +762,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         redoTransform();
         canvasSizeChanged(CANVAS_WIDTH, CANVAS_HEIGHT);
 
-        ctx.setTransform(1,0,0,1,0,0);
+        resetTransform();
 		resetZoom(); // already does the paint
     }
 

@@ -137,20 +137,21 @@ function reset_layout()
 
 const CURRNT_CELL_VALUE_DIV_HEIGHT = 20
 
+let g_map_sz = {w:0, h:0, ratio:1} // of warCanvas, in css pixels
+
 function mem_panel_resized(w, h)
 {
-    let resized = false;
-    if (w !== warCanvas.width) {
-        warCanvas.width = w
-        resized = true
-    }
     h -= CURRNT_CELL_VALUE_DIV_HEIGHT
-    if (h !== warCanvas.height) {
-        warCanvas.height = h
-        resized = true
-    }
-    if (resized)
+    // draw in the real resolution of the screen, otherwise it's blurry when the display is scaled
+    const ratio = window.devicePixelRatio || 1
+    if (w !== g_map_sz.w || h !== g_map_sz.h || ratio !== g_map_sz.ratio) {
+        g_map_sz = {w:w, h:h, ratio:ratio}
+        warCanvas.width = Math.round(w * ratio)
+        warCanvas.height = Math.round(h * ratio)
+        warCanvas.style.width = w + "px"
+        warCanvas.style.height = h + "px"
         j_canvasResized(w, h)
+    }
     zoom_handle_resize(w, h)
 }
 
@@ -216,7 +217,6 @@ function set_cpu_visible(v)
     }
 }
 
-var g_css_rules = null
 var g_players_panel_state = "v"
 
 function flip_players_panel(to_state=null)
@@ -234,29 +234,7 @@ function flip_players_panel(to_state=null)
     g_players_panel_state = to_state
     localStorage.setItem("players_panel_state", g_players_panel_state)
 
-
-    if (g_css_rules === null) {
-        g_css_rules = {
-            toppic2:  cssRuleBySelector(".toppic2"),
-            zomb_line: cssRuleBySelector(".zomb_line")
-        }
-    }
-    // to top
-    if (g_players_panel_state == "h") {
-        g_css_rules.toppic2.style.width = "140px"
-        g_css_rules.toppic2.style.margin = "10px 4px 5px 10px"
-        g_css_rules.toppic2.style.display = "inline-block"
-        players_contaier.style.display = "inline-block"
-        g_css_rules.zomb_line.style.display = "inline-block"
-    }
-    else {
-        g_css_rules.toppic2.style.width = ""
-        g_css_rules.toppic2.style.margin = ""
-        g_css_rules.toppic2.style.display = ""
-        players_contaier.style.display = ""
-        g_css_rules.zomb_line.style.display = "block"
-    }
-
+    players_panel.dataset.dir = g_players_panel_state // see theme.css
 
     for(let lname of g_layout_names) {
         const tree = g_last_saved_layouts[lname]
@@ -543,21 +521,13 @@ function changedWType(label, v, move_ui=false)
         document.getElementById('wtype_' + label).checked = checked
     }
 
-    const elem1 = document.getElementById('sel_code_lbl_w1_' + label)
     const elem2 = document.getElementById('sel_code_lbl_w2_' + label)
-    //const frame = document.getElementById('pl_frame_' + label)
 
     if (v == 'SINGLE') {
         elem2.style.visibility = 'hidden'
-        elem2.style.opacity = 0.0
-        elem1.style.marginTop = '7px'
-        //frame.style.height = '98px' // not needed since it's always the same height now
     }
     else if (v == 'TWO_DIFFERENT') {
         elem2.style.visibility = 'visible'
-        elem2.style.opacity = 1
-        elem1.style.marginTop = '7px'
-        //frame.style.height = ''
     }
 
     j_changedWType(label, v);
@@ -838,7 +808,7 @@ function triggerDebug()
             return
         }
 
-        debugBtnIn.style.backgroundImage = "url(red_stop.png)"
+        debugBtn.classList.add("running")
         debugBtnIn2.innerText = "Stop"
         competeCheckbox.setAttribute("disabled", true);
 
@@ -882,7 +852,7 @@ function triggerDebug()
     else {
         j_stopDebug()
 
-        debugBtnIn.style.backgroundImage = ""
+        debugBtn.classList.remove("running")
         debugBtnIn2.innerText = "Debug"
         competeCheckbox.removeAttribute("disabled");
 
@@ -933,12 +903,10 @@ function triggerRegBase(ishex) {
 
 function loadAddrUpdateUI() {
     if (asm_load_addr_type.value == "rand") {
-        fixed_load_addr.style.visibility = "hidden";
-        fixed_load_addr.style.opacity = "0.0";
+        fixed_load_addr.style.display = "none";
     }
     else {
-        fixed_load_addr.style.visibility = "visible";
-        fixed_load_addr.style.opacity = "1.0";
+        fixed_load_addr.style.display = "";
     }
 
 }
@@ -1369,7 +1337,9 @@ function add_dark_mode_option(parent)
     inp.checked = isDarkMode()
     inp.addEventListener("change", ()=>{
         setDarkMode(inp.checked)
-        j_warCanvas_repaint() // the memory map takes its colors from the theme
+        // these take their colors from the theme
+        j_warCanvas_repaint()
+        j_redrawGraphs("")
     })
 }
 
@@ -1686,8 +1656,8 @@ function js_updateFromKeyScroll(nx, ny) {
 function updateBgVars() {
     //console.log("~~", bgHeight, "  ", bgWidth)
     // part of the zoomed out canvas that is left out
-    const cutHeight =  Math.max(bgHeight*DOT_SCALE - (warCanvas.height - MARGIN_TOP - MARGIN_BOTTOM), 0)
-    const cutWidth =  Math.max(bgWidth*DOT_SCALE - (warCanvas.width - MARGIN_LEFT - MARGIN_RIGHT), 0)
+    const cutHeight =  Math.max(bgHeight*DOT_SCALE - (g_map_sz.h - MARGIN_TOP - MARGIN_BOTTOM), 0)
+    const cutWidth =  Math.max(bgWidth*DOT_SCALE - (g_map_sz.w - MARGIN_LEFT - MARGIN_RIGHT), 0)
 
     if (bgPosX > 0) {
         bgPosX = 0;
@@ -1900,7 +1870,7 @@ function triggerStartCompete()
             return
         }
 
-        competeRunBtnIn.style.backgroundImage = "url(red_stop.png)"
+        competeRunBtn.classList.add("running")
         competeRunBtnIn2.innerText = "Stop"
         clear_error()
     }
@@ -1911,7 +1881,7 @@ function triggerStartCompete()
 }
 function competeFinished()
 {
-    competeRunBtnIn.style.backgroundImage = ""
+    competeRunBtn.classList.remove("running")
     competeRunBtnIn2.innerText = "Start!"
     competeRunCheckbox.checked = false
 }
