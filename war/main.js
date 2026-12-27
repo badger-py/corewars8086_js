@@ -1298,7 +1298,7 @@ function add_option_select(parent, label_text, name, opts, onchange, def_idx=0)
 
 var checkbox_id_gen = 1;
 
-function add_option_checkbox(parent, label_text, name, onchange, defval=false)
+function add_checkbox_line(parent, label_text)
 {
     const line = add_div(parent, "opt_line")
     const inp = add_elem(line, "input", "mycheck")
@@ -1310,6 +1310,12 @@ function add_option_checkbox(parent, label_text, name, onchange, defval=false)
     const label = add_elem(line, "label", "opt_check_label")
     label.setAttribute("for", id)
     label.innerText = label_text
+    return {line:line, inp:inp }
+}
+
+function add_option_checkbox(parent, label_text, name, onchange, defval=false)
+{
+    const {line, inp} = add_checkbox_line(parent, label_text)
     name = "opt_" + name
     inp.addEventListener("change", ()=>{ 
         localStorage[name] = inp.checked ? "1":"0"
@@ -1354,6 +1360,17 @@ function reg_name(v) {
     return "<unknown>"
 }
 
+// not a regular option since theme.js needs to apply it before the page is shown
+function add_dark_mode_option(parent)
+{
+    const inp = add_checkbox_line(parent, "Dark mode").inp
+    inp.checked = isDarkMode()
+    inp.addEventListener("change", ()=>{
+        setDarkMode(inp.checked)
+        j_warCanvas_repaint() // the memory map takes its colors from the theme
+    })
+}
+
 function create_options_dlg()
 {
     g_opt_dlg = add_div(body, "options_dlg")
@@ -1366,6 +1383,7 @@ function create_options_dlg()
     const autoSave = add_option_select(g_opt_dlg, "Auto-save:", "auto_save", ["Never auto-save", "Always auto-save", "Forget after 15 min"], changed_auto_save, 1)
     autoSave.sel.classList.add('opt_auto_save_sel')
     add_auto_save_warning(g_opt_dlg, autoSave.sel)
+    add_dark_mode_option(g_opt_dlg)
     add_option_checkbox(g_opt_dlg, "Alternate opcode color", "opcode_alt_col", changed_alt_opcode_color)
     add_option_checkbox(g_opt_dlg, "Registers pointers in memory view", "reg_in_mem", changed_reg_in_mem)
     const regs_area = []

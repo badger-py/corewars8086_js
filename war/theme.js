@@ -11,21 +11,17 @@
     if (theme !== "dark" && theme !== "light")
         theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
     document.documentElement.dataset.theme = theme
-    document.addEventListener("DOMContentLoaded", updateThemeToggle)
 })();
 
-function updateThemeToggle()
+function isDarkMode()
 {
-    const button = document.getElementById("themeToggle")
-    if (button)
-        button.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"))
+    return document.documentElement.dataset.theme === "dark"
 }
 
-function toggleTheme()
+function setDarkMode(dark)
 {
-    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
+    const theme = dark ? "dark" : "light"
     document.documentElement.dataset.theme = theme
-    updateThemeToggle()
     try {
         localStorage.setItem("theme", theme)
     } catch (e) {

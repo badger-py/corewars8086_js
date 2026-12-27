@@ -1,20 +1,9 @@
-#cornerBtns {
-    height: 151px;
-}
-
-#themeToggle {
-    width: 158px;
-    height: 30px;
-    line-height: 28px;
-    margin: 0 0 7px 10px;
-    padding: 0;
-    border: 1px solid #888;
-    font-size: 14px;
-}
-
-#themeToggle:focus-visible {
-    outline: 2px solid #479ceb;
-    outline-offset: 2px;
+:root {
+    --map-margin: #ffffff;
+    --map-field: #0d1117;
+    --map-grid: #1d2530;
+    --map-border: #8a94a3;
+    --map-label: #5f6b7a;
 }
 
 :root[data-theme="dark"] {
@@ -24,6 +13,9 @@
     --theme-raised: #323b48;
     --theme-text: #e2e8f0;
     --theme-border: #596576;
+    --map-margin: #181c22;
+    --map-border: #46546a;
+    --map-label: #a4b0c0;
 }
 
 [data-theme="dark"] body {
@@ -54,6 +46,21 @@
 [data-theme="dark"] #graphs_panel {
     background: var(--theme-panel);
     border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .options_dlg {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* register pointers over the memory map */
+.reg_ptr_cont {
+    background: rgba(36, 42, 51, 0.9);
+    border-color: #7d8ca1;
+}
+.reg_ptr_text {
+    height: auto;
+    margin: 3px 7px;
+    font: 13px monospace;
 }
 
 [data-theme="dark"] .toppic,
@@ -113,8 +120,7 @@
 }
 
 [data-theme="dark"] .sc-btn:active,
-[data-theme="dark"] .sc-check:checked + .sc-btn,
-[data-theme="dark"] #themeToggle[aria-pressed="true"] {
+[data-theme="dark"] .sc-check:checked + .sc-btn {
     background-image: linear-gradient(to bottom, #315d89, #234262);
     color: #fff;
 }

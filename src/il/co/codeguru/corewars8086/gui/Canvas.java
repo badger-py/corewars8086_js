@@ -102,6 +102,9 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     private int[] m_reg_refcounts = new int[CpuState.REG_COUNT];
     String m_selectedPlayerLabel;
 
+    private String m_marginColor, m_fieldColor, m_gridColor, m_borderColor, m_labelColor;
+    private int m_gridStep = 32;
+
     private boolean m_showContent = false;
     private Path2D m_memclip, m_coordXclip, m_coordYclip;
 
@@ -254,17 +257,62 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         if (colorByte != -1) {
             color = ColorHolder.getInstance().getColor(colorByte, false, altColor);
             ctx.fillStyle = FillStyleUnionType.of(color.toString());
+            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
         }
         else {
             // color remains null so that fill text would keep it gray
-            ctx.fillStyle = FillStyleUnionType.of("#000000");
+            paintEmptyCell(x, y);
         }
-
-        ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
 
         if (m_showContent)
             paintTextValue(x, y, color);
 	}
+
+    // background of a cell nobody wrote to, including the part of the grid that goes through it
+    private void paintEmptyCell(int x, int y) {
+        ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
+        ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
+        ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
+        if (x > 0 && x % m_gridStep == 0)
+            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, 1/m_zrHscale, DOT_SIZE);
+        if (y > 0 && y % m_gridStep == 0)
+            ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, 1/m_zrVscale);
+    }
+
+    private void paintGrid() {
+        ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
+        for (int x = m_gridStep; x < BOARD_WIDTH; x += m_gridStep)
+            ctx.fillRect(x * DOT_SIZE, 0, 1/m_zrHscale, BOARD_HEIGHT_PX);
+        for (int y = m_gridStep; y < BOARD_HEIGHT; y += m_gridStep)
+            ctx.fillRect(0, y * DOT_SIZE, BOARD_WIDTH_PX, 1/m_zrVscale);
+    }
+
+    // how many cells between grid lines and axis labels, less when zoomed in
+    private int calcGridStep() {
+        int rc = (int)m_zrVscale * DOT_SCALE;
+        if (rc >= 16)
+            return 2;
+        if (rc >= 8)
+            return 4;
+        if (rc >= 4)
+            return 8;
+        if (rc >= 2)
+            return 16;
+        return 32;
+    }
+
+    // the colors are defined in theme.css
+    private static native String themeColor(String name) /*-{
+        return $wnd.getComputedStyle($doc.documentElement).getPropertyValue(name).trim()
+    }-*/;
+
+    private void readThemeColors() {
+        m_marginColor = themeColor("--map-margin");
+        m_fieldColor = themeColor("--map-field");
+        m_gridColor = themeColor("--map-grid");
+        m_borderColor = themeColor("--map-border");
+        m_labelColor = themeColor("--map-label");
+    }
 
     public void setCanvasSelectedPlayer(String label) {
         m_selectedPlayerLabel = label;
@@ -415,13 +463,17 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
 	@Override
 	public void paint() {
-		ctx.fillStyle = FillStyleUnionType.of(Color.WHITE);
+        readThemeColors();
+        m_gridStep = calcGridStep();
+
+		ctx.fillStyle = FillStyleUnionType.of(m_marginColor);
         ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT); // TBD remove this
 
         saveAndEnter();
 
-        ctx.fillStyle = FillStyleUnionType.of(Color.BLACK);
+        ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
 		ctx.fillRect(0, 0, BOARD_WIDTH_PX, BOARD_HEIGHT_PX);
+        paintGrid();
 
         if (m_showContent) {
 		    //ctx.font = Integer.toString((int)(DOT_SIZE * m_zrHscale)) + "px monospace";
@@ -451,27 +503,24 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         ctx.save(); // re-save the full clipping state
 
 		//ctx.setTransform(1, 0, 0,1, 0, 0);
-		ctx.fillStyle = FillStyleUnionType.of("#ffffff");
+		ctx.fillStyle = FillStyleUnionType.of(m_marginColor);
 		ctx.fillRect(0,0, MARGIN_LEFT, CANVAS_HEIGHT);
         //ctx.fillRect(0,0, CANVAS_WIDTH, MARGIN_SIZE);
         //ctx.fillRect(CANVAS_WIDTH-MARGIN_SIZE,0, MARGIN_SIZE, CANVAS_HEIGHT);
         ctx.fillRect(0,CANVAS_HEIGHT-MARGIN_BOTTOM, CANVAS_WIDTH, MARGIN_BOTTOM);
 
-        ctx.font = "14px monospace";
+        // frame around the visible part of the memory
+        double frameWidth = Math.min(VIS_WIDTH_PX, BOARD_WIDTH_PX*m_zrHscale);
+        double frameHeight = Math.min(VIS_HEIGHT_PX, BOARD_HEIGHT_PX*m_zrVscale);
+        ctx.strokeStyle = StrokeStyleUnionType.of(m_borderColor);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(MARGIN_LEFT - 0.5, MARGIN_TOP - 0.5, Math.ceil(frameWidth) + 1, Math.ceil(frameHeight) + 1);
+
+        ctx.font = "12px monospace";
         ctx.textBaseline = "middle";
 
-        int step = 32;
-        int rc = (int)m_zrVscale * DOT_SCALE;
-        if (rc >= 2 && rc < 4)
-            step /= 2;
-        else if (rc >= 4 && rc <= 8)
-            step /= 4;
-        else if (rc >= 8 && rc <= 16)
-            step /= 8;
-        else if (rc >= 16)
-            step /= 16;
-        //step = Math.max(step / roundScale, 1);
-        ctx.fillStyle = FillStyleUnionType.of("#888888");
+        int step = m_gridStep;
+        ctx.fillStyle = FillStyleUnionType.of(m_labelColor);
         ctx.clip(m_coordYclip);
 
         // y axis
@@ -481,8 +530,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             float ycoord = MARGIN_TOP + m_zrY + ry * scaledDot;
             if (ycoord + scaledDot < MARGIN_TOP || ycoord > CANVAS_HEIGHT-MARGIN_BOTTOM)
                 continue;
-            ctx.fillText(Format.hex4(ry*BOARD_WIDTH), 1, ycoord + scaledDot/2);
-            ctx.fillRect(38, ycoord,  6, scaledDot);
+            ctx.fillText(Format.hex4(ry*BOARD_WIDTH), 6, ycoord + scaledDot/2);
+            ctx.fillRect(39, ycoord + scaledDot/2 - 0.5, 5, 1);
         }
 
         ctx.restore(); // back to full clip
@@ -490,8 +539,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
         ctx.clip(m_coordXclip);
 
-        ctx.font = "14px monospace";
-        ctx.fillStyle = FillStyleUnionType.of("#888888");
+        ctx.font = "12px monospace";
+        ctx.fillStyle = FillStyleUnionType.of(m_labelColor);
 
         // x axis
         int barHeight = Math.min(CANVAS_HEIGHT-MARGIN_BOTTOM, (int)Math.ceil(BOARD_HEIGHT*DOT_SIZE*m_zrVscale) + MARGIN_TOP);
@@ -504,7 +553,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             if (xcoord + scaledDot < MARGIN_LEFT || xcoord > CANVAS_WIDTH-MARGIN_RIGHT)
                 continue;
             ctx.fillText(Format.hex2(rx), xcoord-7+scaledDot/2, barHeight + 20);
-            ctx.fillRect(xcoord, barHeight+1, scaledDot, 6);
+            ctx.fillRect(xcoord + scaledDot/2 - 0.5, barHeight+1, 1, 5);
         }
 
         ctx.restore(); // back to full clip
@@ -761,10 +810,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         }
         else {
             Color col = paintMemCellBack(x, y);
-            if (col == null) {
-                ctx.fillStyle = FillStyleUnionType.of("#000000");
-                ctx.fillRect(x * DOT_SIZE, y * DOT_SIZE, DOT_SIZE, DOT_SIZE);
-            }
+            if (col == null)
+                paintEmptyCell(x, y);
             paintTextValue(x, y, col);
         }
 

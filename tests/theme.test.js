@@ -7,16 +7,10 @@ const source = readFileSync(require.resolve("../war/theme.js"), "utf8")
 
 function setup(savedTheme, systemDark = false, blockedStorage = false)
 {
-    const attributes = {}
-    const listeners = {}
     const storage = { theme: savedTheme }
     const context = {
         document: {
-            documentElement: { dataset: {} },
-            addEventListener: (event, callback) => { listeners[event] = callback },
-            getElementById: () => ({
-                setAttribute: (name, value) => { attributes[name] = value }
-            })
+            documentElement: { dataset: {} }
         },
         window: { matchMedia: () => ({ matches: systemDark }) },
         localStorage: {
@@ -31,15 +25,14 @@ function setup(savedTheme, systemDark = false, blockedStorage = false)
         }
     }
     runInNewContext(source, context)
-    listeners.DOMContentLoaded()
-    return { context, attributes, storage }
+    return { context, storage }
 }
 
 test("defaults to the system preference without a saved choice", () => {
     for (const dark of [false, true]) {
-        const { context, attributes } = setup(null, dark)
+        const { context } = setup(null, dark)
         assert.equal(context.document.documentElement.dataset.theme, dark ? "dark" : "light")
-        assert.equal(attributes["aria-pressed"], String(dark))
+        assert.equal(context.isDarkMode(), dark)
     }
 })
 
@@ -50,21 +43,20 @@ test("saved light and dark choices override the system preference", () => {
     }
 })
 
-test("toggling updates the theme, accessible state, and saved choice", () => {
-    const { context, attributes, storage } = setup("light")
+test("changing the setting updates the theme and saved choice", () => {
+    const { context, storage } = setup("light")
     for (const theme of ["dark", "light"]) {
-        context.toggleTheme()
+        context.setDarkMode(theme === "dark")
         assert.equal(context.document.documentElement.dataset.theme, theme)
-        assert.equal(attributes["aria-pressed"], String(theme === "dark"))
+        assert.equal(context.isDarkMode(), theme === "dark")
         assert.equal(storage.theme, theme)
     }
 })
 
 test("works when storage is unavailable", () => {
-    const { context, attributes } = setup(null, false, true)
-    context.toggleTheme()
+    const { context } = setup(null, false, true)
+    context.setDarkMode(true)
     assert.equal(context.document.documentElement.dataset.theme, "dark")
-    assert.equal(attributes["aria-pressed"], "true")
 })
 
 test("ignores invalid saved choices", () => {
