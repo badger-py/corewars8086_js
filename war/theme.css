@@ -1,0 +1,176 @@
+#cornerBtns {
+    height: 151px;
+}
+
+#themeToggle {
+    width: 158px;
+    height: 30px;
+    line-height: 28px;
+    margin: 0 0 7px 10px;
+    padding: 0;
+    border: 1px solid #888;
+    font-size: 14px;
+}
+
+#themeToggle:focus-visible {
+    outline: 2px solid #479ceb;
+    outline-offset: 2px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --theme-bg: #181c22;
+    --theme-panel: #242a33;
+    --theme-raised: #323b48;
+    --theme-text: #e2e8f0;
+    --theme-border: #596576;
+}
+
+[data-theme="dark"] body {
+    background: var(--theme-bg);
+    color: var(--theme-text);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .codearea:disabled,
+[data-theme="dark"] #opcodes_edit {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+/* The textarea overlays the highlighted code; its text must stay invisible. */
+[data-theme="dark"] #asm_edit {
+    background: transparent;
+    color: transparent;
+    caret-color: var(--theme-text);
+}
+
+[data-theme="dark"] #players_panel,
+[data-theme="dark"] .popupWin,
+[data-theme="dark"] .options_dlg,
+[data-theme="dark"] #graphs_panel {
+    background: var(--theme-panel);
+    border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .toppic,
+[data-theme="dark"] .submem_title,
+[data-theme="dark"] .res_table_title_line,
+[data-theme="dark"] .flag_unsed {
+    background: var(--theme-raised);
+}
+
+[data-theme="dark"] #graphs_title {
+    background: linear-gradient(to right, var(--theme-raised), var(--theme-panel));
+}
+
+[data-theme="dark"] #asm_linenums,
+[data-theme="dark"] #box_numbers,
+[data-theme="dark"] #dbg_box_addr,
+[data-theme="dark"] .submem_box_addr {
+    background: var(--theme-panel);
+    color: #a4b0c0;
+    border-color: var(--theme-border);
+}
+
+[data-theme="dark"] #box_edit,
+[data-theme="dark"] #box_opcodes,
+[data-theme="dark"] #asm_output,
+[data-theme="dark"] #debug_text,
+[data-theme="dark"] #reg_flags_table,
+[data-theme="dark"] #reg_flags_table td,
+[data-theme="dark"] .submem_area,
+[data-theme="dark"] .submem_title,
+[data-theme="dark"] #watch_container,
+[data-theme="dark"] .watch_expr,
+[data-theme="dark"] .watch_val,
+[data-theme="dark"] .res_table_line,
+[data-theme="dark"] .res_table_value {
+    border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .sl_splitter,
+[data-theme="dark"] #edit_sep {
+    background: var(--theme-raised);
+}
+
+[data-theme="dark"] .sl_splitter:hover {
+    background: var(--theme-border);
+}
+
+[data-theme="dark"] .sc-btn {
+    color: var(--theme-text);
+    text-shadow: none;
+    background-color: var(--theme-raised);
+    background-image: linear-gradient(to bottom, #414c5b, #2c3440);
+}
+
+[data-theme="dark"] .sc-btn:hover {
+    background-image: linear-gradient(to bottom, #536176, #394455);
+}
+
+[data-theme="dark"] .sc-btn:active,
+[data-theme="dark"] .sc-check:checked + .sc-btn,
+[data-theme="dark"] #themeToggle[aria-pressed="true"] {
+    background-image: linear-gradient(to bottom, #315d89, #234262);
+    color: #fff;
+}
+
+[data-theme="dark"] input:disabled + .sc-btn,
+[data-theme="dark"] .sc-btn[disabled="true"] {
+    background-image: none;
+    color: #8793a3;
+}
+
+/* Preserve image-only buttons rather than replacing their icons with gradients. */
+[data-theme="dark"] #hamburgBtn {
+    background-image: url(hamburg.png);
+}
+[data-theme="dark"] #uploadBinBut {
+    background-image: url(upload_bin.png);
+}
+[data-theme="dark"] #downloadBinBut {
+    background-image: url(download_bin.png);
+}
+[data-theme="dark"] #aboutBtn {
+    background-image: url(q_mark.png);
+}
+
+[data-theme="dark"] .hmenu {
+    background: var(--theme-raised);
+    border-color: var(--theme-border);
+}
+[data-theme="dark"] .hmenu_elem:hover {
+    background: #46546a;
+}
+
+[data-theme="dark"] .current_dbg,
+[data-theme="dark"] .atStackLine {
+    background-color: #343e68;
+}
+[data-theme="dark"] .dbg_backfill {
+    color: #8793a3;
+}
+
+[data-theme="dark"] .edit_error,
+[data-theme="dark"] .edit_text_error,
+[data-theme="dark"] .current_dbg_dead,
+[data-theme="dark"] .reg_input_changed,
+[data-theme="dark"] .reg_flags_changed,
+[data-theme="dark"] .dbg_reg_err,
+[data-theme="dark"] .stdout_line_e:nth-child(n),
+[data-theme="dark"] #error_box {
+    background-color: #66363e;
+}
+[data-theme="dark"] .current_dbg_dead > .dbg_backfill,
+[data-theme="dark"] #error_title {
+    color: #ffacac;
+}
+[data-theme="dark"] .edit_warning,
+[data-theme="dark"] .stdout_line_w:nth-child(n),
+[data-theme="dark"] .opt_auto_save_warn {
+    background-color: #62512c;
+}
