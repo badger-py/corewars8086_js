@@ -3,7 +3,7 @@ var __gwtModuleFunction = $wnd.codewars_js;
 var $sendStats = __gwtModuleFunction.__sendStats;
 $sendStats('moduleStartup', 'moduleEvalStart');
 var $gwt_version = "2.13.1";
-var $strongName = '386FC993701043E84DCEEED17B4563FA';
+var $strongName = '36CA04E640F453544F4C7A186239811F';
 var $gwt = {};
 var $doc = $wnd.document;
 var $moduleName, $moduleBase;
@@ -22,7 +22,7 @@ var $stats = $wnd.__gwtStatsEvent ? function(a) {
 return $wnd.__gwtStatsEvent && $wnd.__gwtStatsEvent(a);
 } : null;
 var $sessionId = $wnd.__gwtStatsSessionId ? $wnd.__gwtStatsSessionId : null;
-var $intern_0 = 65535, $intern_1 = 2147483647, $intern_2 = {3:1, 5:1}, $intern_3 = {3:1, 8:1}, $intern_4 = {3:1, 7:1, 4:1, 8:1}, $intern_5 = {53:1}, $intern_6 = 4194303, $intern_7 = 1048575, $intern_8 = 524288, $intern_9 = 4194304, $intern_10 = 17592186044416, $intern_11 = -17592186044416, $intern_12 = {3:1}, $intern_13 = -65536, $intern_14 = 65280, $intern_15 = 1024, $intern_16 = 2048, $intern_17 = {26:1, 3:1, 7:1, 8:1}, $intern_18 = 65536, $intern_19 = 5.099999904632568, $intern_20 = {66:1, 13:1}, $intern_21 = 1048576, $intern_22 = 0.949999988079071, $intern_23 = 0.800000011920929, $intern_24 = -2147483648, $intern_25 = {l:4194303, m:4194303, h:524287}, $intern_26 = {32:1}, $intern_27 = {3:1, 64:1}, $intern_28 = 15525485, $intern_29 = 5.9604644775390625E-8, $intern_30 = 16777216, $intern_31 = 16777215, $intern_32 = 4294967295, $intern_33 = {l:0, m:0, h:524288};
+var $intern_0 = 65535, $intern_1 = 2147483647, $intern_2 = {3:1, 5:1}, $intern_3 = {3:1, 8:1}, $intern_4 = {3:1, 7:1, 4:1, 8:1}, $intern_5 = {53:1}, $intern_6 = 4194303, $intern_7 = 1048575, $intern_8 = 524288, $intern_9 = 4194304, $intern_10 = 17592186044416, $intern_11 = -17592186044416, $intern_12 = {3:1}, $intern_13 = -65536, $intern_14 = 65280, $intern_15 = 1024, $intern_16 = 2048, $intern_17 = {26:1, 3:1, 7:1, 8:1}, $intern_18 = 65536, $intern_19 = 5.099999904632568, $intern_20 = {66:1, 13:1}, $intern_21 = 1048576, $intern_22 = 0.949999988079071, $intern_23 = 0.800000011920929, $intern_24 = -2147483648, $intern_25 = {l:4194303, m:4194303, h:524287}, $intern_26 = {32:1}, $intern_27 = {3:1, 64:1}, $intern_28 = 15525485, $intern_29 = 5.960464477539063E-8, $intern_30 = 16777216, $intern_31 = 16777215, $intern_32 = 4294967295, $intern_33 = {l:0, m:0, h:524288};
 var _, prototypesByTypeId_0, initFnList_0, permutationId = -1;
 function create_com_google_gwt_useragent_client_UserAgent(){
   if (permutationId == 0) {
@@ -6883,6 +6883,14 @@ function $exportMethods_0(this$static){
     that.asm_edit_changed();
   }
   );
+  $wnd.j_saveEditorScroll = $entry(function(){
+    that.saveEditorScroll();
+  }
+  );
+  $wnd.j_restoreEditorScroll = $entry(function(){
+    that.restoreEditorScroll();
+  }
+  );
 }
 
 $exportMethods_0.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.$exportMethods';
@@ -7187,7 +7195,7 @@ defineProperties($onEndRound, {'name':{'value':'il.co.codeguru.corewars8086.gui.
 function $playerSelectionChanged(this$static, incode, callback){
   var b, b$iterator;
   $removeCurrentBreakpoints(this$static);
-  !this$static.m_isDebugMode && !!this$static.m_shownCode && (this$static.m_shownCode.scrollTop_0 = Math.floor($wnd.asm_edit.scrollTop));
+  !this$static.m_isDebugMode && !!this$static.m_shownCode && (this$static.m_shownCode.scrollTop_0 = asm_edit_scrollTop());
   this$static.m_shownCode = incode;
   if (!incode) {
     $setText_0(this$static, '', null);
@@ -7763,6 +7771,18 @@ _.onWriteState = function onWriteState(state){
 ;
 _.onWriteState.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.onWriteState';
 defineProperties(_.onWriteState, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.onWriteState'}});
+_.restoreEditorScroll = function restoreEditorScroll(){
+  !this.m_isDebugMode && !!this.m_shownCode && asm_edit_setScrollTop(this.m_shownCode.scrollTop_0);
+}
+;
+_.restoreEditorScroll.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.restoreEditorScroll';
+defineProperties(_.restoreEditorScroll, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.restoreEditorScroll'}});
+_.saveEditorScroll = function saveEditorScroll(){
+  !this.m_isDebugMode && !!this.m_shownCode && (this.m_shownCode.scrollTop_0 = asm_edit_scrollTop());
+}
+;
+_.saveEditorScroll.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.saveEditorScroll';
+defineProperties(_.saveEditorScroll, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.saveEditorScroll'}});
 _.PAGE_SIZE_0 = 0;
 _.entered = false;
 _.m_atScrollP1 = -1;
@@ -17134,7 +17154,7 @@ function $nextInt(this$static, n){
   var bits, val;
   checkCriticalArgument(n > 0);
   if ((n & -n) == n) {
-    return round_int(n * $nextInternal(this$static) * 4.6566128730773926E-10);
+    return round_int(n * $nextInternal(this$static) * 4.656612873077393E-10);
   }
   do {
     bits = $nextInternal(this$static);
