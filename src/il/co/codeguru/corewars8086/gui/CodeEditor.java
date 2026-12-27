@@ -276,6 +276,8 @@ public class CodeEditor implements CompetitionEventListener, MemoryEventListener
         $wnd.j_renderIfDirty = $entry(function(i) { that.@il.co.codeguru.corewars8086.gui.CodeEditor::j_renderIfDirty(I)(i) });
         $wnd.j_setScrollAt = $entry(function(i,j) { that.@il.co.codeguru.corewars8086.gui.CodeEditor::j_setScrollAt(II)(i,j) });
         $wnd.j_asm_edit_changed = $entry(function() { that.@il.co.codeguru.corewars8086.gui.CodeEditor::asm_edit_changed()() });
+        $wnd.j_saveEditorScroll = $entry(function() { that.@il.co.codeguru.corewars8086.gui.CodeEditor::saveEditorScroll()() });
+        $wnd.j_restoreEditorScroll = $entry(function() { that.@il.co.codeguru.corewars8086.gui.CodeEditor::restoreEditorScroll()() });
     }-*/;
 
     private static native int run_nasm(String asmname, String text, String lstname) /*-{
@@ -452,6 +454,17 @@ public class CodeEditor implements CompetitionEventListener, MemoryEventListener
         if (m_breakpoints != null) // will be null on the first time
             for (PlayersPanel.Breakpoint b : m_breakpoints)
                 setLineNumBreakpoint(b.lineNum, false);
+    }
+
+    public void saveEditorScroll() {
+        if (!m_isDebugMode && m_shownCode != null)
+            m_shownCode.scrollTop = asm_edit_scrollTop();
+    }
+
+    // Called after the edit area is visible again.
+    public void restoreEditorScroll() {
+        if (!m_isDebugMode && m_shownCode != null)
+            asm_edit_setScrollTop(m_shownCode.scrollTop);
     }
 
     // from PlayersPanel
