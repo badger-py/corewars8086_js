@@ -1084,6 +1084,8 @@ async function read_zip(file) {
     const zip = await JSZip.loadAsync(file)
     const entries = []
     zip.forEach(function (relativePath, zipEntry) {  
+        if (zipEntry.dir)
+            return // folders are listed as entries of their own
         let name = zipEntry.name
         const lastSlash = name.lastIndexOf("/")
         if (lastSlash !== -1)
