@@ -238,6 +238,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             ctx.restore();
         else
             resetTransform();
+        if (number == m_hoverAddr)
+            updateHoverInfo();
 	}
 
 	private void paintPixel(int x, int y, byte colorByte, byte value, boolean doResetAltOpcode) {
@@ -596,6 +598,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         
         setMemFont();
 
+        updateHoverInfo(); // zoom and pan move the memory under the mouse
+
 	}
 
     static final int REG_PTR_LINE_RADIUS = 10;
@@ -702,6 +706,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         $wnd.j_warCanvas_setTransform = $entry(function(a,b,c,d) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_warCanvas_setTransform(FFFF)(a,b,c,d) });
         $wnd.j_warCanvas_click = $entry(function(a,b) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_warCanvas_click(FF)(a,b) });
         $wnd.j_warCanvas_showCurrent = $entry(function(a,b) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_warCanvas_showCurrent(FF)(a,b) });
+        $wnd.j_warCanvas_hideCurrent = $entry(function() { that.@il.co.codeguru.corewars8086.gui.Canvas::j_warCanvas_hideCurrent()() });
         $wnd.j_canvasResized = $entry(function(a,b) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_canvasResized(II)(a,b) });
         $wnd.j_change_board_width = $entry(function(a) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_change_board_width(I)(a) });
         $wnd.j_set_alt_opcode_color = $entry(function(a) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_set_alt_opcode_color(Z)(a) });
@@ -880,39 +885,78 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         }, 600);
     }
 
+    // where the mouse is, relative to the memory area
+    private boolean m_isHovering = false;
+    private float m_hoverX, m_hoverY;
+    private int m_hoverAddr = -1; // address shown in m_hoverCellInfo
+
+    private static final int MAX_HOVER_NAME = 20;
+
     // show the value currently hovering over
     public void j_warCanvas_showCurrent(float x, float y) {
-        if (m_mem == null || x < 0 || y < 0 || x >= VIS_WIDTH_PX || y >= VIS_HEIGHT_PX) {
+        m_isHovering = true;
+        m_hoverX = x;
+        m_hoverY = y;
+        updateHoverInfo();
+    }
+
+    public void j_warCanvas_hideCurrent() {
+        m_isHovering = false;
+        updateHoverInfo();
+    }
+
+    // Find the cell that is painted at this position. Cells start at whole screen pixels so the
+    // calculated one can be off by one near the edges
+    private int hoveredColumn() {
+        int mx = (int)( (m_hoverX - m_zrX) / DOT_SIZE / m_zrHscale );
+        if (cellX(mx) * m_zrHscale + m_zrX > m_hoverX)
+            return mx - 1;
+        if (cellX(mx + 1) * m_zrHscale + m_zrX <= m_hoverX)
+            return mx + 1;
+        return mx;
+    }
+    private int hoveredRow() {
+        int my = (int)( (m_hoverY - m_zrY) / DOT_SIZE / m_zrVscale );
+        if (cellY(my) * m_zrVscale + m_zrY > m_hoverY)
+            return my - 1;
+        if (cellY(my + 1) * m_zrVscale + m_zrY <= m_hoverY)
+            return my + 1;
+        return my;
+    }
+
+    // Needs to be called whenever what's under the mouse may have changed, not only when the mouse moves
+    private void updateHoverInfo() {
+        m_hoverAddr = -1;
+        if (m_isHovering && m_hoverX >= 0 && m_hoverY >= 0 && m_hoverX < VIS_WIDTH_PX && m_hoverY < VIS_HEIGHT_PX) {
+            int mx = hoveredColumn(), my = hoveredRow();
+            // can be in the canvas but outside the memory area
+            if (mx >= 0 && mx < BOARD_WIDTH && my >= 0 && my < BOARD_HEIGHT)
+                m_hoverAddr = mx + my*BOARD_WIDTH;
+        }
+        if (m_hoverAddr == -1) {
             m_hoverCellInfo.style.display = "none";
             return;
         }
-        int mx = (int)( (x - m_zrX)/ DOT_SIZE/m_zrHscale );
-        int my = (int)( (y - m_zrY)/ DOT_SIZE/m_zrVscale );
-
-        if (mx < 0 || mx >= BOARD_WIDTH || my < 0 || my >= BOARD_HEIGHT)  {
-            // in the canvas but outside the memory area
-            m_hoverCellInfo.style.display = "none";
-            return;
-        }
-
-        int addr = (int)(mx+my*BOARD_WIDTH) & 0xffff;
-        int v = m_mem.readByte(addr + 0x10000) & 0xff;
 
         StringBuilder sb = new StringBuilder();
         sb.append("0x");
-        sb.append(Format.hex4(addr));
-        sb.append(": 0x");
-        sb.append(Format.hex2(v));
-        sb.append(" (");
-        int bef = sb.length();
-        sb.append(v);  // signed/unsigned?
-        sb.append(")");
-        for(int i = sb.length() - bef; i < 5; ++i)
-            sb.append('\u00A0');
-        byte player = data(mx, my);
-        if (player != -1) {
-            sb.append("  Player: ");
-            sb.append(m_currentWar.getWarrior(player).getName().substring(0,20));
+        sb.append(Format.hex4(m_hoverAddr));
+        if (m_mem != null) { // null before the first war
+            int v = m_mem.readByte(m_hoverAddr + 0x10000) & 0xff;
+            sb.append(": 0x");
+            sb.append(Format.hex2(v));
+            sb.append(" (");
+            int bef = sb.length();
+            sb.append(v);  // signed/unsigned?
+            sb.append(")");
+            for(int i = sb.length() - bef; i < 5; ++i)
+                sb.append('\u00A0');
+            byte player = _data[m_hoverAddr];
+            if (player != EMPTY) {
+                String name = m_currentWar.getWarrior(player).getName();
+                sb.append("  Player: ");
+                sb.append(name.length() > MAX_HOVER_NAME ? name.substring(0, MAX_HOVER_NAME) : name);
+            }
         }
 
         m_hoverCellInfo.style.display = "";

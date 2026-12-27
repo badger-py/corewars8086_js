@@ -3,7 +3,7 @@ var __gwtModuleFunction = $wnd.codewars_js;
 var $sendStats = __gwtModuleFunction.__sendStats;
 $sendStats('moduleStartup', 'moduleEvalStart');
 var $gwt_version = "2.13.1";
-var $strongName = 'CF01B9DA872E6E97F66931FF6E910CBB';
+var $strongName = '5B63AF49CC28CE17A373DF746982D003';
 var $gwt = {};
 var $doc = $wnd.document;
 var $moduleName, $moduleBase;
@@ -5913,6 +5913,10 @@ function $exportMethods(this$static){
     that.j_warCanvas_showCurrent_0(a, b);
   }
   );
+  $wnd.j_warCanvas_hideCurrent = $entry(function(){
+    that.j_warCanvas_hideCurrent_0();
+  }
+  );
   $wnd.j_canvasResized = $entry(function(a, b){
     that.j_canvasResized_0(a, b);
   }
@@ -5950,6 +5954,34 @@ function $fillCell(this$static, x_0, y_0){
 
 $fillCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillCell';
 defineProperties($fillCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillCell'}});
+function $hoveredColumn(this$static){
+  var mx, origin_0, origin0;
+  mx = round_int((this$static.m_hoverX - this$static.m_zrX) / this$static.DOT_SIZE / this$static.m_zrHscale);
+  origin0 = this$static.m_zrX + 45;
+  if (($snapToPixel(this$static, mx * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale * this$static.m_zrHscale + this$static.m_zrX > this$static.m_hoverX)
+    return mx - 1;
+  origin_0 = this$static.m_zrX + 45;
+  if (($snapToPixel(this$static, (mx + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale * this$static.m_zrHscale + this$static.m_zrX <= this$static.m_hoverX)
+    return mx + 1;
+  return mx;
+}
+
+$hoveredColumn.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$hoveredColumn';
+defineProperties($hoveredColumn, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$hoveredColumn'}});
+function $hoveredRow(this$static){
+  var my, origin_0, origin0;
+  my = round_int((this$static.m_hoverY - this$static.m_zrY) / this$static.DOT_SIZE / this$static.m_zrVscale);
+  origin0 = this$static.m_zrY + 20;
+  if (($snapToPixel(this$static, my * this$static.DOT_SIZE * this$static.m_zrVscale + origin0) - origin0) / this$static.m_zrVscale * this$static.m_zrVscale + this$static.m_zrY > this$static.m_hoverY)
+    return my - 1;
+  origin_0 = this$static.m_zrY + 20;
+  if (($snapToPixel(this$static, (my + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale * this$static.m_zrVscale + this$static.m_zrY <= this$static.m_hoverY)
+    return my + 1;
+  return my;
+}
+
+$hoveredRow.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$hoveredRow';
+defineProperties($hoveredRow, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$hoveredRow'}});
 function $initStartWar(this$static, war){
   var addr, x_0, y_0;
   this$static.m_mem = war.m_core;
@@ -6174,6 +6206,7 @@ function $paint(this$static){
   this$static.ctx.restore();
   $paintRegPtrLines(this$static);
   this$static.ctx.font = '' + 2.3 * this$static.DOT_SCALE + 'px monospace';
+  $updateHoverInfo(this$static);
 }
 
 $paint.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paint';
@@ -6249,6 +6282,7 @@ function $paintPixel(this$static, number, color_0, value_0){
   this$static.ctx.setTransform(this$static.m_zrHscale * this$static.m_dpr, 0, 0, this$static.m_zrVscale * this$static.m_dpr, (this$static.m_zrX + 45) * this$static.m_dpr, (this$static.m_zrY + 20) * this$static.m_dpr);
   $paintPixel_0(this$static, number % this$static.BOARD_WIDTH, number / this$static.BOARD_WIDTH | 0, color_0, value_0, true);
   needClip?this$static.ctx.restore():this$static.ctx.setTransform(this$static.m_dpr, 0, 0, this$static.m_dpr, 0, 0);
+  number == this$static.m_hoverAddr && $updateHoverInfo(this$static);
 }
 
 $paintPixel.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintPixel';
@@ -6440,6 +6474,44 @@ function $snapToPixel(this$static, v){
 
 $snapToPixel.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$snapToPixel';
 defineProperties($snapToPixel, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$snapToPixel'}});
+function $updateHoverInfo(this$static){
+  var bef, i, mx, my, name_0, player, sb, v;
+  this$static.m_hoverAddr = -1;
+  if (this$static.m_isHovering && this$static.m_hoverX >= 0 && this$static.m_hoverY >= 0 && this$static.m_hoverX < this$static.VIS_WIDTH_PX && this$static.m_hoverY < this$static.VIS_HEIGHT_PX) {
+    mx = $hoveredColumn(this$static);
+    my = $hoveredRow(this$static);
+    mx >= 0 && mx < this$static.BOARD_WIDTH && my >= 0 && my < this$static.BOARD_HEIGHT && (this$static.m_hoverAddr = mx + my * this$static.BOARD_WIDTH);
+  }
+  if (this$static.m_hoverAddr == -1) {
+    this$static.m_hoverCellInfo.style.display = 'none';
+    return;
+  }
+  sb = new StringBuilder;
+  sb.string += '0x';
+  $append_4(sb, hex4(this$static.m_hoverAddr));
+  if (this$static.m_mem) {
+    v = $readByte(this$static.m_mem, this$static.m_hoverAddr + $intern_18) & 255;
+    sb.string += ': 0x';
+    $append_4(sb, ($clinit_Format() , hex_chars[(v & 240) >> 4] + ('' + hex_chars[v & 15])));
+    sb.string += ' (';
+    bef = sb.string.length;
+    sb.string += v;
+    sb.string += ')';
+    for (i = sb.string.length - bef; i < 5; ++i)
+      sb.string += '\xA0';
+    player = this$static._data[this$static.m_hoverAddr];
+    if (player != -1) {
+      name_0 = $getWarrior(this$static.m_currentWar, player).m_name;
+      sb.string += '  Player: ';
+      $append_4(sb, name_0.length > 20?(checkCriticalStringBounds(0, 20, name_0.length) , name_0.substr(0, 20)):name_0);
+    }
+  }
+  this$static.m_hoverCellInfo.style.display = '';
+  setInnerText(this$static.m_hoverCellInfo, sb.string);
+}
+
+$updateHoverInfo.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$updateHoverInfo';
+defineProperties($updateHoverInfo, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$updateHoverInfo'}});
 function Canvas_0(){
   var cw;
   JComponent_0.call(this, 'warCanvas');
@@ -6600,6 +6672,13 @@ _.j_warCanvas_click_0 = function j_warCanvas_click(x_0, y_0){
 ;
 _.j_warCanvas_click_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_click';
 defineProperties(_.j_warCanvas_click_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_click'}});
+_.j_warCanvas_hideCurrent_0 = function j_warCanvas_hideCurrent(){
+  this.m_isHovering = false;
+  $updateHoverInfo(this);
+}
+;
+_.j_warCanvas_hideCurrent_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_hideCurrent';
+defineProperties(_.j_warCanvas_hideCurrent_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_hideCurrent'}});
 _.j_warCanvas_repaint_0 = function j_warCanvas_repaint(){
   $paint(this);
 }
@@ -6618,37 +6697,10 @@ _.j_warCanvas_setTransform_0 = function j_warCanvas_setTransform(hscale, vscale,
 _.j_warCanvas_setTransform_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_setTransform';
 defineProperties(_.j_warCanvas_setTransform_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_setTransform'}});
 _.j_warCanvas_showCurrent_0 = function j_warCanvas_showCurrent(x_0, y_0){
-  var addr, bef, i, mx, my, player, sb, v;
-  if (!this.m_mem || x_0 < 0 || y_0 < 0 || x_0 >= this.VIS_WIDTH_PX || y_0 >= this.VIS_HEIGHT_PX) {
-    this.m_hoverCellInfo.style.display = 'none';
-    return;
-  }
-  mx = round_int((x_0 - this.m_zrX) / this.DOT_SIZE / this.m_zrHscale);
-  my = round_int((y_0 - this.m_zrY) / this.DOT_SIZE / this.m_zrVscale);
-  if (mx < 0 || mx >= this.BOARD_WIDTH || my < 0 || my >= this.BOARD_HEIGHT) {
-    this.m_hoverCellInfo.style.display = 'none';
-    return;
-  }
-  addr = mx + my * this.BOARD_WIDTH & $intern_0;
-  v = $readByte(this.m_mem, addr + $intern_18) & 255;
-  sb = new StringBuilder;
-  sb.string += '0x';
-  $append_4(sb, hex4(addr));
-  sb.string += ': 0x';
-  $append_4(sb, ($clinit_Format() , hex_chars[(v & 240) >> 4] + ('' + hex_chars[v & 15])));
-  sb.string += ' (';
-  bef = sb.string.length;
-  sb.string += v;
-  sb.string += ')';
-  for (i = sb.string.length - bef; i < 5; ++i)
-    sb.string += '\xA0';
-  player = this._data[mx + (my << this.BOARD_WIDTH_BITS)];
-  if (player != -1) {
-    sb.string += '  Player: ';
-    $append_4(sb, $substring_1($getWarrior(this.m_currentWar, player).m_name, 0, 20));
-  }
-  this.m_hoverCellInfo.style.display = '';
-  setInnerText(this.m_hoverCellInfo, sb.string);
+  this.m_isHovering = true;
+  this.m_hoverX = x_0;
+  this.m_hoverY = y_0;
+  $updateHoverInfo(this);
 }
 ;
 _.j_warCanvas_showCurrent_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_warCanvas_showCurrent';
@@ -6674,7 +6726,11 @@ _.m_cursorX = 0;
 _.m_cursorY = 0;
 _.m_dpr = 1;
 _.m_gridStep = 32;
+_.m_hoverAddr = -1;
+_.m_hoverX = 0;
+_.m_hoverY = 0;
 _.m_indebug = false;
+_.m_isHovering = false;
 _.m_mem = null;
 _.m_paintedPointerCount = 0;
 _.m_showContent = false;

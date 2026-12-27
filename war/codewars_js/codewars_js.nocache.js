@@ -360,8 +360,8 @@ function codewars_js(){
     }
     var strongName;
     try {
-      unflattenKeylistIntoAnswers(['gecko1_8'], 'CF01B9DA872E6E97F66931FF6E910CBB');
-      unflattenKeylistIntoAnswers(['safari'], 'CF01B9DA872E6E97F66931FF6E910CBB' + ':1');
+      unflattenKeylistIntoAnswers(['gecko1_8'], '5B63AF49CC28CE17A373DF746982D003');
+      unflattenKeylistIntoAnswers(['safari'], '5B63AF49CC28CE17A373DF746982D003' + ':1');
       strongName = answers[computePropValue('user.agent')];
       var idx = strongName.indexOf(':');
       if (idx != -1) {

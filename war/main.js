@@ -1797,6 +1797,7 @@ function js_initZoom() {
     warCanvas.addEventListener('wheel', onWarCanvasWheel);
     warCanvas.addEventListener('mousedown', warCanvasDraggable);
     warCanvas.addEventListener('mousemove', mouseMoveShowCurrent);
+    warCanvas.addEventListener('mouseleave', ()=>{ j_warCanvas_hideCurrent() });
 
     warCtx = warCanvas.getContext('2d');
 }
