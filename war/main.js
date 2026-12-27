@@ -469,6 +469,19 @@ function arrayRemove(arr, value) {
 }
 
 
+// The add functions below are also called while loading saved state, so only the button handlers save.
+function triggerAddPlayer()
+{
+    addPlayersPanel()
+    js_save_state()
+}
+
+function triggerAddZombie()
+{
+    addZombieCode()
+    js_save_state()
+}
+
 function addPlayersPanel() {
     if (addPlayerBtn.getAttribute("disabled") == "true")
         return;
@@ -684,6 +697,9 @@ function triggerEraseZombie(buttonElem, elem, num) {
     arrayRemove(g_codeButtonLabels, "player_name_lbl_z" + num)
 
     j_removePlayer('z'+num)
+
+    if (buttonElem !== null) // null when removing all, which also happens while loading saved state
+        js_save_state()
 }
 
 /*
@@ -1126,7 +1142,7 @@ async function load_zip_survivors(file)
             doLoadBinary(obj[2])   
         }
     }
-
+    js_save_state()
 }
 
 
@@ -1147,6 +1163,7 @@ async function load_zip_zombies(file)
         j_srcSelectionChanged(label, 1)
         doLoadBinary(entry.buf)
     }
+    js_save_state()
 }
 
 function triggerUploadBinChanged()
@@ -1159,6 +1176,7 @@ function triggerUploadBinChanged()
     var reader = new FileReader();
     reader.onload = function(e) {
         doLoadBinary(e.target.result)
+        js_save_state()
     }
     reader.onerror = function(e) {
         console.error(e)
