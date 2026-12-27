@@ -329,17 +329,29 @@ input, select, textarea, .codearea:disabled {
 #players_panel[data-dir="v"] #addPlayerBtn { width: 100%; height: 32px; }
 
 /* panel at the top, needs to fit in 118px */
-#players_panel[data-dir="h"] #players_rel { width: max-content; min-width: 100%; }
+#players_panel[data-dir="h"] #players_rel { width: max-content; min-width: 100%; padding-bottom: 5px; }
 #players_panel[data-dir="h"] #cornerBtns { width: 160px; align-content: center; }
 #players_panel[data-dir="h"] .toppic { height: 92px; }
-#players_panel[data-dir="h"] #players_contaier .toppic { width: 150px; }
+/* grows with the name */
+#players_panel[data-dir="h"] #players_contaier .toppic { width: max-content; min-width: 180px; max-width: 320px; }
 #players_panel[data-dir="h"] #addPlayerBtn { width: 36px; height: 92px; }
 #players_panel[data-dir="h"] #pl_frame_zombies { min-width: 140px; }
 #players_panel[data-dir="h"] #zombies_container {
-    grid-template-rows: repeat(2, 24px);
     grid-auto-flow: column;
     grid-auto-columns: max-content;
-    gap: 5px 10px;
+    gap: 4px 10px;
+}
+#players_panel[data-dir="h"] .zomb_sel_but { height: 22px; }
+/* up to 5 zombies in a line */
+#players_panel[data-dir="h"] #zombies_container:has(> :nth-child(6)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, max-content);
+}
+/* there's only place for two lines, scroll to see the rest */
+#players_panel[data-dir="h"] #zombies_container:has(> :nth-child(11)) {
+    max-height: 48px;
+    padding-right: 12px;
+    overflow: hidden auto;
 }
 
 /* ---------------- dividers: a thin line in a wider area to grab ---------------- */
