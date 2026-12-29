@@ -3,7 +3,7 @@ var __gwtModuleFunction = $wnd.codewars_js;
 var $sendStats = __gwtModuleFunction.__sendStats;
 $sendStats('moduleStartup', 'moduleEvalStart');
 var $gwt_version = "2.13.1";
-var $strongName = '5B63AF49CC28CE17A373DF746982D003';
+var $strongName = 'BEF1E54F4A6157E02378BFC547E7F9A7';
 var $gwt = {};
 var $doc = $wnd.document;
 var $moduleName, $moduleBase;
@@ -22,7 +22,7 @@ var $stats = $wnd.__gwtStatsEvent ? function(a) {
 return $wnd.__gwtStatsEvent && $wnd.__gwtStatsEvent(a);
 } : null;
 var $sessionId = $wnd.__gwtStatsSessionId ? $wnd.__gwtStatsSessionId : null;
-var $intern_0 = 65535, $intern_1 = 2147483647, $intern_2 = {3:1, 5:1}, $intern_3 = {3:1, 8:1}, $intern_4 = {3:1, 7:1, 4:1, 8:1}, $intern_5 = {53:1}, $intern_6 = 4194303, $intern_7 = 1048575, $intern_8 = 524288, $intern_9 = 4194304, $intern_10 = 17592186044416, $intern_11 = -17592186044416, $intern_12 = {3:1}, $intern_13 = -65536, $intern_14 = 65280, $intern_15 = 1024, $intern_16 = 2048, $intern_17 = {26:1, 3:1, 7:1, 8:1}, $intern_18 = 65536, $intern_19 = 5.099999904632568, $intern_20 = {66:1, 13:1}, $intern_21 = 1048576, $intern_22 = 0.949999988079071, $intern_23 = 0.800000011920929, $intern_24 = -2147483648, $intern_25 = {l:4194303, m:4194303, h:524287}, $intern_26 = {32:1}, $intern_27 = {3:1, 64:1}, $intern_28 = 15525485, $intern_29 = 5.960464477539063E-8, $intern_30 = 16777216, $intern_31 = 16777215, $intern_32 = 4294967295, $intern_33 = {l:0, m:0, h:524288};
+var $intern_0 = 65535, $intern_1 = 2147483647, $intern_2 = {3:1, 5:1}, $intern_3 = {3:1, 8:1}, $intern_4 = {3:1, 7:1, 4:1, 8:1}, $intern_5 = {53:1}, $intern_6 = 4194303, $intern_7 = 1048575, $intern_8 = 524288, $intern_9 = 4194304, $intern_10 = 17592186044416, $intern_11 = -17592186044416, $intern_12 = {3:1}, $intern_13 = -65536, $intern_14 = 65280, $intern_15 = 1024, $intern_16 = 2048, $intern_17 = {26:1, 3:1, 7:1, 8:1}, $intern_18 = 65536, $intern_19 = 5.099999904632568, $intern_20 = {67:1, 13:1}, $intern_21 = 1048576, $intern_22 = 0.949999988079071, $intern_23 = 0.800000011920929, $intern_24 = -2147483648, $intern_25 = {l:4194303, m:4194303, h:524287}, $intern_26 = {32:1}, $intern_27 = {3:1, 65:1}, $intern_28 = 15525485, $intern_29 = 5.960464477539063E-8, $intern_30 = 16777216, $intern_31 = 16777215, $intern_32 = 4294967295, $intern_33 = {l:0, m:0, h:524288};
 var _, prototypesByTypeId_0, initFnList_0, permutationId = -1;
 function create_com_google_gwt_useragent_client_UserAgent(){
   if (permutationId == 0) {
@@ -683,11 +683,11 @@ function codewars_js$1(){
 
 codewars_js$1.displayName = 'com.client.codewars_js$1.codewars_js$1';
 defineProperties(codewars_js$1, {'name':{'value':'com.client.codewars_js$1.codewars_js$1'}});
-defineClass(116, 1, {}, codewars_js$1);
-var Lcom_client_codewars_1js$1_2_classLit = createForClass('com.client', 'codewars_js/1', 116);
-defineClass(233, 1, {});
+defineClass(118, 1, {}, codewars_js$1);
+var Lcom_client_codewars_1js$1_2_classLit = createForClass('com.client', 'codewars_js/1', 118);
+defineClass(234, 1, {});
 var instance;
-var Lcom_google_gwt_animation_client_AnimationScheduler_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationScheduler', 233);
+var Lcom_google_gwt_animation_client_AnimationScheduler_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationScheduler', 234);
 defineClass(81, 1, {81:1});
 var Lcom_google_gwt_animation_client_AnimationScheduler$AnimationHandle_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationScheduler/AnimationHandle', 81);
 function $isNativelySupported(){
@@ -713,7 +713,7 @@ function requestImpl(cb, element){
 
 requestImpl.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplStandard.requestImpl';
 defineProperties(requestImpl, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplStandard.requestImpl'}});
-defineClass(103, 233, {}, AnimationSchedulerImplStandard);
+defineClass(105, 234, {}, AnimationSchedulerImplStandard);
 _.requestAnimationFrame_0 = function requestAnimationFrame_0(callback, element){
   requestImpl(callback, element);
   return new AnimationSchedulerImplStandard$1;
@@ -721,14 +721,14 @@ _.requestAnimationFrame_0 = function requestAnimationFrame_0(callback, element){
 ;
 _.requestAnimationFrame_0.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplStandard.requestAnimationFrame';
 defineProperties(_.requestAnimationFrame_0, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplStandard.requestAnimationFrame'}});
-var Lcom_google_gwt_animation_client_AnimationSchedulerImplStandard_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplStandard', 103);
+var Lcom_google_gwt_animation_client_AnimationSchedulerImplStandard_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplStandard', 105);
 function AnimationSchedulerImplStandard$1(){
 }
 
 AnimationSchedulerImplStandard$1.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplStandard$1.AnimationSchedulerImplStandard$1';
 defineProperties(AnimationSchedulerImplStandard$1, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplStandard$1.AnimationSchedulerImplStandard$1'}});
-defineClass(194, 81, {81:1}, AnimationSchedulerImplStandard$1);
-var Lcom_google_gwt_animation_client_AnimationSchedulerImplStandard$1_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplStandard/1', 194);
+defineClass(195, 81, {81:1}, AnimationSchedulerImplStandard$1);
+var Lcom_google_gwt_animation_client_AnimationSchedulerImplStandard$1_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplStandard/1', 195);
 function $$init(this$static){
   this$static.animationRequests = new ArrayList;
   this$static.timer = new AnimationSchedulerImplTimer$1(this$static);
@@ -738,8 +738,8 @@ $$init.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplTime
 defineProperties($$init, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplTimer.$$init'}});
 function $updateAnimations(this$static){
   var curAnimations, duration, requestId, requestId$array, requestId$index, requestId$max;
-  curAnimations = initUnidimensionalArray(Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer$AnimationHandleImpl_2_classLit, {213:1, 3:1, 5:1}, 82, this$static.animationRequests.array.length, 0, 1);
-  curAnimations = castTo($toArray_1(this$static.animationRequests, curAnimations), 213);
+  curAnimations = initUnidimensionalArray(Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer$AnimationHandleImpl_2_classLit, {214:1, 3:1, 5:1}, 82, this$static.animationRequests.array.length, 0, 1);
+  curAnimations = castTo($toArray_1(this$static.animationRequests, curAnimations), 214);
   duration = new Duration;
   for (requestId$array = curAnimations , requestId$index = 0 , requestId$max = requestId$array.length; requestId$index < requestId$max; ++requestId$index) {
     requestId = requestId$array[requestId$index];
@@ -758,7 +758,7 @@ function AnimationSchedulerImplTimer(){
 
 AnimationSchedulerImplTimer.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplTimer.AnimationSchedulerImplTimer';
 defineProperties(AnimationSchedulerImplTimer, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplTimer.AnimationSchedulerImplTimer'}});
-defineClass(104, 233, {}, AnimationSchedulerImplTimer);
+defineClass(106, 234, {}, AnimationSchedulerImplTimer);
 _.requestAnimationFrame_0 = function requestAnimationFrame_1(callback, element){
   var requestId;
   requestId = new AnimationSchedulerImplTimer$AnimationHandleImpl(callback);
@@ -769,7 +769,7 @@ _.requestAnimationFrame_0 = function requestAnimationFrame_1(callback, element){
 ;
 _.requestAnimationFrame_0.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplTimer.requestAnimationFrame';
 defineProperties(_.requestAnimationFrame_0, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplTimer.requestAnimationFrame'}});
-var Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplTimer', 104);
+var Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplTimer', 106);
 function $$init_0(this$static){
 }
 
@@ -829,7 +829,7 @@ function setTimeout_0(func, time){
 
 setTimeout_0.displayName = 'com.google.gwt.user.client.Timer.setTimeout';
 defineProperties(setTimeout_0, {'name':{'value':'com.google.gwt.user.client.Timer.setTimeout'}});
-defineClass(195, 1, {});
+defineClass(196, 1, {});
 _.fire = function fire(scheduleCancelCounter){
   if (scheduleCancelCounter != this.cancelCounter) {
     return;
@@ -843,15 +843,15 @@ defineProperties(_.fire, {'name':{'value':'com.google.gwt.user.client.Timer.fire
 _.cancelCounter = 0;
 _.isRepeating = false;
 _.timerId = null;
-var Lcom_google_gwt_user_client_Timer_2_classLit = createForClass('com.google.gwt.user.client', 'Timer', 195);
+var Lcom_google_gwt_user_client_Timer_2_classLit = createForClass('com.google.gwt.user.client', 'Timer', 196);
 function AnimationSchedulerImplTimer$1(this$0){
   this.this$01 = this$0;
 }
 
 AnimationSchedulerImplTimer$1.displayName = 'com.google.gwt.animation.client.AnimationSchedulerImplTimer$1.AnimationSchedulerImplTimer$1';
 defineProperties(AnimationSchedulerImplTimer$1, {'name':{'value':'com.google.gwt.animation.client.AnimationSchedulerImplTimer$1.AnimationSchedulerImplTimer$1'}});
-defineClass(196, 195, {}, AnimationSchedulerImplTimer$1);
-var Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer$1_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplTimer/1', 196);
+defineClass(197, 196, {}, AnimationSchedulerImplTimer$1);
+var Lcom_google_gwt_animation_client_AnimationSchedulerImplTimer$1_2_classLit = createForClass('com.google.gwt.animation.client', 'AnimationSchedulerImplTimer/1', 197);
 function AnimationSchedulerImplTimer$AnimationHandleImpl(callback){
   this.callback = callback;
 }
@@ -884,9 +884,9 @@ function uncheckedConversion(elapsed){
 
 uncheckedConversion.displayName = 'com.google.gwt.core.client.Duration.uncheckedConversion';
 defineProperties(uncheckedConversion, {'name':{'value':'com.google.gwt.core.client.Duration.uncheckedConversion'}});
-defineClass(152, 1, {}, Duration);
+defineClass(154, 1, {}, Duration);
 _.start_0 = 0;
-var Lcom_google_gwt_core_client_Duration_2_classLit = createForClass('com.google.gwt.core.client', 'Duration', 152);
+var Lcom_google_gwt_core_client_Duration_2_classLit = createForClass('com.google.gwt.core.client', 'Duration', 154);
 function isScript(){
   return true;
 }
@@ -1213,8 +1213,8 @@ function JavaScriptExceptionBase(e){
 
 JavaScriptExceptionBase.displayName = 'com.google.gwt.core.client.impl.JavaScriptExceptionBase.JavaScriptExceptionBase';
 defineProperties(JavaScriptExceptionBase, {'name':{'value':'com.google.gwt.core.client.impl.JavaScriptExceptionBase.JavaScriptExceptionBase'}});
-defineClass(122, 56, $intern_4);
-var Lcom_google_gwt_core_client_impl_JavaScriptExceptionBase_2_classLit = createForClass('com.google.gwt.core.client.impl', 'JavaScriptExceptionBase', 122);
+defineClass(124, 56, $intern_4);
+var Lcom_google_gwt_core_client_impl_JavaScriptExceptionBase_2_classLit = createForClass('com.google.gwt.core.client.impl', 'JavaScriptExceptionBase', 124);
 function $clinit_JavaScriptException(){
   $clinit_JavaScriptException = emptyMethod;
   NOT_SET = new Object_0;
@@ -1277,7 +1277,7 @@ function getExceptionName0(e){
 
 getExceptionName0.displayName = 'com.google.gwt.core.client.JavaScriptException.getExceptionName0';
 defineProperties(getExceptionName0, {'name':{'value':'com.google.gwt.core.client.JavaScriptException.getExceptionName0'}});
-defineClass(57, 122, {57:1, 3:1, 7:1, 4:1, 8:1}, JavaScriptException);
+defineClass(57, 124, {57:1, 3:1, 7:1, 4:1, 8:1}, JavaScriptException);
 _.getMessage = function getMessage_0(){
   $ensureInit(this);
   return this.message_0;
@@ -1390,8 +1390,8 @@ function now_1(){
 
 now_1.displayName = 'com.google.gwt.core.client.JsDate.now';
 defineProperties(now_1, {'name':{'value':'com.google.gwt.core.client.JsDate.now'}});
-defineClass(214, 1, {});
-var Lcom_google_gwt_core_client_Scheduler_2_classLit = createForClass('com.google.gwt.core.client', 'Scheduler', 214);
+defineClass(215, 1, {});
+var Lcom_google_gwt_core_client_Scheduler_2_classLit = createForClass('com.google.gwt.core.client', 'Scheduler', 215);
 function apply_0(jsFunction, thisObj, args){
   return jsFunction.apply(thisObj, args);
   var __0;
@@ -1648,9 +1648,9 @@ function runScheduledTasks(tasks, rescheduled){
 
 runScheduledTasks.displayName = 'com.google.gwt.core.client.impl.SchedulerImpl.runScheduledTasks';
 defineProperties(runScheduledTasks, {'name':{'value':'com.google.gwt.core.client.impl.SchedulerImpl.runScheduledTasks'}});
-defineClass(130, 214, {}, SchedulerImpl);
+defineClass(132, 215, {}, SchedulerImpl);
 var INSTANCE;
-var Lcom_google_gwt_core_client_impl_SchedulerImpl_2_classLit = createForClass('com.google.gwt.core.client.impl', 'SchedulerImpl', 130);
+var Lcom_google_gwt_core_client_impl_SchedulerImpl_2_classLit = createForClass('com.google.gwt.core.client.impl', 'SchedulerImpl', 132);
 function $getRepeating(this$static){
   return this$static[0];
 }
@@ -1793,26 +1793,26 @@ $clinit_DOMImpl.displayName = 'com.google.gwt.dom.client.DOMImpl.$clinit';
 defineProperties($clinit_DOMImpl, {'name':{'value':'com.google.gwt.dom.client.DOMImpl.$clinit'}});
 defineClass(53, 1, $intern_5);
 var Lcom_google_gwt_dom_client_DOMImpl_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImpl', 53);
-defineClass(235, 53, $intern_5);
-var Lcom_google_gwt_dom_client_DOMImplStandard_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplStandard', 235);
+defineClass(236, 53, $intern_5);
+var Lcom_google_gwt_dom_client_DOMImplStandard_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplStandard', 236);
 function DOMImplMozilla(){
   $clinit_DOMImpl();
 }
 
 DOMImplMozilla.displayName = 'com.google.gwt.dom.client.DOMImplMozilla.DOMImplMozilla';
 defineProperties(DOMImplMozilla, {'name':{'value':'com.google.gwt.dom.client.DOMImplMozilla.DOMImplMozilla'}});
-defineClass(202, 235, $intern_5, DOMImplMozilla);
-var Lcom_google_gwt_dom_client_DOMImplMozilla_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplMozilla', 202);
-defineClass(236, 235, $intern_5);
-var Lcom_google_gwt_dom_client_DOMImplStandardBase_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplStandardBase', 236);
+defineClass(203, 236, $intern_5, DOMImplMozilla);
+var Lcom_google_gwt_dom_client_DOMImplMozilla_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplMozilla', 203);
+defineClass(237, 236, $intern_5);
+var Lcom_google_gwt_dom_client_DOMImplStandardBase_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplStandardBase', 237);
 function DOMImplWebkit(){
   $clinit_DOMImpl();
 }
 
 DOMImplWebkit.displayName = 'com.google.gwt.dom.client.DOMImplWebkit.DOMImplWebkit';
 defineProperties(DOMImplWebkit, {'name':{'value':'com.google.gwt.dom.client.DOMImplWebkit.DOMImplWebkit'}});
-defineClass(201, 236, $intern_5, DOMImplWebkit);
-var Lcom_google_gwt_dom_client_DOMImplWebkit_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplWebkit', 201);
+defineClass(202, 237, $intern_5, DOMImplWebkit);
+var Lcom_google_gwt_dom_client_DOMImplWebkit_2_classLit = createForClass('com.google.gwt.dom.client', 'DOMImplWebkit', 202);
 function $getCompatMode(this$static){
   return this$static.compatMode;
 }
@@ -2960,7 +2960,7 @@ $onModuleLoad_0.displayName = 'com.google.gwt.user.client.DocumentModeAsserter.$
 defineProperties($onModuleLoad_0, {'name':{'value':'com.google.gwt.user.client.DocumentModeAsserter.$onModuleLoad'}});
 function assertCompileTimeUserAgent(){
   var compileTimeValue, impl, runtimeValue;
-  impl = castTo(create_com_google_gwt_useragent_client_UserAgent(), 113);
+  impl = castTo(create_com_google_gwt_useragent_client_UserAgent(), 115);
   compileTimeValue = impl.getCompileTimeValue();
   runtimeValue = impl.getRuntimeValue();
   if (!$equals_4(compileTimeValue, runtimeValue)) {
@@ -3002,14 +3002,14 @@ function UserAgentAsserter$UserAgentAssertionError(compileTimeValue, runtimeValu
 
 UserAgentAsserter$UserAgentAssertionError.displayName = 'com.google.gwt.useragent.client.UserAgentAsserter$UserAgentAssertionError.UserAgentAsserter$UserAgentAssertionError';
 defineProperties(UserAgentAsserter$UserAgentAssertionError, {'name':{'value':'com.google.gwt.useragent.client.UserAgentAsserter$UserAgentAssertionError.UserAgentAsserter$UserAgentAssertionError'}});
-defineClass(114, 17, $intern_3, UserAgentAsserter$UserAgentAssertionError);
-var Lcom_google_gwt_useragent_client_UserAgentAsserter$UserAgentAssertionError_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentAsserter/UserAgentAssertionError', 114);
+defineClass(116, 17, $intern_3, UserAgentAsserter$UserAgentAssertionError);
+var Lcom_google_gwt_useragent_client_UserAgentAsserter$UserAgentAssertionError_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentAsserter/UserAgentAssertionError', 116);
 function UserAgentImplGecko1_8(){
 }
 
 UserAgentImplGecko1_8.displayName = 'com.google.gwt.useragent.client.UserAgentImplGecko1_8.UserAgentImplGecko1_8';
 defineProperties(UserAgentImplGecko1_8, {'name':{'value':'com.google.gwt.useragent.client.UserAgentImplGecko1_8.UserAgentImplGecko1_8'}});
-defineClass(132, 1, {113:1}, UserAgentImplGecko1_8);
+defineClass(134, 1, {115:1}, UserAgentImplGecko1_8);
 _.getCompileTimeValue = function getCompileTimeValue(){
   return 'gecko1_8';
 }
@@ -3033,13 +3033,13 @@ _.getRuntimeValue = function getRuntimeValue(){
 ;
 _.getRuntimeValue.displayName = 'com.google.gwt.useragent.client.UserAgentImplGecko1_8.getRuntimeValue';
 defineProperties(_.getRuntimeValue, {'name':{'value':'com.google.gwt.useragent.client.UserAgentImplGecko1_8.getRuntimeValue'}});
-var Lcom_google_gwt_useragent_client_UserAgentImplGecko1_18_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentImplGecko1_8', 132);
+var Lcom_google_gwt_useragent_client_UserAgentImplGecko1_18_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentImplGecko1_8', 134);
 function UserAgentImplSafari(){
 }
 
 UserAgentImplSafari.displayName = 'com.google.gwt.useragent.client.UserAgentImplSafari.UserAgentImplSafari';
 defineProperties(UserAgentImplSafari, {'name':{'value':'com.google.gwt.useragent.client.UserAgentImplSafari.UserAgentImplSafari'}});
-defineClass(131, 1, {113:1}, UserAgentImplSafari);
+defineClass(133, 1, {115:1}, UserAgentImplSafari);
 _.getCompileTimeValue = function getCompileTimeValue_0(){
   return 'safari';
 }
@@ -3063,7 +3063,7 @@ _.getRuntimeValue = function getRuntimeValue_0(){
 ;
 _.getRuntimeValue.displayName = 'com.google.gwt.useragent.client.UserAgentImplSafari.getRuntimeValue';
 defineProperties(_.getRuntimeValue, {'name':{'value':'com.google.gwt.useragent.client.UserAgentImplSafari.getRuntimeValue'}});
-var Lcom_google_gwt_useragent_client_UserAgentImplSafari_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentImplSafari', 131);
+var Lcom_google_gwt_useragent_client_UserAgentImplSafari_2_classLit = createForClass('com.google.gwt.useragent.client', 'UserAgentImplSafari', 133);
 function $clinit_DomGlobal(){
   $clinit_DomGlobal = emptyMethod;
   document_0 = $wnd.window.document;
@@ -5079,9 +5079,9 @@ function Cpu(state, memory){
 
 Cpu.displayName = 'il.co.codeguru.corewars8086.cpu.Cpu.Cpu';
 defineProperties(Cpu, {'name':{'value':'il.co.codeguru.corewars8086.cpu.Cpu.Cpu'}});
-defineClass(203, 1, {}, Cpu);
+defineClass(204, 1, {}, Cpu);
 var PARITY_TABLE;
-var Lil_co_codeguru_corewars8086_cpu_Cpu_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'Cpu', 203);
+var Lil_co_codeguru_corewars8086_cpu_Cpu_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'Cpu', 204);
 function CpuException(){
   Exception.call(this);
 }
@@ -5333,7 +5333,7 @@ function CpuState(){
 
 CpuState.displayName = 'il.co.codeguru.corewars8086.cpu.CpuState.CpuState';
 defineProperties(CpuState, {'name':{'value':'il.co.codeguru.corewars8086.cpu.CpuState.CpuState'}});
-defineClass(182, 1, {}, CpuState);
+defineClass(183, 1, {}, CpuState);
 _.m_ax = 0;
 _.m_bomb1count = 0;
 _.m_bomb2count = 0;
@@ -5351,7 +5351,7 @@ _.m_ip = 0;
 _.m_si = 0;
 _.m_sp = 0;
 _.m_ss = 0;
-var Lil_co_codeguru_corewars8086_cpu_CpuState_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'CpuState', 182);
+var Lil_co_codeguru_corewars8086_cpu_CpuState_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'CpuState', 183);
 function DivisionException(){
   CpuException.call(this);
 }
@@ -5535,10 +5535,10 @@ function IndirectAddressingDecoder(state, memory, fetcher){
 
 IndirectAddressingDecoder.displayName = 'il.co.codeguru.corewars8086.cpu.IndirectAddressingDecoder.IndirectAddressingDecoder';
 defineProperties(IndirectAddressingDecoder, {'name':{'value':'il.co.codeguru.corewars8086.cpu.IndirectAddressingDecoder.IndirectAddressingDecoder'}});
-defineClass(209, 1, {}, IndirectAddressingDecoder);
+defineClass(210, 1, {}, IndirectAddressingDecoder);
 _.m_memIndex = 0;
 _.m_regIndex = 0;
-var Lil_co_codeguru_corewars8086_cpu_IndirectAddressingDecoder_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'IndirectAddressingDecoder', 209);
+var Lil_co_codeguru_corewars8086_cpu_IndirectAddressingDecoder_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'IndirectAddressingDecoder', 210);
 function IntOpcodeException(){
   CpuException.call(this);
 }
@@ -5581,8 +5581,8 @@ function OpcodeFetcher(state, memory){
 
 OpcodeFetcher.displayName = 'il.co.codeguru.corewars8086.cpu.OpcodeFetcher.OpcodeFetcher';
 defineProperties(OpcodeFetcher, {'name':{'value':'il.co.codeguru.corewars8086.cpu.OpcodeFetcher.OpcodeFetcher'}});
-defineClass(208, 1, {}, OpcodeFetcher);
-var Lil_co_codeguru_corewars8086_cpu_OpcodeFetcher_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'OpcodeFetcher', 208);
+defineClass(209, 1, {}, OpcodeFetcher);
+var Lil_co_codeguru_corewars8086_cpu_OpcodeFetcher_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'OpcodeFetcher', 209);
 function $getReg16_0(this$static, index_0){
   switch (index_0) {
     case 0:
@@ -5745,8 +5745,8 @@ function RegisterIndexingDecoder(state){
 
 RegisterIndexingDecoder.displayName = 'il.co.codeguru.corewars8086.cpu.RegisterIndexingDecoder.RegisterIndexingDecoder';
 defineProperties(RegisterIndexingDecoder, {'name':{'value':'il.co.codeguru.corewars8086.cpu.RegisterIndexingDecoder.RegisterIndexingDecoder'}});
-defineClass(109, 1, {}, RegisterIndexingDecoder);
-var Lil_co_codeguru_corewars8086_cpu_RegisterIndexingDecoder_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'RegisterIndexingDecoder', 109);
+defineClass(111, 1, {}, RegisterIndexingDecoder);
+var Lil_co_codeguru_corewars8086_cpu_RegisterIndexingDecoder_2_classLit = createForClass('il.co.codeguru.corewars8086.cpu', 'RegisterIndexingDecoder', 111);
 function UnimplementedOpcodeException(){
   CpuException.call(this);
 }
@@ -5826,6 +5826,8 @@ function $$init_5(this$static){
   this$static.VIS_HEIGHT = this$static.VIS_HEIGHT_PX / this$static.DOT_SIZE | 0;
   this$static.m_reg_ptrs = new HashMap;
   this$static.m_reg_refcounts = initUnidimensionalArray(I_classLit, $intern_12, 10, 16, 15, 1);
+  this$static.m_ptrStateAccess = new CpuFrame$StateAccess;
+  this$static.m_ptrParser = new ExpressionParser;
   this$static.m_turtle = new Canvas$Turtle;
   this$static.m_painterdPointers = initUnidimensionalArray(I_classLit, $intern_12, 10, 20, 15, 1);
   this$static.m_contentVisibleRect = new Canvas$Rect;
@@ -5834,17 +5836,11 @@ function $$init_5(this$static){
 $$init_5.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$$init';
 defineProperties($$init_5, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$$init'}});
 function $calcGridStep(this$static){
-  var rc;
-  rc = round_int(this$static.m_zrVscale) * this$static.DOT_SCALE;
-  if (rc >= 16)
-    return 2;
-  if (rc >= 8)
-    return 4;
-  if (rc >= 4)
-    return 8;
-  if (rc >= 2)
-    return 16;
-  return 32;
+  var step;
+  step = 16;
+  while (step > 1 && (step / 2 | 0) * this$static.DOT_SIZE * this$static.m_zrHscale >= 32)
+    step = step / 2 | 0;
+  return step;
 }
 
 $calcGridStep.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$calcGridStep';
@@ -5937,6 +5933,14 @@ function $exportMethods(this$static){
     that.j_reg_ptr_elem_moved_0(a, b, c);
   }
   );
+  $wnd.j_check_custom_ptr = $entry(function(s){
+    return that.j_check_custom_ptr_0(s);
+  }
+  );
+  $wnd.j_custom_ptr_enabled = $entry(function(a, b, s){
+    that.j_custom_ptr_enabled_0(a, b, s);
+  }
+  );
   $wnd.j_reg_ptr_enabled = $entry(function(a, b){
     that.j_reg_ptr_enabled_0(a, b);
   }
@@ -5954,6 +5958,47 @@ function $fillCell(this$static, x_0, y_0){
 
 $fillCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillCell';
 defineProperties($fillCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillCell'}});
+function $fillColumnLine(this$static, x_0, top_0, height){
+  var origin_0;
+  this$static.ctx.fillRect((origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale), top_0, 1 / (this$static.m_zrHscale * this$static.m_dpr), height);
+}
+
+$fillColumnLine.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillColumnLine';
+defineProperties($fillColumnLine, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillColumnLine'}});
+function $fillOwnedCell(this$static, x_0, y_0, color_0){
+  var origin_0, origin0, origin1, origin2, origin3, origin4;
+  this$static.ctx.fillStyle = color_0.m_str;
+  $fillCell(this$static, x_0, y_0);
+  if (this$static.m_showCellLines) {
+    this$static.ctx.fillStyle = this$static.m_ownedColumnLineColor;
+    $fillColumnLine(this$static, x_0, (origin0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin0) - origin0) / this$static.m_zrVscale), (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y_0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale - (origin2 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin2) - origin2) / this$static.m_zrVscale)));
+  }
+  this$static.ctx.fillStyle = this$static.m_ownedRowLineColor;
+  $fillRowLine(this$static, y_0, (origin3 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin3) - origin3) / this$static.m_zrHscale), (origin4 = this$static.m_zrX + 45 , ($snapToPixel(this$static, (x_0 + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin4) - origin4) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)));
+}
+
+$fillOwnedCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillOwnedCell';
+defineProperties($fillOwnedCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillOwnedCell'}});
+function $fillRowLine(this$static, y_0, left, width_0){
+  var origin_0;
+  this$static.ctx.fillRect(left, (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale), width_0, 1 / (this$static.m_zrVscale * this$static.m_dpr));
+}
+
+$fillRowLine.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$fillRowLine';
+defineProperties($fillRowLine, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$fillRowLine'}});
+function $getCellColor(this$static, x_0, y_0){
+  var altColor, cellVal, flags, ipHere;
+  cellVal = this$static._data[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)];
+  if (cellVal == -1)
+    return null;
+  flags = this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)];
+  ipHere = (flags & 1) != 0;
+  altColor = this$static.m_alt_opcode_color && (flags & 2) != 0;
+  return $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), cellVal, ipHere, altColor);
+}
+
+$getCellColor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$getCellColor';
+defineProperties($getCellColor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$getCellColor'}});
 function $hoveredColumn(this$static){
   var mx, origin_0, origin0;
   mx = round_int((this$static.m_hoverX - this$static.m_zrX) / this$static.DOT_SIZE / this$static.m_zrHscale);
@@ -6139,26 +6184,28 @@ function $moveCursor(this$static, dx, dy){
 $moveCursor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$moveCursor';
 defineProperties($moveCursor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$moveCursor'}});
 function $paint(this$static){
-  var barHeight, col, frameHeight, frameWidth, frameX, frameY, pixel, rx, ry, scaledDot, step, textVisible, x_0, x0, xcoord, y_0, y0, ycoord;
+  var barHeight, frameHeight, frameWidth, frameX, frameY, pixel, rx, ry, scaledDot, step, x_0, x0, xcoord, y_0, y0, ycoord;
   this$static.m_marginColor = themeColor('--map-margin');
   this$static.m_fieldColor = themeColor('--map-field');
-  this$static.m_gridColor = themeColor('--map-grid');
+  this$static.m_columnLineColor = themeColor('--map-column-line');
+  this$static.m_rowLineColor = themeColor('--map-row-line');
+  this$static.m_cellLineColor = themeColor('--map-cell-line');
+  this$static.m_ownedColumnLineColor = themeColor('--map-owned-column-line');
+  this$static.m_ownedRowLineColor = themeColor('--map-owned-row-line');
   this$static.m_borderColor = themeColor('--map-border');
   this$static.m_labelColor = themeColor('--map-label');
   this$static.m_gridStep = $calcGridStep(this$static);
+  this$static.m_showCellLines = this$static.DOT_SIZE * this$static.m_zrHscale >= 8;
   this$static.ctx.fillStyle = this$static.m_marginColor;
   this$static.ctx.fillRect(0, 0, this$static.CANVAS_WIDTH + 1, this$static.CANVAS_HEIGHT + 1);
   $saveAndEnter(this$static);
-  this$static.ctx.fillStyle = this$static.m_fieldColor;
-  this$static.ctx.fillRect(0, 0, this$static.BOARD_WIDTH_PX, this$static.BOARD_HEIGHT_PX);
-  $paintGrid(this$static);
+  $paintEmptyBoard(this$static);
   this$static.m_showContent && (this$static.ctx.font = '' + 2.3 * this$static.DOT_SCALE + 'px monospace');
-  for (y0 = 0; y0 < this$static.BOARD_HEIGHT; y0++) {
-    for (x0 = 0; x0 < this$static.BOARD_WIDTH; x0++) {
-      textVisible = this$static.m_showContent && $isInside(this$static.m_contentVisibleRect, x0, y0);
-      col = $paintMemCellBack(this$static, x0, y0);
-      textVisible && $paintTextValue(this$static, x0, y0, col);
-    }
+  $paintOwnedCells(this$static);
+  if (this$static.m_showContent) {
+    for (y0 = 0; y0 < this$static.BOARD_HEIGHT; y0++)
+      for (x0 = 0; x0 < this$static.BOARD_WIDTH; x0++)
+        $isInside(this$static.m_contentVisibleRect, x0, y0) && $paintTextValue(this$static, x0, y0, $getCellColor(this$static, x0, y0));
   }
   this$static.m_showContent && this$static.m_intervalId != null && $paintCursor(this$static, true);
   this$static.ctx.restore();
@@ -6235,46 +6282,97 @@ function $paintCursor(this$static, isOn){
 
 $paintCursor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintCursor';
 defineProperties($paintCursor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintCursor'}});
+function $paintEmptyBoard(this$static){
+  var x_0, x0, y_0, y0;
+  this$static.ctx.fillStyle = this$static.m_fieldColor;
+  this$static.ctx.fillRect(0, 0, this$static.BOARD_WIDTH_PX, this$static.BOARD_HEIGHT_PX);
+  if (this$static.m_showCellLines) {
+    this$static.ctx.fillStyle = this$static.m_cellLineColor;
+    for (x0 = 1; x0 < this$static.BOARD_WIDTH; ++x0)
+      $fillColumnLine(this$static, x0, 0, this$static.BOARD_HEIGHT_PX);
+    for (y0 = 1; y0 < this$static.BOARD_HEIGHT; ++y0)
+      $fillRowLine(this$static, y0, 0, this$static.BOARD_WIDTH_PX);
+  }
+  this$static.ctx.fillStyle = this$static.m_rowLineColor;
+  for (y_0 = this$static.m_gridStep; y_0 < this$static.BOARD_HEIGHT; y_0 += this$static.m_gridStep)
+    $fillRowLine(this$static, y_0, 0, this$static.BOARD_WIDTH_PX);
+  this$static.ctx.fillStyle = this$static.m_columnLineColor;
+  for (x_0 = this$static.m_gridStep; x_0 < this$static.BOARD_WIDTH; x_0 += this$static.m_gridStep)
+    $fillColumnLine(this$static, x_0, 0, this$static.BOARD_HEIGHT_PX);
+}
+
+$paintEmptyBoard.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyBoard';
+defineProperties($paintEmptyBoard, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyBoard'}});
 function $paintEmptyCell(this$static, x_0, y_0){
-  var origin_0, origin0, origin1, origin2, origin3, origin4, origin5, origin6;
+  var isGridColumn, isGridRow, origin_0, origin0, origin1;
   this$static.ctx.fillStyle = this$static.m_fieldColor;
   $fillCell(this$static, x_0, y_0);
-  this$static.ctx.fillStyle = this$static.m_gridColor;
-  x_0 > 0 && x_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect((origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale), 1 / (this$static.m_zrHscale * this$static.m_dpr), (origin2 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y_0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin2) - origin2) / this$static.m_zrVscale - (origin3 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin3) - origin3) / this$static.m_zrVscale)));
-  y_0 > 0 && y_0 % this$static.m_gridStep == 0 && this$static.ctx.fillRect((origin4 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin4) - origin4) / this$static.m_zrHscale), (origin5 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin5) - origin5) / this$static.m_zrVscale), (origin6 = this$static.m_zrX + 45 , ($snapToPixel(this$static, (x_0 + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin6) - origin6) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)), 1 / (this$static.m_zrVscale * this$static.m_dpr));
+  isGridRow = y_0 % this$static.m_gridStep == 0;
+  isGridColumn = x_0 % this$static.m_gridStep == 0;
+  if (y_0 > 0 && (isGridRow || this$static.m_showCellLines)) {
+    this$static.ctx.fillStyle = isGridRow?this$static.m_rowLineColor:this$static.m_cellLineColor;
+    $fillRowLine(this$static, y_0, (origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), (origin1 = this$static.m_zrX + 45 , ($snapToPixel(this$static, (x_0 + 1) * this$static.DOT_SIZE * this$static.m_zrHscale + origin1) - origin1) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)));
+  }
+  if (x_0 > 0 && (isGridColumn || this$static.m_showCellLines)) {
+    this$static.ctx.fillStyle = isGridColumn?this$static.m_columnLineColor:this$static.m_cellLineColor;
+    $fillColumnLine(this$static, x_0, (origin0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin0) - origin0) / this$static.m_zrVscale), (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y_0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale - (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale)));
+  }
 }
 
 $paintEmptyCell.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyCell';
 defineProperties($paintEmptyCell, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintEmptyCell'}});
-function $paintGrid(this$static){
-  var origin_0, origin0, x_0, y_0;
-  this$static.ctx.fillStyle = this$static.m_gridColor;
-  for (x_0 = this$static.m_gridStep; x_0 < this$static.BOARD_WIDTH; x_0 += this$static.m_gridStep)
-    this$static.ctx.fillRect((origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), 0, 1 / (this$static.m_zrHscale * this$static.m_dpr), this$static.BOARD_HEIGHT_PX);
-  for (y_0 = this$static.m_gridStep; y_0 < this$static.BOARD_HEIGHT; y_0 += this$static.m_gridStep)
-    this$static.ctx.fillRect(0, (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale), this$static.BOARD_WIDTH_PX, 1 / (this$static.m_zrVscale * this$static.m_dpr));
-}
-
-$paintGrid.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintGrid';
-defineProperties($paintGrid, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintGrid'}});
 function $paintMemCellBack(this$static, x_0, y_0){
-  var altColor, cellVal, col, flags, ipHere;
-  flags = this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)];
-  ipHere = (flags & 1) != 0;
-  altColor = this$static.m_alt_opcode_color && (flags & 2) != 0;
-  cellVal = this$static._data[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)];
-  if (cellVal == -1)
-    return null;
-  col = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), cellVal, ipHere, altColor);
-  if (col) {
-    this$static.ctx.fillStyle = col.m_str;
-    $fillCell(this$static, x_0, y_0);
-  }
+  var col;
+  col = $getCellColor(this$static, x_0, y_0);
+  !!col && $fillOwnedCell(this$static, x_0, y_0, col);
   return col;
 }
 
 $paintMemCellBack.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintMemCellBack';
 defineProperties($paintMemCellBack, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintMemCellBack'}});
+function $paintOwnedCells(this$static){
+  var col, height, origin_0, origin0, origin1, origin2, origin3, start_0, top_0, x_0, x0, x1, y_0, y0, y1;
+  for (y0 = 0; y0 < this$static.BOARD_HEIGHT; y0++) {
+    top_0 = (origin0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin0) - origin0) / this$static.m_zrVscale);
+    height = (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, (y0 + 1) * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale - top_0);
+    x0 = 0;
+    while (x0 < this$static.BOARD_WIDTH) {
+      col = $getCellColor(this$static, x0, y0);
+      start_0 = x0++;
+      if (!col)
+        continue;
+      while (x0 < this$static.BOARD_WIDTH && $getCellColor(this$static, x0, y0) == col)
+        ++x0;
+      this$static.ctx.fillStyle = col.m_str;
+      this$static.ctx.fillRect((origin2 = this$static.m_zrX + 45 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin2) - origin2) / this$static.m_zrHscale), top_0, (origin3 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin3) - origin3) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)), height);
+    }
+  }
+  this$static.ctx.fillStyle = this$static.m_ownedColumnLineColor;
+  for (x1 = 0; this$static.m_showCellLines && x1 < this$static.BOARD_WIDTH; x1++) {
+    y1 = 0;
+    while (y1 < this$static.BOARD_HEIGHT) {
+      start_0 = y1;
+      while (y1 < this$static.BOARD_HEIGHT && this$static._data[x1 + (y1 << this$static.BOARD_WIDTH_BITS)] != -1)
+        ++y1;
+      y1 > start_0 && $fillColumnLine(this$static, x1, (origin0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin0) - origin0) / this$static.m_zrVscale), (origin1 = this$static.m_zrY + 20 , ($snapToPixel(this$static, y1 * this$static.DOT_SIZE * this$static.m_zrVscale + origin1) - origin1) / this$static.m_zrVscale - (origin_0 = this$static.m_zrY + 20 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrVscale + origin_0) - origin_0) / this$static.m_zrVscale)));
+      ++y1;
+    }
+  }
+  this$static.ctx.fillStyle = this$static.m_ownedRowLineColor;
+  for (y_0 = 0; y_0 < this$static.BOARD_HEIGHT; y_0++) {
+    x_0 = 0;
+    while (x_0 < this$static.BOARD_WIDTH) {
+      start_0 = x_0;
+      while (x_0 < this$static.BOARD_WIDTH && this$static._data[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] != -1)
+        ++x_0;
+      x_0 > start_0 && $fillRowLine(this$static, y_0, (origin0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin0) - origin0) / this$static.m_zrHscale), (origin1 = this$static.m_zrX + 45 , ($snapToPixel(this$static, x_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin1) - origin1) / this$static.m_zrHscale - (origin_0 = this$static.m_zrX + 45 , ($snapToPixel(this$static, start_0 * this$static.DOT_SIZE * this$static.m_zrHscale + origin_0) - origin_0) / this$static.m_zrHscale)));
+      ++x_0;
+    }
+  }
+}
+
+$paintOwnedCells.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$paintOwnedCells';
+defineProperties($paintOwnedCells, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.$paintOwnedCells'}});
 function $paintPixel(this$static, number, color_0, value_0){
   var needClip;
   needClip = this$static.competition.speed_0 != 50000;
@@ -6296,8 +6394,7 @@ function $paintPixel_0(this$static, x_0, y_0, colorByte, value_0, doResetAltOpco
   doResetAltOpcode?(this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] = (this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] & -3) << 24 >> 24):(altColor = this$static.m_alt_opcode_color && (this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] & 2) != 0);
   if (colorByte != -1) {
     color_0 = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), colorByte, false, altColor);
-    this$static.ctx.fillStyle = color_0.m_str;
-    $fillCell(this$static, x_0, y_0);
+    $fillOwnedCell(this$static, x_0, y_0, color_0);
   }
    else {
     $paintEmptyCell(this$static, x_0, y_0);
@@ -6316,8 +6413,7 @@ function $paintPointer(this$static, number, colorByte){
   $saveAndEnter(this$static);
   altColor = this$static.m_alt_opcode_color && (this$static._flags[x_0 + (y_0 << this$static.BOARD_WIDTH_BITS)] & 2) != 0;
   color_0 = $getColor(($clinit_ColorHolder() , $clinit_ColorHolder() , ins), colorByte, true, altColor);
-  this$static.ctx.fillStyle = color_0.m_str;
-  $fillCell(this$static, x_0, y_0);
+  $fillOwnedCell(this$static, x_0, y_0, color_0);
   this$static.m_showContent && $paintTextValue(this$static, x_0, y_0, color_0);
   this$static.ctx.restore();
 }
@@ -6336,11 +6432,29 @@ function $paintRegPtrLines(this$static){
   state = warrior.m_state;
   this$static.ctx.beginPath();
   for (rp$iterator = (outerIter = new AbstractHashMap$EntrySetIterator((new AbstractHashMap$EntrySet((new AbstractMap$2(this$static.m_reg_ptrs)).this$01)).this$01) , new AbstractMap$2$1(outerIter)); rp$iterator.val$outerIter2.hasNext;) {
-    rp = (entry = $next_1(rp$iterator.val$outerIter2) , castTo(entry.getValue(), 67));
+    rp = (entry = $next_1(rp$iterator.val$outerIter2) , castTo(entry.getValue(), 61));
     if (!rp)
       continue;
-    addr = $getByIndex(state, rp.reg_idx);
-    seg = $getByIndex(state, rp.seg_idx);
+    if (rp.expr) {
+      this$static.m_ptrStateAccess.state = state;
+      this$static.m_ptrStateAccess.memory = this$static.competition.currentWar.m_core;
+      try {
+        addr = rp.expr.offset.eval_0() << 16 >> 16;
+        seg = rp.expr.seg?rp.expr.seg.eval_0() << 16 >> 16:state.m_ds;
+      }
+       catch ($e0) {
+        $e0 = toJava($e0);
+        if (instanceOf($e0, 7)) {
+          continue;
+        }
+         else 
+          throw toJs($e0);
+      }
+    }
+     else {
+      addr = $getByIndex(state, rp.reg_idx);
+      seg = $getByIndex(state, rp.seg_idx);
+    }
     addrInsideArena = linearAddress_0(seg, addr) - $intern_18;
     if (addrInsideArena < 0 || addrInsideArena > $intern_18)
       continue;
@@ -6404,7 +6518,11 @@ defineProperties($paintTextValue, {'name':{'value':'il.co.codeguru.corewars8086.
 function $readThemeColors(this$static){
   this$static.m_marginColor = themeColor('--map-margin');
   this$static.m_fieldColor = themeColor('--map-field');
-  this$static.m_gridColor = themeColor('--map-grid');
+  this$static.m_columnLineColor = themeColor('--map-column-line');
+  this$static.m_rowLineColor = themeColor('--map-row-line');
+  this$static.m_cellLineColor = themeColor('--map-cell-line');
+  this$static.m_ownedColumnLineColor = themeColor('--map-owned-column-line');
+  this$static.m_ownedRowLineColor = themeColor('--map-owned-row-line');
   this$static.m_borderColor = themeColor('--map-border');
   this$static.m_labelColor = themeColor('--map-label');
 }
@@ -6424,7 +6542,7 @@ defineProperties($redoTransform, {'name':{'value':'il.co.codeguru.corewars8086.g
 function $registerManullyChanged(this$static, rindex){
   if (!this$static.m_show_reg_ptrs)
     return;
-  this$static.m_reg_refcounts[rindex] > 0 && $paint(this$static);
+  (this$static.m_reg_refcounts[rindex] > 0 || this$static.m_custom_ptr_count > 0) && $paint(this$static);
 }
 
 $registerManullyChanged.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.$registerManullyChanged';
@@ -6527,6 +6645,8 @@ function Canvas_0(){
   this.VIS_HEIGHT = this.VIS_HEIGHT_PX / this.DOT_SIZE | 0;
   this.m_reg_ptrs = new HashMap;
   this.m_reg_refcounts = initUnidimensionalArray(I_classLit, $intern_12, 10, 16, 15, 1);
+  this.m_ptrStateAccess = new CpuFrame$StateAccess;
+  this.m_ptrParser = new ExpressionParser;
   this.m_turtle = new Canvas$Turtle;
   this.m_painterdPointers = initUnidimensionalArray(I_classLit, $intern_12, 10, 20, 15, 1);
   this.m_contentVisibleRect = new Canvas$Rect;
@@ -6534,6 +6654,7 @@ function Canvas_0(){
   cw = s_instance;
   this.competition = cw.competition;
   $makeClipAreas(this);
+  this.m_ptrParser.m_stateAccess = this.m_ptrStateAccess;
   this.m_dummyInput = castToNative(($clinit_DomGlobal() , document_0).getElementById('warCanvasDummyInput'), $wnd.HTMLInputElement);
   this.m_hoverCellInfo = castToNative(document_0.getElementById('hoverCellInfo'), $wnd.HTMLElement);
   $exportMethods(this);
@@ -6585,7 +6706,7 @@ function themeColor(name_0){
 
 themeColor.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.themeColor';
 defineProperties(themeColor, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.themeColor'}});
-defineClass(170, 44, {}, Canvas_0);
+defineClass(171, 44, {}, Canvas_0);
 _.j_canvasResized_0 = function j_canvasResized(w, h){
   $canvasSizeChanged(this, w, h);
   $paint(this);
@@ -6616,9 +6737,55 @@ _.j_changed_reg_in_mem_0 = function j_changed_reg_in_mem(v){
 ;
 _.j_changed_reg_in_mem_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_changed_reg_in_mem';
 defineProperties(_.j_changed_reg_in_mem_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_changed_reg_in_mem'}});
+_.j_check_custom_ptr_0 = function j_check_custom_ptr(text_0){
+  var e;
+  try {
+    $parseAddress(this.m_ptrParser, text_0);
+    return null;
+  }
+   catch ($e0) {
+    $e0 = toJava($e0);
+    if (instanceOf($e0, 7)) {
+      e = $e0;
+      return e.getMessage();
+    }
+     else 
+      throw toJs($e0);
+  }
+}
+;
+_.j_check_custom_ptr_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_check_custom_ptr';
+defineProperties(_.j_check_custom_ptr_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_check_custom_ptr'}});
+_.j_custom_ptr_enabled_0 = function j_custom_ptr_enabled(v, id_0, text_0){
+  var e, rp;
+  if (!v) {
+    $remove(this.m_reg_ptrs, valueOf_0(id_0)) != null && --this.m_custom_ptr_count;
+    $paint(this);
+    return;
+  }
+  rp = new Canvas$RegPtrInf(0, 0);
+  try {
+    rp.expr = $parseAddress(this.m_ptrParser, text_0);
+  }
+   catch ($e0) {
+    $e0 = toJava($e0);
+    if (instanceOf($e0, 7)) {
+      e = $e0;
+      error_0('bad pointer: ' + e.getMessage());
+      return;
+    }
+     else 
+      throw toJs($e0);
+  }
+  $put(this.m_reg_ptrs, valueOf_0(id_0), rp);
+  ++this.m_custom_ptr_count;
+}
+;
+_.j_custom_ptr_enabled_0.displayName = 'il.co.codeguru.corewars8086.gui.Canvas.j_custom_ptr_enabled';
+defineProperties(_.j_custom_ptr_enabled_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas.j_custom_ptr_enabled'}});
 _.j_reg_ptr_elem_moved_0 = function j_reg_ptr_elem_moved(index_0, x_0, y_0){
   var rp;
-  rp = castTo($get_3(this.m_reg_ptrs, valueOf_0(index_0)), 67);
+  rp = castTo($get_3(this.m_reg_ptrs, valueOf_0(index_0)), 61);
   rp.elem_x = x_0;
   rp.elem_y = y_0;
   $paint(this);
@@ -6724,8 +6891,9 @@ _.m_blinkOn = false;
 _.m_currentWar = null;
 _.m_cursorX = 0;
 _.m_cursorY = 0;
+_.m_custom_ptr_count = 0;
 _.m_dpr = 1;
-_.m_gridStep = 32;
+_.m_gridStep = 16;
 _.m_hoverAddr = -1;
 _.m_hoverX = 0;
 _.m_hoverY = 0;
@@ -6733,13 +6901,14 @@ _.m_indebug = false;
 _.m_isHovering = false;
 _.m_mem = null;
 _.m_paintedPointerCount = 0;
+_.m_showCellLines = false;
 _.m_showContent = false;
 _.m_show_reg_ptrs = false;
 _.m_zrHscale = 0;
 _.m_zrVscale = 0;
 _.m_zrX = 0;
 _.m_zrY = 0;
-var Lil_co_codeguru_corewars8086_gui_Canvas_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas', 170);
+var Lil_co_codeguru_corewars8086_gui_Canvas_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas', 171);
 function $isInside(this$static, x_0, y_0){
   return x_0 > this$static.sx && x_0 < this$static.ex && y_0 > this$static.sy && y_0 < this$static.ey;
 }
@@ -6751,12 +6920,17 @@ function Canvas$Rect(){
 
 Canvas$Rect.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$Rect.Canvas$Rect';
 defineProperties(Canvas$Rect, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$Rect.Canvas$Rect'}});
-defineClass(172, 1, {}, Canvas$Rect);
+defineClass(173, 1, {}, Canvas$Rect);
 _.ex = 0;
 _.ey = 0;
 _.sx = 0;
 _.sy = 0;
-var Lil_co_codeguru_corewars8086_gui_Canvas$Rect_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/Rect', 172);
+var Lil_co_codeguru_corewars8086_gui_Canvas$Rect_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/Rect', 173);
+function $$init_6(this$static){
+}
+
+$$init_6.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$RegPtrInf.$$init';
+defineProperties($$init_6, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$RegPtrInf.$$init'}});
 function Canvas$RegPtrInf(_reg_idx, _seg_idx){
   this.reg_idx = _reg_idx;
   this.seg_idx = _seg_idx;
@@ -6764,12 +6938,13 @@ function Canvas$RegPtrInf(_reg_idx, _seg_idx){
 
 Canvas$RegPtrInf.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$RegPtrInf.Canvas$RegPtrInf';
 defineProperties(Canvas$RegPtrInf, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$RegPtrInf.Canvas$RegPtrInf'}});
-defineClass(67, 1, {67:1}, Canvas$RegPtrInf);
+defineClass(61, 1, {61:1}, Canvas$RegPtrInf);
 _.elem_x = 0;
 _.elem_y = 0;
+_.expr = null;
 _.reg_idx = 0;
 _.seg_idx = 0;
-var Lil_co_codeguru_corewars8086_gui_Canvas$RegPtrInf_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/RegPtrInf', 67);
+var Lil_co_codeguru_corewars8086_gui_Canvas$RegPtrInf_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/RegPtrInf', 61);
 function $down(this$static, v){
   this$static.y_0 += v;
   this$static.p.lineTo(this$static.x_0, this$static.y_0);
@@ -6798,10 +6973,10 @@ function Canvas$Turtle(){
 
 Canvas$Turtle.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$Turtle.Canvas$Turtle';
 defineProperties(Canvas$Turtle, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$Turtle.Canvas$Turtle'}});
-defineClass(171, 1, {}, Canvas$Turtle);
+defineClass(172, 1, {}, Canvas$Turtle);
 _.x_0 = 0;
 _.y_0 = 0;
-var Lil_co_codeguru_corewars8086_gui_Canvas$Turtle_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/Turtle', 171);
+var Lil_co_codeguru_corewars8086_gui_Canvas$Turtle_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/Turtle', 172);
 function $getClass_1(){
   return Lcom_google_gwt_core_client_JavaScriptObject_2_classLit;
 }
@@ -6814,7 +6989,7 @@ function Canvas$lambda$0$Type($$outer_0){
 
 Canvas$lambda$0$Type.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$lambda$0$Type.Canvas$lambda$0$Type';
 defineProperties(Canvas$lambda$0$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$lambda$0$Type.Canvas$lambda$0$Type'}});
-defineClass(251, $wnd.Function, {}, Canvas$lambda$0$Type);
+defineClass(252, $wnd.Function, {}, Canvas$lambda$0$Type);
 _.onInvoke = function onInvoke(arg0){
   $lambda$0(this.$$outer_0);
 }
@@ -6827,37 +7002,37 @@ function Canvas$lambda$1$Type($$outer_0){
 
 Canvas$lambda$1$Type.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$lambda$1$Type.Canvas$lambda$1$Type';
 defineProperties(Canvas$lambda$1$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$lambda$1$Type.Canvas$lambda$1$Type'}});
-defineClass(173, 1, {}, Canvas$lambda$1$Type);
+defineClass(174, 1, {}, Canvas$lambda$1$Type);
 _.handleEvent = function handleEvent(arg0){
   $lambda$1(this.$$outer_0);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$lambda$1$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$lambda$1$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_Canvas$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/lambda$1$Type', 173);
+var Lil_co_codeguru_corewars8086_gui_Canvas$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/lambda$1$Type', 174);
 function Canvas$lambda$2$Type($$outer_0){
   this.$$outer_0 = $$outer_0;
 }
 
 Canvas$lambda$2$Type.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$lambda$2$Type.Canvas$lambda$2$Type';
 defineProperties(Canvas$lambda$2$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$lambda$2$Type.Canvas$lambda$2$Type'}});
-defineClass(174, 1, {}, Canvas$lambda$2$Type);
+defineClass(175, 1, {}, Canvas$lambda$2$Type);
 _.handleEvent = function handleEvent_0(arg0){
   $lambda$2(this.$$outer_0, arg0);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.Canvas$lambda$2$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.Canvas$lambda$2$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_Canvas$lambda$2$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/lambda$2$Type', 174);
-function $$init_6(this$static){
+var Lil_co_codeguru_corewars8086_gui_Canvas$lambda$2$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'Canvas/lambda$2$Type', 175);
+function $$init_7(this$static){
   this$static.m_singleByte = initUnidimensionalArray(Lil_co_codeguru_corewars8086_gui_CodeEditor$DbgLine_2_classLit, $intern_2, 34, 256, 0, 1);
   this$static.PAGE_SIZE_0 = $wnd.PAGE_SIZE;
   this$static.m_editBrClickHandler = new CodeEditor$1(this$static);
   this$static.m_dbgBrClickHandler = new CodeEditor$2(this$static);
 }
 
-$$init_6.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.$$init';
-defineProperties($$init_6, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.$$init'}});
+$$init_7.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.$$init';
+defineProperties($$init_7, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.$$init'}});
 function $asBytesText(bin){
   var i, sb;
   sb = new StringBuilder;
@@ -7795,7 +7970,7 @@ function scrollToAddr(addr, defer_0){
 
 scrollToAddr.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor.scrollToAddr';
 defineProperties(scrollToAddr, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor.scrollToAddr'}});
-defineClass(141, 1, $intern_20, CodeEditor);
+defineClass(143, 1, $intern_20, CodeEditor);
 _.asm_edit_changed = function asm_edit_changed(){
   $asm_edit_changed(this);
 }
@@ -7947,14 +8122,14 @@ _.m_memWriteState = 0;
 _.m_playersPanel = null;
 _.m_prevInText = null;
 _.m_shownCode = null;
-var Lil_co_codeguru_corewars8086_gui_CodeEditor_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor', 141);
+var Lil_co_codeguru_corewars8086_gui_CodeEditor_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor', 143);
 function CodeEditor$1(this$0){
   this.this$01 = this$0;
 }
 
 CodeEditor$1.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$1.CodeEditor$1';
 defineProperties(CodeEditor$1, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$1.CodeEditor$1'}});
-defineClass(142, 1, {}, CodeEditor$1);
+defineClass(144, 1, {}, CodeEditor$1);
 _.handleEvent = function handleEvent_1(event_0){
   var e;
   e = castToNative(event_0.target, $wnd.Element);
@@ -7963,14 +8138,14 @@ _.handleEvent = function handleEvent_1(event_0){
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$1.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$1.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_CodeEditor$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/1', 142);
+var Lil_co_codeguru_corewars8086_gui_CodeEditor$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/1', 144);
 function CodeEditor$2(this$0){
   this.this$01 = this$0;
 }
 
 CodeEditor$2.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$2.CodeEditor$2';
 defineProperties(CodeEditor$2, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$2.CodeEditor$2'}});
-defineClass(143, 1, {}, CodeEditor$2);
+defineClass(145, 1, {}, CodeEditor$2);
 _.handleEvent = function handleEvent_2(event_0){
   var e;
   e = castToNative(event_0.target, $wnd.Element);
@@ -7979,12 +8154,12 @@ _.handleEvent = function handleEvent_2(event_0){
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$2.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$2.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_CodeEditor$2_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/2', 143);
-function $$init_7(this$static){
+var Lil_co_codeguru_corewars8086_gui_CodeEditor$2_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/2', 145);
+function $$init_8(this$static){
 }
 
-$$init_7.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$DbgLine.$$init';
-defineProperties($$init_7, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$DbgLine.$$init'}});
+$$init_8.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$DbgLine.$$init';
+defineProperties($$init_8, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$DbgLine.$$init'}});
 function CodeEditor$DbgLine(){
 }
 
@@ -7993,11 +8168,11 @@ defineProperties(CodeEditor$DbgLine, {'name':{'value':'il.co.codeguru.corewars80
 defineClass(34, 1, {34:1}, CodeEditor$DbgLine);
 _.flags = 0;
 var Lil_co_codeguru_corewars8086_gui_CodeEditor$DbgLine_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/DbgLine', 34);
-function $$init_8(this$static){
+function $$init_9(this$static){
 }
 
-$$init_8.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$LstLine.$$init';
-defineProperties($$init_8, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$LstLine.$$init'}});
+$$init_9.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$LstLine.$$init';
+defineProperties($$init_9, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$LstLine.$$init'}});
 function CodeEditor$LstLine(){
 }
 
@@ -8029,28 +8204,28 @@ function CodeEditor$lambda$0$Type($$outer_0){
 
 CodeEditor$lambda$0$Type.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$0$Type.CodeEditor$lambda$0$Type';
 defineProperties(CodeEditor$lambda$0$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$0$Type.CodeEditor$lambda$0$Type'}});
-defineClass(144, 1, {}, CodeEditor$lambda$0$Type);
+defineClass(146, 1, {}, CodeEditor$lambda$0$Type);
 _.handleEvent = function handleEvent_3(arg0){
   $asm_edit_changed(this.$$outer_0);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$0$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$0$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_CodeEditor$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/lambda$0$Type', 144);
+var Lil_co_codeguru_corewars8086_gui_CodeEditor$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/lambda$0$Type', 146);
 function CodeEditor$lambda$1$Type($$outer_0){
   this.$$outer_0 = $$outer_0;
 }
 
 CodeEditor$lambda$1$Type.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$1$Type.CodeEditor$lambda$1$Type';
 defineProperties(CodeEditor$lambda$1$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$1$Type.CodeEditor$lambda$1$Type'}});
-defineClass(145, 1, {}, CodeEditor$lambda$1$Type);
+defineClass(147, 1, {}, CodeEditor$lambda$1$Type);
 _.handleEvent = function handleEvent_4(arg0){
   $lambda$1_0(this.$$outer_0);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$1$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.CodeEditor$lambda$1$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_CodeEditor$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/lambda$1$Type', 145);
+var Lil_co_codeguru_corewars8086_gui_CodeEditor$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CodeEditor/lambda$1$Type', 147);
 function $clinit_ColorHolder(){
   $clinit_ColorHolder = emptyMethod;
   ins = new ColorHolder;
@@ -8091,9 +8266,9 @@ function ColorHolder(){
 
 ColorHolder.displayName = 'il.co.codeguru.corewars8086.gui.ColorHolder.ColorHolder';
 defineProperties(ColorHolder, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColorHolder.ColorHolder'}});
-defineClass(169, 1, {}, ColorHolder);
+defineClass(170, 1, {}, ColorHolder);
 var ins;
-var Lil_co_codeguru_corewars8086_gui_ColorHolder_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColorHolder', 169);
+var Lil_co_codeguru_corewars8086_gui_ColorHolder_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColorHolder', 170);
 function $clinit_ColumnGraph(){
   $clinit_ColumnGraph = emptyMethod;
   BLACK = 'black';
@@ -8473,17 +8648,17 @@ function reverse(data_0, endIdx){
 
 reverse.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph.reverse';
 defineProperties(reverse, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph.reverse'}});
-defineClass(137, 44, {}, ColumnGraph);
+defineClass(139, 44, {}, ColumnGraph);
 _.maxValue = 0;
 _.reduceFactorX = 0;
 _.reduceFactorY = 0;
 var BLACK;
-var Lil_co_codeguru_corewars8086_gui_ColumnGraph_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph', 137);
-function $$init_9(this$static){
+var Lil_co_codeguru_corewars8086_gui_ColumnGraph_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph', 139);
+function $$init_10(this$static){
 }
 
-$$init_9.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$PlayerColumn.$$init';
-defineProperties($$init_9, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$PlayerColumn.$$init'}});
+$$init_10.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$PlayerColumn.$$init';
+defineProperties($$init_10, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$PlayerColumn.$$init'}});
 function ColumnGraph$PlayerColumn(nm, c1, c2){
   this.name_0 = nm;
   this.nameStart = $substring_1(this.name_0, 0, 3);
@@ -8504,7 +8679,7 @@ function ColumnGraph$lambda$0$Type(){
 
 ColumnGraph$lambda$0$Type.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$0$Type.ColumnGraph$lambda$0$Type';
 defineProperties(ColumnGraph$lambda$0$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$0$Type.ColumnGraph$lambda$0$Type'}});
-defineClass(138, 1, {}, ColumnGraph$lambda$0$Type);
+defineClass(140, 1, {}, ColumnGraph$lambda$0$Type);
 _.compare = function compare_1(arg0, arg1){
   return lambda$0(castTo(arg0, 29), castTo(arg1, 29));
 }
@@ -8517,13 +8692,13 @@ _.equals_0 = function equals_0(other){
 ;
 _.equals_0.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$0$Type.equals';
 defineProperties(_.equals_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$0$Type.equals'}});
-var Lil_co_codeguru_corewars8086_gui_ColumnGraph$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph/lambda$0$Type', 138);
+var Lil_co_codeguru_corewars8086_gui_ColumnGraph$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph/lambda$0$Type', 140);
 function ColumnGraph$lambda$1$Type(){
 }
 
 ColumnGraph$lambda$1$Type.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$1$Type.ColumnGraph$lambda$1$Type';
 defineProperties(ColumnGraph$lambda$1$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$1$Type.ColumnGraph$lambda$1$Type'}});
-defineClass(139, 1, {}, ColumnGraph$lambda$1$Type);
+defineClass(141, 1, {}, ColumnGraph$lambda$1$Type);
 _.compare = function compare_2(arg0, arg1){
   return lambda$1(castTo(arg0, 29), castTo(arg1, 29));
 }
@@ -8536,13 +8711,13 @@ _.equals_0 = function equals_1(other){
 ;
 _.equals_0.displayName = 'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$1$Type.equals';
 defineProperties(_.equals_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.ColumnGraph$lambda$1$Type.equals'}});
-var Lil_co_codeguru_corewars8086_gui_ColumnGraph$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph/lambda$1$Type', 139);
-function $$init_10(this$static){
+var Lil_co_codeguru_corewars8086_gui_ColumnGraph$lambda$1$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ColumnGraph/lambda$1$Type', 141);
+function $$init_11(this$static){
   this$static.animCallback = new CompetitionWindow$1(this$static);
 }
 
-$$init_10.displayName = 'il.co.codeguru.corewars8086.gui.CompetitionWindow.$$init';
-defineProperties($$init_10, {'name':{'value':'il.co.codeguru.corewars8086.gui.CompetitionWindow.$$init'}});
+$$init_11.displayName = 'il.co.codeguru.corewars8086.gui.CompetitionWindow.$$init';
+defineProperties($$init_11, {'name':{'value':'il.co.codeguru.corewars8086.gui.CompetitionWindow.$$init'}});
 function $callContinueRun(this$static){
   var needMore;
   needMore = $continueRun(this$static.competition);
@@ -8757,7 +8932,7 @@ function setBattlesRan(round_0){
 
 setBattlesRan.displayName = 'il.co.codeguru.corewars8086.gui.CompetitionWindow.setBattlesRan';
 defineProperties(setBattlesRan, {'name':{'value':'il.co.codeguru.corewars8086.gui.CompetitionWindow.setBattlesRan'}});
-defineClass(117, 1, {13:1, 210:1}, CompetitionWindow);
+defineClass(119, 1, {13:1, 211:1}, CompetitionWindow);
 _.j_changed_no_max_round_0 = function j_changed_no_max_round(v){
   this.competition.check_max_round = !v;
 }
@@ -8900,7 +9075,7 @@ _.m_isStartPaused = false;
 _.totalWars = 0;
 _.warCounter = 0;
 var s_instance;
-var Lil_co_codeguru_corewars8086_gui_CompetitionWindow_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CompetitionWindow', 117);
+var Lil_co_codeguru_corewars8086_gui_CompetitionWindow_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CompetitionWindow', 119);
 function $execute(this$static){
   var e;
   try {
@@ -8926,22 +9101,22 @@ function CompetitionWindow$1(this$0){
 
 CompetitionWindow$1.displayName = 'il.co.codeguru.corewars8086.gui.CompetitionWindow$1.CompetitionWindow$1';
 defineProperties(CompetitionWindow$1, {'name':{'value':'il.co.codeguru.corewars8086.gui.CompetitionWindow$1.CompetitionWindow$1'}});
-defineClass(126, 1, {}, CompetitionWindow$1);
+defineClass(128, 1, {}, CompetitionWindow$1);
 _.execute = function execute(timestamp){
   $execute(this);
 }
 ;
 _.execute.displayName = 'il.co.codeguru.corewars8086.gui.CompetitionWindow$1.execute';
 defineProperties(_.execute, {'name':{'value':'il.co.codeguru.corewars8086.gui.CompetitionWindow$1.execute'}});
-var Lil_co_codeguru_corewars8086_gui_CompetitionWindow$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CompetitionWindow/1', 126);
-function $$init_11(this$static){
+var Lil_co_codeguru_corewars8086_gui_CompetitionWindow$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CompetitionWindow/1', 128);
+function $$init_12(this$static){
   this$static.m_watches = new HashMap;
   this$static.m_stateAccess = new CpuFrame$StateAccess;
   this$static.m_parser = new ExpressionParser;
 }
 
-$$init_11.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame.$$init';
-defineProperties($$init_11, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame.$$init'}});
+$$init_12.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame.$$init';
+defineProperties($$init_12, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame.$$init'}});
 function $exportMethods_2(this$static){
   var that = this$static;
   $wnd.j_setRegistersBase = $entry(function(b){
@@ -9257,7 +9432,7 @@ function setVisible(v){
 
 setVisible.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame.setVisible';
 defineProperties(setVisible, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame.setVisible'}});
-defineClass(160, 1, $intern_20, CpuFrame);
+defineClass(162, 1, $intern_20, CpuFrame);
 _.j_addWatch_0 = function j_addWatch(watchId){
   var entry;
   entry = new CpuFrame$WatchEntry;
@@ -9409,7 +9584,7 @@ defineProperties(_.onWriteState, {'name':{'value':'il.co.codeguru.corewars8086.g
 _.m_base = 16;
 _.m_currentWarriorIndex = -1;
 _.m_currentWarriorLabel = null;
-var Lil_co_codeguru_corewars8086_gui_CpuFrame_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CpuFrame', 160);
+var Lil_co_codeguru_corewars8086_gui_CpuFrame_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CpuFrame', 162);
 function $getIdentifierValue(name_0){
   throw toJs(new Exception_1('unknown identifier ' + name_0));
 }
@@ -9488,13 +9663,13 @@ function CpuFrame$StateAccess(){
 
 CpuFrame$StateAccess.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame$StateAccess.CpuFrame$StateAccess';
 defineProperties(CpuFrame$StateAccess, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame$StateAccess.CpuFrame$StateAccess'}});
-defineClass(161, 1, {}, CpuFrame$StateAccess);
-var Lil_co_codeguru_corewars8086_gui_CpuFrame$StateAccess_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CpuFrame/StateAccess', 161);
-function $$init_12(this$static){
+defineClass(94, 1, {}, CpuFrame$StateAccess);
+var Lil_co_codeguru_corewars8086_gui_CpuFrame$StateAccess_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CpuFrame/StateAccess', 94);
+function $$init_13(this$static){
 }
 
-$$init_12.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame$WatchEntry.$$init';
-defineProperties($$init_12, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame$WatchEntry.$$init'}});
+$$init_13.displayName = 'il.co.codeguru.corewars8086.gui.CpuFrame$WatchEntry.$$init';
+defineProperties($$init_13, {'name':{'value':'il.co.codeguru.corewars8086.gui.CpuFrame$WatchEntry.$$init'}});
 function $evalAndDisplay(this$static){
   var e, res, sv;
   if (!this$static.isValid)
@@ -9535,12 +9710,12 @@ defineClass(47, 1, {47:1}, CpuFrame$WatchEntry);
 _.base = 16;
 _.isValid = false;
 var Lil_co_codeguru_corewars8086_gui_CpuFrame$WatchEntry_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'CpuFrame/WatchEntry', 47);
-function $$init_13(this$static){
+function $$init_14(this$static){
   this$static.stack_ = new Stack;
 }
 
-$$init_13.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser.$$init';
-defineProperties($$init_13, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser.$$init'}});
+$$init_14.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser.$$init';
+defineProperties($$init_14, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser.$$init'}});
 function $eatSpaces(this$static){
   while ($getCharacter(this$static) == 32)
     ++this$static.index_;
@@ -9598,6 +9773,30 @@ function $getCharacter(this$static){
 
 $getCharacter.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser.$getCharacter';
 defineProperties($getCharacter, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser.$getCharacter'}});
+function $parseAddress(this$static, expr){
+  var result;
+  this$static.index_ = 0;
+  this$static.expr_ = expr;
+  this$static.onlyRegisters_ = true;
+  try {
+    result = new ExpressionParser$AddressNode;
+    result.offset = $parseExpr(this$static);
+    if ($getCharacter(this$static) == 58) {
+      ++this$static.index_;
+      result.seg = result.offset;
+      result.offset = $parseExpr(this$static);
+    }
+    this$static.index_ >= this$static.expr_.length || $unexpected(this$static);
+    return result;
+  }
+   finally {
+    this$static.onlyRegisters_ = false;
+    this$static.stack_.arrayList.array.length = 0;
+  }
+}
+
+$parseAddress.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser.$parseAddress';
+defineProperties($parseAddress, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser.$parseAddress'}});
 function $parseBin(this$static){
   var h, value_0;
   this$static.index_ = this$static.index_ + 2;
@@ -9668,6 +9867,8 @@ function $parseIdentifier(this$static){
   if ($contains_1(m_registers, idup)) {
     return new ExpressionParser$RegisterNode(idup, this$static.m_stateAccess);
   }
+  if (this$static.onlyRegisters_)
+    throw toJs(new Exception_1('Unknown register "' + ident + '"'));
   return new ExpressionParser$IdentifierNode(idup);
 }
 
@@ -9864,11 +10065,19 @@ function toInteger(c){
 
 toInteger.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser.toInteger';
 defineProperties(toInteger, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser.toInteger'}});
-defineClass(162, 1, {}, ExpressionParser);
+defineClass(95, 1, {}, ExpressionParser);
 _.index_ = 0;
 _.m_stateAccess = null;
+_.onlyRegisters_ = false;
 var m_registers = null;
-var Lil_co_codeguru_corewars8086_gui_ExpressionParser_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ExpressionParser', 162);
+var Lil_co_codeguru_corewars8086_gui_ExpressionParser_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ExpressionParser', 95);
+function ExpressionParser$AddressNode(){
+}
+
+ExpressionParser$AddressNode.displayName = 'il.co.codeguru.corewars8086.gui.ExpressionParser$AddressNode.ExpressionParser$AddressNode';
+defineProperties(ExpressionParser$AddressNode, {'name':{'value':'il.co.codeguru.corewars8086.gui.ExpressionParser$AddressNode.ExpressionParser$AddressNode'}});
+defineClass(169, 1, {}, ExpressionParser$AddressNode);
+var Lil_co_codeguru_corewars8086_gui_ExpressionParser$AddressNode_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'ExpressionParser/AddressNode', 169);
 function $checkZero(v){
   if (v == 0) {
     throw toJs(new Exception_1('Division by zero'));
@@ -10211,14 +10420,14 @@ function FlagFields$lambda$0$Type($$outer_0, name_1){
 
 FlagFields$lambda$0$Type.displayName = 'il.co.codeguru.corewars8086.gui.FlagFields$lambda$0$Type.FlagFields$lambda$0$Type';
 defineProperties(FlagFields$lambda$0$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.FlagFields$lambda$0$Type.FlagFields$lambda$0$Type'}});
-defineClass(180, 1, {}, FlagFields$lambda$0$Type);
+defineClass(181, 1, {}, FlagFields$lambda$0$Type);
 _.handleEvent = function handleEvent_5(arg0){
   $lambda$0_0(this.$$outer_0, this.name_1);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.FlagFields$lambda$0$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.FlagFields$lambda$0$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_FlagFields$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'FlagFields/lambda$0$Type', 180);
+var Lil_co_codeguru_corewars8086_gui_FlagFields$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'FlagFields/lambda$0$Type', 181);
 function $addCheck(this$static, startAddrStr, len, name_0){
   var a, a$iterator, r, startAddr;
   startAddr = -1;
@@ -10244,7 +10453,7 @@ function $addCheck(this$static, startAddrStr, len, name_0){
   }
   r = new LoadAddrChecker$AddrRange(name_0, startAddr, startAddr + len - 1);
   for (a$iterator = new ArrayList$1(this$static.fixedRanges); a$iterator.i < a$iterator.this$01.array.length;) {
-    a = castTo($next_5(a$iterator), 62);
+    a = castTo($next_5(a$iterator), 63);
     if (a.start_0 <= r.end_0 && r.start_0 <= a.end_0) {
       err_box('Player ' + name_0 + ' fixed start address overlaps with that of player ' + a.name_0);
       return -2;
@@ -10260,7 +10469,7 @@ function $checkOverlap(this$static, startAddr, len){
   var a, a$iterator, r;
   r = new LoadAddrChecker$AddrRange(null, startAddr, startAddr + len - 1);
   for (a$iterator = new ArrayList$1(this$static.fixedRanges); a$iterator.i < a$iterator.this$01.array.length;) {
-    a = castTo($next_5(a$iterator), 62);
+    a = castTo($next_5(a$iterator), 63);
     if (a.start_0 <= r.end_0 && r.start_0 <= a.end_0) {
       return false;
     }
@@ -10276,8 +10485,8 @@ function LoadAddrChecker(capacity){
 
 LoadAddrChecker.displayName = 'il.co.codeguru.corewars8086.gui.LoadAddrChecker.LoadAddrChecker';
 defineProperties(LoadAddrChecker, {'name':{'value':'il.co.codeguru.corewars8086.gui.LoadAddrChecker.LoadAddrChecker'}});
-defineClass(188, 1, {}, LoadAddrChecker);
-var Lil_co_codeguru_corewars8086_gui_LoadAddrChecker_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'LoadAddrChecker', 188);
+defineClass(189, 1, {}, LoadAddrChecker);
+var Lil_co_codeguru_corewars8086_gui_LoadAddrChecker_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'LoadAddrChecker', 189);
 function LoadAddrChecker$AddrRange(_name, _start, _end){
   this.name_0 = _name;
   this.start_0 = _start;
@@ -10286,16 +10495,16 @@ function LoadAddrChecker$AddrRange(_name, _start, _end){
 
 LoadAddrChecker$AddrRange.displayName = 'il.co.codeguru.corewars8086.gui.LoadAddrChecker$AddrRange.LoadAddrChecker$AddrRange';
 defineProperties(LoadAddrChecker$AddrRange, {'name':{'value':'il.co.codeguru.corewars8086.gui.LoadAddrChecker$AddrRange.LoadAddrChecker$AddrRange'}});
-defineClass(62, 1, {62:1}, LoadAddrChecker$AddrRange);
+defineClass(63, 1, {63:1}, LoadAddrChecker$AddrRange);
 _.end_0 = 0;
 _.start_0 = 0;
-var Lil_co_codeguru_corewars8086_gui_LoadAddrChecker$AddrRange_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'LoadAddrChecker/AddrRange', 62);
-function $$init_14(this$static){
+var Lil_co_codeguru_corewars8086_gui_LoadAddrChecker$AddrRange_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'LoadAddrChecker/AddrRange', 63);
+function $$init_15(this$static){
   this$static.m_currentRegion = new RealModeMemoryRegion;
 }
 
-$$init_14.displayName = 'il.co.codeguru.corewars8086.gui.MemRegionView.$$init';
-defineProperties($$init_14, {'name':{'value':'il.co.codeguru.corewars8086.gui.MemRegionView.$$init'}});
+$$init_15.displayName = 'il.co.codeguru.corewars8086.gui.MemRegionView.$$init';
+defineProperties($$init_15, {'name':{'value':'il.co.codeguru.corewars8086.gui.MemRegionView.$$init'}});
 function $initMemRegion(this$static, region, memory, force){
   var addr, df, e, sb;
   if (!force && $equals_1(this$static.m_currentRegion, region))
@@ -10354,7 +10563,7 @@ function MemRegionView(id_0, innerPrefix){
 
 MemRegionView.displayName = 'il.co.codeguru.corewars8086.gui.MemRegionView.MemRegionView';
 defineProperties(MemRegionView, {'name':{'value':'il.co.codeguru.corewars8086.gui.MemRegionView.MemRegionView'}});
-defineClass(94, 1, {66:1}, MemRegionView);
+defineClass(96, 1, {67:1}, MemRegionView);
 _.onMemoryWrite = function onMemoryWrite_1(address, value_0, fullDebug){
   var addr, elem, lineaddr, newtext, offsetInLine, text_0;
   if (!fullDebug)
@@ -10381,13 +10590,13 @@ defineProperties(_.onWriteState, {'name':{'value':'il.co.codeguru.corewars8086.g
 _.m_lastMovedToElem = null;
 _.m_lastMovedToLine = -1;
 _.m_step = 0;
-var Lil_co_codeguru_corewars8086_gui_MemRegionView_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'MemRegionView', 94);
-function $$init_15(this$static){
+var Lil_co_codeguru_corewars8086_gui_MemRegionView_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'MemRegionView', 96);
+function $$init_16(this$static){
   this$static.m_players = new ArrayList;
 }
 
-$$init_15.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel.$$init';
-defineProperties($$init_15, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel.$$init'}});
+$$init_16.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel.$$init';
+defineProperties($$init_16, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel.$$init'}});
 function $addPlayerPanel(){
   $wnd.addPlayersPanel();
 }
@@ -10754,7 +10963,7 @@ function zombiesEnabled(){
 
 zombiesEnabled.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel.zombiesEnabled';
 defineProperties(zombiesEnabled, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel.zombiesEnabled'}});
-defineClass(146, 1, {}, PlayersPanel);
+defineClass(148, 1, {}, PlayersPanel);
 _.j_addPlayer_0 = function j_addPlayer(label_0, title_0){
   var p, tu;
   if (label_0 == null)
@@ -10959,7 +11168,7 @@ _.j_srcSelectionChanged_0.displayName = 'il.co.codeguru.corewars8086.gui.Players
 defineProperties(_.j_srcSelectionChanged_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel.j_srcSelectionChanged'}});
 _.m_inEditor = null;
 _.m_isDebugMode = false;
-var Lil_co_codeguru_corewars8086_gui_PlayersPanel_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'PlayersPanel', 146);
+var Lil_co_codeguru_corewars8086_gui_PlayersPanel_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'PlayersPanel', 148);
 function PlayersPanel$Breakpoint(_lineNum){
   this.lineNum = _lineNum;
 }
@@ -10969,11 +11178,11 @@ defineProperties(PlayersPanel$Breakpoint, {'name':{'value':'il.co.codeguru.corew
 defineClass(31, 1, {31:1}, PlayersPanel$Breakpoint);
 _.lineNum = 0;
 var Lil_co_codeguru_corewars8086_gui_PlayersPanel$Breakpoint_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'PlayersPanel/Breakpoint', 31);
-function $$init_16(this$static){
+function $$init_17(this$static){
 }
 
-$$init_16.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel$Code.$$init';
-defineProperties($$init_16, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel$Code.$$init'}});
+$$init_17.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel$Code.$$init';
+defineProperties($$init_17, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel$Code.$$init'}});
 function PlayersPanel$Code(p, idx){
   this.player = p;
   this.index_0 = idx;
@@ -11025,13 +11234,13 @@ function $clinit_PlayersPanel$EWarriorType$Map(){
 $clinit_PlayersPanel$EWarriorType$Map.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel$EWarriorType$Map.$clinit';
 defineProperties($clinit_PlayersPanel$EWarriorType$Map, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel$EWarriorType$Map.$clinit'}});
 var $MAP;
-function $$init_17(this$static){
+function $$init_18(this$static){
   this$static.code_0 = initUnidimensionalArray(Lil_co_codeguru_corewars8086_gui_PlayersPanel$Code_2_classLit, $intern_2, 45, 2, 0, 1);
   this$static.wtype = ($clinit_PlayersPanel$EWarriorType() , SINGLE);
 }
 
-$$init_17.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel$PlayerInfo.$$init';
-defineProperties($$init_17, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel$PlayerInfo.$$init'}});
+$$init_18.displayName = 'il.co.codeguru.corewars8086.gui.PlayersPanel$PlayerInfo.$$init';
+defineProperties($$init_18, {'name':{'value':'il.co.codeguru.corewars8086.gui.PlayersPanel$PlayerInfo.$$init'}});
 function $setWType(this$static, v){
   this$static.wtype = v;
 }
@@ -11052,11 +11261,11 @@ defineProperties(PlayersPanel$PlayerInfo, {'name':{'value':'il.co.codeguru.corew
 defineClass(11, 1, {11:1}, PlayersPanel$PlayerInfo);
 _.isEnabled = true;
 var Lil_co_codeguru_corewars8086_gui_PlayersPanel$PlayerInfo_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'PlayersPanel/PlayerInfo', 11);
-function $$init_18(this$static){
+function $$init_19(this$static){
 }
 
-$$init_18.displayName = 'il.co.codeguru.corewars8086.gui.RegisterField.$$init';
-defineProperties($$init_18, {'name':{'value':'il.co.codeguru.corewars8086.gui.RegisterField.$$init'}});
+$$init_19.displayName = 'il.co.codeguru.corewars8086.gui.RegisterField.$$init';
+defineProperties($$init_19, {'name':{'value':'il.co.codeguru.corewars8086.gui.RegisterField.$$init'}});
 function $editChanged(this$static){
   var setok;
   setok = $regChanged_callback(this$static.m_frame, this$static.m_rindex, this$static.textField.value);
@@ -11125,14 +11334,14 @@ function RegisterField$lambda$0$Type($$outer_0){
 
 RegisterField$lambda$0$Type.displayName = 'il.co.codeguru.corewars8086.gui.RegisterField$lambda$0$Type.RegisterField$lambda$0$Type';
 defineProperties(RegisterField$lambda$0$Type, {'name':{'value':'il.co.codeguru.corewars8086.gui.RegisterField$lambda$0$Type.RegisterField$lambda$0$Type'}});
-defineClass(179, 1, {}, RegisterField$lambda$0$Type);
+defineClass(180, 1, {}, RegisterField$lambda$0$Type);
 _.handleEvent = function handleEvent_6(arg0){
   $editChanged(this.$$outer_0);
 }
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.RegisterField$lambda$0$Type.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.RegisterField$lambda$0$Type.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_RegisterField$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'RegisterField/lambda$0$Type', 179);
+var Lil_co_codeguru_corewars8086_gui_RegisterField$lambda$0$Type_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'RegisterField/lambda$0$Type', 180);
 function $addMessage(this$static, round_0, message){
   $append(this$static.messagesArea, '[' + round_0 + '] ' + message + '\n');
   $scrollToBottom(this$static.messagesArea);
@@ -11187,7 +11396,7 @@ function WarFrame(competition, mainWnd){
 
 WarFrame.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame.WarFrame';
 defineProperties(WarFrame, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame.WarFrame'}});
-defineClass(156, 1, $intern_20, WarFrame);
+defineClass(158, 1, $intern_20, WarFrame);
 _.onCompetitionEnd = function onCompetitionEnd_2(){
   $setEnabled(this.btnPause, false);
 }
@@ -11300,7 +11509,7 @@ _.onWriteState = function onWriteState_2(state){
 _.onWriteState.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame.onWriteState';
 defineProperties(_.onWriteState, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame.onWriteState'}});
 _.nRoundNumber = 0;
-var Lil_co_codeguru_corewars8086_gui_WarFrame_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame', 156);
+var Lil_co_codeguru_corewars8086_gui_WarFrame_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame', 158);
 function WarFrame$1(this$0, val$speedSliderVal){
   this.this$01 = this$0;
   this.val$speedSliderVal2 = val$speedSliderVal;
@@ -11308,7 +11517,7 @@ function WarFrame$1(this$0, val$speedSliderVal){
 
 WarFrame$1.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$1.WarFrame$1';
 defineProperties(WarFrame$1, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$1.WarFrame$1'}});
-defineClass(157, 1, {}, WarFrame$1);
+defineClass(159, 1, {}, WarFrame$1);
 _.actionPerformed = function actionPerformed(e){
   var s;
   s = __parseAndValidateInt(castToNative(this.this$01.speedSlider.m_element, $wnd.HTMLInputElement).value, 10);
@@ -11324,7 +11533,7 @@ _.actionPerformed = function actionPerformed(e){
 ;
 _.actionPerformed.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$1.actionPerformed';
 defineProperties(_.actionPerformed, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$1.actionPerformed'}});
-var Lil_co_codeguru_corewars8086_gui_WarFrame$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/1', 157);
+var Lil_co_codeguru_corewars8086_gui_WarFrame$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/1', 159);
 function WarFrame$2(this$0, val$competition, val$mainWnd){
   this.this$01 = this$0;
   this.val$competition2 = val$competition;
@@ -11333,7 +11542,7 @@ function WarFrame$2(this$0, val$competition, val$mainWnd){
 
 WarFrame$2.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$2.WarFrame$2';
 defineProperties(WarFrame$2, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$2.WarFrame$2'}});
-defineClass(158, 1, {}, WarFrame$2);
+defineClass(160, 1, {}, WarFrame$2);
 _.actionPerformed = function actionPerformed_0(arg0){
   if (!this.val$competition2.currentWar) {
     if (this.val$competition2.globalPause) {
@@ -11365,7 +11574,7 @@ _.actionPerformed = function actionPerformed_0(arg0){
 ;
 _.actionPerformed.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$2.actionPerformed';
 defineProperties(_.actionPerformed, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$2.actionPerformed'}});
-var Lil_co_codeguru_corewars8086_gui_WarFrame$2_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/2', 158);
+var Lil_co_codeguru_corewars8086_gui_WarFrame$2_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/2', 160);
 function WarFrame$3(val$competition, val$mainWnd){
   this.val$competition2 = val$competition;
   this.val$mainWnd3 = val$mainWnd;
@@ -11373,7 +11582,7 @@ function WarFrame$3(val$competition, val$mainWnd){
 
 WarFrame$3.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$3.WarFrame$3';
 defineProperties(WarFrame$3, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$3.WarFrame$3'}});
-defineClass(159, 1, {}, WarFrame$3);
+defineClass(161, 1, {}, WarFrame$3);
 _.actionPerformed = function actionPerformed_1(arg0){
   if (!this.val$competition2.currentWar) {
     console.log('no war');
@@ -11385,7 +11594,7 @@ _.actionPerformed = function actionPerformed_1(arg0){
 ;
 _.actionPerformed.displayName = 'il.co.codeguru.corewars8086.gui.WarFrame$3.actionPerformed';
 defineProperties(_.actionPerformed, {'name':{'value':'il.co.codeguru.corewars8086.gui.WarFrame$3.actionPerformed'}});
-var Lil_co_codeguru_corewars8086_gui_WarFrame$3_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/3', 159);
+var Lil_co_codeguru_corewars8086_gui_WarFrame$3_2_classLit = createForClass('il.co.codeguru.corewars8086.gui', 'WarFrame/3', 161);
 function $parseLst(lsttext, opcodesText, m_currentListing){
   var addressStart, c, charsBeforeCode, expectedLineIndex, hasMacroLevel, i, indexStart, islast, j, l, line, lines, opcodeStart, prevLine, state, totalOpcodeCount;
   lines = $split(lsttext);
@@ -11652,8 +11861,8 @@ function ActionEvent(){
 
 ActionEvent.displayName = 'il.co.codeguru.corewars8086.gui.widgets.ActionEvent.ActionEvent';
 defineProperties(ActionEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.ActionEvent.ActionEvent'}});
-defineClass(99, 1, {}, ActionEvent);
-var Lil_co_codeguru_corewars8086_gui_widgets_ActionEvent_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'ActionEvent', 99);
+defineClass(101, 1, {}, ActionEvent);
+var Lil_co_codeguru_corewars8086_gui_widgets_ActionEvent_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'ActionEvent', 101);
 function $clinit_Color(){
   $clinit_Color = emptyMethod;
   new Color(0, 0, 0);
@@ -11792,10 +12001,10 @@ function log_0(text_0){
 
 log_0.displayName = 'il.co.codeguru.corewars8086.gui.widgets.Console.log';
 defineProperties(log_0, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.Console.log'}});
-defineClass(225, 1, {});
-var Ljava_io_OutputStream_2_classLit = createForClass('java.io', 'OutputStream', 225);
-defineClass(226, 225, {});
-var Ljava_io_FilterOutputStream_2_classLit = createForClass('java.io', 'FilterOutputStream', 226);
+defineClass(226, 1, {});
+var Ljava_io_OutputStream_2_classLit = createForClass('java.io', 'OutputStream', 226);
+defineClass(227, 226, {});
+var Ljava_io_FilterOutputStream_2_classLit = createForClass('java.io', 'FilterOutputStream', 227);
 function $print(){
   return;
 }
@@ -11814,7 +12023,7 @@ function PrintStream(){
 
 PrintStream.displayName = 'java.io.PrintStream.PrintStream';
 defineProperties(PrintStream, {'name':{'value':'java.io.PrintStream.PrintStream'}});
-defineClass(90, 226, {}, PrintStream);
+defineClass(90, 227, {}, PrintStream);
 _.print_0 = function print_0(x_0){
   this.print_1(String.fromCharCode(x_0));
 }
@@ -11833,12 +12042,12 @@ _.println = function println(s){
 _.println.displayName = 'java.io.PrintStream.println';
 defineProperties(_.println, {'name':{'value':'java.io.PrintStream.println'}});
 var Ljava_io_PrintStream_2_classLit = createForClass('java.io', 'PrintStream', 90);
-function $$init_19(this$static){
+function $$init_20(this$static){
   this$static.buf = new StringBuilder;
 }
 
-$$init_19.displayName = 'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.$$init';
-defineProperties($$init_19, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.$$init'}});
+$$init_20.displayName = 'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.$$init';
+defineProperties($$init_20, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.$$init'}});
 function $consoleLog(msg){
   window.console?window.console.log(msg):(document.title = 'LOG:' + msg);
 }
@@ -11859,7 +12068,7 @@ function ConsolePrintStream(){
 
 ConsolePrintStream.displayName = 'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.ConsolePrintStream';
 defineProperties(ConsolePrintStream, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.ConsolePrintStream'}});
-defineClass(125, 90, {}, ConsolePrintStream);
+defineClass(127, 90, {}, ConsolePrintStream);
 _.print_0 = function print_2(c){
   c == 10?$println_0(this, ''):$append_0(this.buf, c);
 }
@@ -11887,13 +12096,13 @@ _.println = function println_0(s){
 ;
 _.println.displayName = 'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.println';
 defineProperties(_.println, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.ConsolePrintStream.println'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_ConsolePrintStream_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'ConsolePrintStream', 125);
-function $$init_20(this$static){
+var Lil_co_codeguru_corewars8086_gui_widgets_ConsolePrintStream_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'ConsolePrintStream', 127);
+function $$init_21(this$static){
   this$static.mListeners = new HashSet;
 }
 
-$$init_20.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterBase.$$init';
-defineProperties($$init_20, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterBase.$$init'}});
+$$init_21.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterBase.$$init';
+defineProperties($$init_21, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterBase.$$init'}});
 function $add(this$static, pListener){
   $add_1(this$static.mListeners, pListener);
 }
@@ -11924,15 +12133,15 @@ function EventMulticasterCompetition(){
 
 EventMulticasterCompetition.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition.EventMulticasterCompetition';
 defineProperties(EventMulticasterCompetition, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition.EventMulticasterCompetition'}});
-defineClass(147, 78, {}, EventMulticasterCompetition);
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition', 147);
+defineClass(149, 78, {}, EventMulticasterCompetition);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition', 149);
 function EventMulticasterCompetition$CompeteHandler(this$0){
   this.this$01 = this$0;
 }
 
 EventMulticasterCompetition$CompeteHandler.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$CompeteHandler.EventMulticasterCompetition$CompeteHandler';
 defineProperties(EventMulticasterCompetition$CompeteHandler, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$CompeteHandler.EventMulticasterCompetition$CompeteHandler'}});
-defineClass(148, 1, {13:1}, EventMulticasterCompetition$CompeteHandler);
+defineClass(150, 1, {13:1}, EventMulticasterCompetition$CompeteHandler);
 _.onCompetitionEnd = function onCompetitionEnd_3(){
   var mListener, mListener$array, mListener$index, mListener$max;
   for (mListener$array = this.this$01.mListenersArr , mListener$index = 0 , mListener$max = mListener$array.length; mListener$index < mListener$max; ++mListener$index) {
@@ -12003,14 +12212,14 @@ _.onWarriorDeath = function onWarriorDeath_3(warrior, reason){
 ;
 _.onWarriorDeath.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$CompeteHandler.onWarriorDeath';
 defineProperties(_.onWarriorDeath, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$CompeteHandler.onWarriorDeath'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition$CompeteHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition/CompeteHandler', 148);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition$CompeteHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition/CompeteHandler', 150);
 function EventMulticasterCompetition$DebugHandler(this$0){
   this.this$01 = this$0;
 }
 
 EventMulticasterCompetition$DebugHandler.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$DebugHandler.EventMulticasterCompetition$DebugHandler';
 defineProperties(EventMulticasterCompetition$DebugHandler, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$DebugHandler.EventMulticasterCompetition$DebugHandler'}});
-defineClass(149, 1, {13:1}, EventMulticasterCompetition$DebugHandler);
+defineClass(151, 1, {13:1}, EventMulticasterCompetition$DebugHandler);
 _.onCompetitionEnd = function onCompetitionEnd_4(){
   var mListener, mListener$array, mListener$index, mListener$max;
   for (mListener$array = this.this$01.mListenersArr , mListener$index = 0 , mListener$max = mListener$array.length; mListener$index < mListener$max; ++mListener$index) {
@@ -12121,7 +12330,7 @@ _.onWarriorDeath = function onWarriorDeath_4(warrior, reason){
 ;
 _.onWarriorDeath.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$DebugHandler.onWarriorDeath';
 defineProperties(_.onWarriorDeath, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterCompetition$DebugHandler.onWarriorDeath'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition$DebugHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition/DebugHandler', 149);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterCompetition$DebugHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterCompetition/DebugHandler', 151);
 function EventMulticasterMemory(){
   EventMulticasterBase.call(this);
   this.proxy = new EventMulticasterMemory$CondDebugHandler(this);
@@ -12129,18 +12338,18 @@ function EventMulticasterMemory(){
 
 EventMulticasterMemory.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory.EventMulticasterMemory';
 defineProperties(EventMulticasterMemory, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory.EventMulticasterMemory'}});
-defineClass(150, 78, {}, EventMulticasterMemory);
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterMemory', 150);
-function $$init_21(this$static){
+defineClass(152, 78, {}, EventMulticasterMemory);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterMemory', 152);
+function $$init_22(this$static){
 }
 
-$$init_21.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.$$init';
-defineProperties($$init_21, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.$$init'}});
+$$init_22.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.$$init';
+defineProperties($$init_22, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.$$init'}});
 function $onMemoryWrite(this$static, address, value_0){
   var mListener, mListener$array, mListener$index, mListener$max;
   for (mListener$array = this$static.this$01.mListenersArr , mListener$index = 0 , mListener$max = mListener$array.length; mListener$index < mListener$max; ++mListener$index) {
     mListener = mListener$array[mListener$index];
-    castTo(mListener, 66).onMemoryWrite(address, value_0, this$static.debug_0);
+    castTo(mListener, 67).onMemoryWrite(address, value_0, this$static.debug_0);
   }
 }
 
@@ -12150,7 +12359,7 @@ function $onWriteState(this$static, state){
   var mListener, mListener$array, mListener$index, mListener$max;
   for (mListener$array = this$static.this$01.mListenersArr , mListener$index = 0 , mListener$max = mListener$array.length; mListener$index < mListener$max; ++mListener$index) {
     mListener = mListener$array[mListener$index];
-    castTo(mListener, 66).onWriteState(state);
+    castTo(mListener, 67).onWriteState(state);
   }
 }
 
@@ -12168,7 +12377,7 @@ function EventMulticasterMemory$CondDebugHandler(this$0){
 
 EventMulticasterMemory$CondDebugHandler.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.EventMulticasterMemory$CondDebugHandler';
 defineProperties(EventMulticasterMemory$CondDebugHandler, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.EventMulticasterMemory$CondDebugHandler'}});
-defineClass(151, 1, {66:1}, EventMulticasterMemory$CondDebugHandler);
+defineClass(153, 1, {67:1}, EventMulticasterMemory$CondDebugHandler);
 _.onMemoryWrite = function onMemoryWrite_3(address, value_0, dontCare){
   $onMemoryWrite(this, address, value_0);
 }
@@ -12182,7 +12391,7 @@ _.onWriteState = function onWriteState_3(state){
 _.onWriteState.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.onWriteState';
 defineProperties(_.onWriteState, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterMemory$CondDebugHandler.onWriteState'}});
 _.debug_0 = true;
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterMemory$CondDebugHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterMemory/CondDebugHandler', 151);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterMemory$CondDebugHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterMemory/CondDebugHandler', 153);
 function EventMulticasterScore(){
   EventMulticasterBase.call(this);
   this.proxy = new EventMulticasterScore$MulticasterHandler(this);
@@ -12190,13 +12399,13 @@ function EventMulticasterScore(){
 
 EventMulticasterScore.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore.EventMulticasterScore';
 defineProperties(EventMulticasterScore, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore.EventMulticasterScore'}});
-defineClass(153, 78, {}, EventMulticasterScore);
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterScore_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterScore', 153);
+defineClass(155, 78, {}, EventMulticasterScore);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterScore_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterScore', 155);
 function $scoreChanged(this$static, name_0, addedValue, groupIndex, subIndex){
   var mListener, mListener$array, mListener$index, mListener$max;
   for (mListener$array = this$static.this$01.mListenersArr , mListener$index = 0 , mListener$max = mListener$array.length; mListener$index < mListener$max; ++mListener$index) {
     mListener = mListener$array[mListener$index];
-    castTo(mListener, 210).scoreChanged(name_0, addedValue, groupIndex, subIndex);
+    castTo(mListener, 211).scoreChanged(name_0, addedValue, groupIndex, subIndex);
   }
 }
 
@@ -12208,14 +12417,14 @@ function EventMulticasterScore$MulticasterHandler(this$0){
 
 EventMulticasterScore$MulticasterHandler.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore$MulticasterHandler.EventMulticasterScore$MulticasterHandler';
 defineProperties(EventMulticasterScore$MulticasterHandler, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore$MulticasterHandler.EventMulticasterScore$MulticasterHandler'}});
-defineClass(154, 1, {210:1}, EventMulticasterScore$MulticasterHandler);
+defineClass(156, 1, {211:1}, EventMulticasterScore$MulticasterHandler);
 _.scoreChanged = function scoreChanged_0(name_0, addedValue, groupIndex, subIndex){
   $scoreChanged(this, name_0, addedValue, groupIndex, subIndex);
 }
 ;
 _.scoreChanged.displayName = 'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore$MulticasterHandler.scoreChanged';
 defineProperties(_.scoreChanged, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.EventMulticasterScore$MulticasterHandler.scoreChanged'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterScore$MulticasterHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterScore/MulticasterHandler', 154);
+var Lil_co_codeguru_corewars8086_gui_widgets_EventMulticasterScore$MulticasterHandler_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'EventMulticasterScore/MulticasterHandler', 156);
 function $clinit_JButton(){
   $clinit_JButton = emptyMethod;
   m_buts = new HashMap;
@@ -12235,16 +12444,16 @@ function JButton(id_0){
 
 JButton.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JButton.JButton';
 defineProperties(JButton, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JButton.JButton'}});
-defineClass(95, 44, {}, JButton);
+defineClass(97, 44, {}, JButton);
 var m_buts;
-var Lil_co_codeguru_corewars8086_gui_widgets_JButton_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JButton', 95);
+var Lil_co_codeguru_corewars8086_gui_widgets_JButton_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JButton', 97);
 function JButton$1(this$0){
   this.this$01 = this$0;
 }
 
 JButton$1.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JButton$1.JButton$1';
 defineProperties(JButton$1, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JButton$1.JButton$1'}});
-defineClass(177, 1, {}, JButton$1);
+defineClass(178, 1, {}, JButton$1);
 _.handleEvent = function handleEvent_7(event_0){
   if (!this.this$01.m_listener || !this.this$01.m_enabled)
     return;
@@ -12253,14 +12462,14 @@ _.handleEvent = function handleEvent_7(event_0){
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JButton$1.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JButton$1.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_JButton$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JButton/1', 177);
+var Lil_co_codeguru_corewars8086_gui_widgets_JButton$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JButton/1', 178);
 function JComponent$1(this$0){
   this.this$01 = this$0;
 }
 
 JComponent$1.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JComponent$1.JComponent$1';
 defineProperties(JComponent$1, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JComponent$1.JComponent$1'}});
-defineClass(140, 1, {}, JComponent$1);
+defineClass(142, 1, {}, JComponent$1);
 _.handleEvent = function handleEvent_8(event_0){
   if (!this.this$01.m_listener)
     return;
@@ -12269,12 +12478,12 @@ _.handleEvent = function handleEvent_8(event_0){
 ;
 _.handleEvent.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JComponent$1.handleEvent';
 defineProperties(_.handleEvent, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JComponent$1.handleEvent'}});
-var Lil_co_codeguru_corewars8086_gui_widgets_JComponent$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JComponent/1', 140);
-function $$init_22(this$static){
+var Lil_co_codeguru_corewars8086_gui_widgets_JComponent$1_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JComponent/1', 142);
+function $$init_23(this$static){
 }
 
-$$init_22.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JSlider.$$init';
-defineProperties($$init_22, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JSlider.$$init'}});
+$$init_23.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JSlider.$$init';
+defineProperties($$init_23, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JSlider.$$init'}});
 function $setValue_1(this$static){
   castToNative(this$static.m_element, $wnd.HTMLInputElement).value = '0';
   this$static.m_valueElem != null && (this$static.m_valueElem.innerHTML = '0');
@@ -12290,9 +12499,9 @@ function JSlider(){
 
 JSlider.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JSlider.JSlider';
 defineProperties(JSlider, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JSlider.JSlider'}});
-defineClass(176, 44, {}, JSlider);
+defineClass(177, 44, {}, JSlider);
 _.m_valueElem = null;
-var Lil_co_codeguru_corewars8086_gui_widgets_JSlider_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JSlider', 176);
+var Lil_co_codeguru_corewars8086_gui_widgets_JSlider_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JSlider', 177);
 function $append(this$static, s){
   castToNative(this$static.m_element, $wnd.HTMLElement).innerHTML = castToNative(this$static.m_element, $wnd.HTMLElement).innerHTML + s;
 }
@@ -12311,8 +12520,8 @@ function JTextArea(){
 
 JTextArea.displayName = 'il.co.codeguru.corewars8086.gui.widgets.JTextArea.JTextArea';
 defineProperties(JTextArea, {'name':{'value':'il.co.codeguru.corewars8086.gui.widgets.JTextArea.JTextArea'}});
-defineClass(175, 44, {}, JTextArea);
-var Lil_co_codeguru_corewars8086_gui_widgets_JTextArea_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JTextArea', 175);
+defineClass(176, 44, {}, JTextArea);
+var Lil_co_codeguru_corewars8086_gui_widgets_JTextArea_2_classLit = createForClass('il.co.codeguru.corewars8086.gui.widgets', 'JTextArea', 176);
 function $setText_1(this$static, v){
   castToNative(this$static.m_element, $wnd.HTMLInputElement).value = v;
 }
@@ -12522,8 +12731,8 @@ function $writeWord(this$static, address, value_0){
 
 $writeWord.displayName = 'il.co.codeguru.corewars8086.memory.AbstractRealModeMemory.$writeWord';
 defineProperties($writeWord, {'name':{'value':'il.co.codeguru.corewars8086.memory.AbstractRealModeMemory.$writeWord'}});
-defineClass(231, 1, {});
-var Lil_co_codeguru_corewars8086_memory_AbstractRealModeMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'AbstractRealModeMemory', 231);
+defineClass(232, 1, {});
+var Lil_co_codeguru_corewars8086_memory_AbstractRealModeMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'AbstractRealModeMemory', 232);
 function MemoryException(msg){
   Exception_1.call(this, msg);
 }
@@ -12615,14 +12824,14 @@ function RealModeMemoryImpl(){
 
 RealModeMemoryImpl.displayName = 'il.co.codeguru.corewars8086.memory.RealModeMemoryImpl.RealModeMemoryImpl';
 defineProperties(RealModeMemoryImpl, {'name':{'value':'il.co.codeguru.corewars8086.memory.RealModeMemoryImpl.RealModeMemoryImpl'}});
-defineClass(178, 231, {}, RealModeMemoryImpl);
+defineClass(179, 232, {}, RealModeMemoryImpl);
 _.readByte = function readByte(address){
   return $readByte_0(this, address);
 }
 ;
 _.readByte.displayName = 'il.co.codeguru.corewars8086.memory.RealModeMemoryImpl.readByte';
 defineProperties(_.readByte, {'name':{'value':'il.co.codeguru.corewars8086.memory.RealModeMemoryImpl.readByte'}});
-var Lil_co_codeguru_corewars8086_memory_RealModeMemoryImpl_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'RealModeMemoryImpl', 178);
+var Lil_co_codeguru_corewars8086_memory_RealModeMemoryImpl_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'RealModeMemoryImpl', 179);
 function $equals_1(this$static, a){
   return this$static.m_start == a.m_start && this$static.m_end == a.m_end;
 }
@@ -12716,14 +12925,14 @@ function RestrictedAccessRealModeMemory(memory, readAccessRegions, writeAccessRe
 
 RestrictedAccessRealModeMemory.displayName = 'il.co.codeguru.corewars8086.memory.RestrictedAccessRealModeMemory.RestrictedAccessRealModeMemory';
 defineProperties(RestrictedAccessRealModeMemory, {'name':{'value':'il.co.codeguru.corewars8086.memory.RestrictedAccessRealModeMemory.RestrictedAccessRealModeMemory'}});
-defineClass(207, 231, {}, RestrictedAccessRealModeMemory);
+defineClass(208, 232, {}, RestrictedAccessRealModeMemory);
 _.readByte = function readByte_0(address){
   return $readByte_1(this, address);
 }
 ;
 _.readByte.displayName = 'il.co.codeguru.corewars8086.memory.RestrictedAccessRealModeMemory.readByte';
 defineProperties(_.readByte, {'name':{'value':'il.co.codeguru.corewars8086.memory.RestrictedAccessRealModeMemory.readByte'}});
-var Lil_co_codeguru_corewars8086_memory_RestrictedAccessRealModeMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'RestrictedAccessRealModeMemory', 207);
+var Lil_co_codeguru_corewars8086_memory_RestrictedAccessRealModeMemory_2_classLit = createForClass('il.co.codeguru.corewars8086.memory', 'RestrictedAccessRealModeMemory', 208);
 function $absFromRel(this$static, rel8){
   var startOfProgram;
   startOfProgram = this$static.pointer - this$static.progStartOffset;
@@ -13811,7 +14020,7 @@ function Disassembler(offset, endOffset){
 
 Disassembler.displayName = 'il.co.codeguru.corewars8086.utils.Disassembler.Disassembler';
 defineProperties(Disassembler, {'name':{'value':'il.co.codeguru.corewars8086.utils.Disassembler.Disassembler'}});
-defineClass(100, 1, {});
+defineClass(102, 1, {});
 _.endOffset = 0;
 _.memIndex = 0;
 _.mode_0 = 0;
@@ -13819,7 +14028,7 @@ _.pointer = 0;
 _.progStartOffset = 0;
 _.regIndex = 0;
 _.startOffset = 0;
-var Lil_co_codeguru_corewars8086_utils_Disassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler', 100);
+var Lil_co_codeguru_corewars8086_utils_Disassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler', 102);
 function Disassembler$ArrDisassembler(memory, endOffset){
   Disassembler.call(this, 0, endOffset);
   this.bytes = memory;
@@ -13827,7 +14036,7 @@ function Disassembler$ArrDisassembler(memory, endOffset){
 
 Disassembler$ArrDisassembler.displayName = 'il.co.codeguru.corewars8086.utils.Disassembler$ArrDisassembler.Disassembler$ArrDisassembler';
 defineProperties(Disassembler$ArrDisassembler, {'name':{'value':'il.co.codeguru.corewars8086.utils.Disassembler$ArrDisassembler.Disassembler$ArrDisassembler'}});
-defineClass(101, 100, {}, Disassembler$ArrDisassembler);
+defineClass(103, 102, {}, Disassembler$ArrDisassembler);
 _.nextByte = function nextByte(){
   if (this.pointer >= this.endOffset)
     throw toJs(new Disassembler$DisassemblerLengthException);
@@ -13837,7 +14046,7 @@ _.nextByte = function nextByte(){
 ;
 _.nextByte.displayName = 'il.co.codeguru.corewars8086.utils.Disassembler$ArrDisassembler.nextByte';
 defineProperties(_.nextByte, {'name':{'value':'il.co.codeguru.corewars8086.utils.Disassembler$ArrDisassembler.nextByte'}});
-var Lil_co_codeguru_corewars8086_utils_Disassembler$ArrDisassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler/ArrDisassembler', 101);
+var Lil_co_codeguru_corewars8086_utils_Disassembler$ArrDisassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler/ArrDisassembler', 103);
 function Disassembler$DisassemblerException(){
   Exception.call(this);
 }
@@ -13861,7 +14070,7 @@ function Disassembler$NArrDisassembler(memory, offset, endOffset){
 
 Disassembler$NArrDisassembler.displayName = 'il.co.codeguru.corewars8086.utils.Disassembler$NArrDisassembler.Disassembler$NArrDisassembler';
 defineProperties(Disassembler$NArrDisassembler, {'name':{'value':'il.co.codeguru.corewars8086.utils.Disassembler$NArrDisassembler.Disassembler$NArrDisassembler'}});
-defineClass(187, 100, {}, Disassembler$NArrDisassembler);
+defineClass(188, 102, {}, Disassembler$NArrDisassembler);
 _.nextByte = function nextByte_0(){
   if (this.pointer >= this.endOffset)
     throw toJs(new Disassembler$DisassemblerLengthException);
@@ -13871,12 +14080,12 @@ _.nextByte = function nextByte_0(){
 ;
 _.nextByte.displayName = 'il.co.codeguru.corewars8086.utils.Disassembler$NArrDisassembler.nextByte';
 defineProperties(_.nextByte, {'name':{'value':'il.co.codeguru.corewars8086.utils.Disassembler$NArrDisassembler.nextByte'}});
-var Lil_co_codeguru_corewars8086_utils_Disassembler$NArrDisassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler/NArrDisassembler', 187);
-function $$init_23(this$static){
+var Lil_co_codeguru_corewars8086_utils_Disassembler$NArrDisassembler_2_classLit = createForClass('il.co.codeguru.corewars8086.utils', 'Disassembler/NArrDisassembler', 188);
+function $$init_24(this$static){
 }
 
-$$init_23.displayName = 'il.co.codeguru.corewars8086.war.Competition.$$init';
-defineProperties($$init_23, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition.$$init'}});
+$$init_24.displayName = 'il.co.codeguru.corewars8086.war.Competition.$$init';
+defineProperties($$init_24, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition.$$init'}});
 function $addCompetitionEventListener(this$static, lis){
   $add(this$static.competitionEventCaster, lis);
 }
@@ -14099,24 +14308,24 @@ function Competition(){
 
 Competition.displayName = 'il.co.codeguru.corewars8086.war.Competition.Competition';
 defineProperties(Competition, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition.Competition'}});
-defineClass(135, 1, {}, Competition);
+defineClass(137, 1, {}, Competition);
 _.check_max_round = true;
 _.globalPause = false;
 _.seed = 0;
 _.speed_0 = 0;
 _.warsPerCombination = 20;
-var Lil_co_codeguru_corewars8086_war_Competition_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'Competition', 135);
-function $$init_24(this$static){
+var Lil_co_codeguru_corewars8086_war_Competition_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'Competition', 137);
+function $$init_25(this$static){
 }
 
-$$init_24.displayName = 'il.co.codeguru.corewars8086.war.Competition$CompState.$$init';
-defineProperties($$init_24, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition$CompState.$$init'}});
+$$init_25.displayName = 'il.co.codeguru.corewars8086.war.Competition$CompState.$$init';
+defineProperties($$init_25, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition$CompState.$$init'}});
 function Competition$CompState(){
 }
 
 Competition$CompState.displayName = 'il.co.codeguru.corewars8086.war.Competition$CompState.Competition$CompState';
 defineProperties(Competition$CompState, {'name':{'value':'il.co.codeguru.corewars8086.war.Competition$CompState.Competition$CompState'}});
-defineClass(136, 1, {}, Competition$CompState);
+defineClass(138, 1, {}, Competition$CompState);
 _.abort = false;
 _.isInDebugger = false;
 _.round_0 = 0;
@@ -14125,7 +14334,7 @@ _.startTime = 0;
 _.state = 0;
 _.waitedFrames = 0;
 _.warIndex = 0;
-var Lil_co_codeguru_corewars8086_war_Competition$CompState_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'Competition/CompState', 136);
+var Lil_co_codeguru_corewars8086_war_Competition$CompState_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'Competition/CompState', 138);
 function $getNumberOfItems(this$static){
   return binomialCoefficient(this$static.numItems, this$static.counters.length);
 }
@@ -14148,7 +14357,7 @@ function CompetitionIterator(numItems, groupSize, seed){
 
 CompetitionIterator.displayName = 'il.co.codeguru.corewars8086.war.CompetitionIterator.CompetitionIterator';
 defineProperties(CompetitionIterator, {'name':{'value':'il.co.codeguru.corewars8086.war.CompetitionIterator.CompetitionIterator'}});
-defineClass(189, 1, {}, CompetitionIterator);
+defineClass(190, 1, {}, CompetitionIterator);
 _.next_0 = function next(){
   return $nextPermutation(this.rnd, this.numItems, this.groupSize);
 }
@@ -14163,13 +14372,13 @@ _.hasNext_0.displayName = 'il.co.codeguru.corewars8086.war.CompetitionIterator.h
 defineProperties(_.hasNext_0, {'name':{'value':'il.co.codeguru.corewars8086.war.CompetitionIterator.hasNext'}});
 _.groupSize = 0;
 _.numItems = 0;
-var Lil_co_codeguru_corewars8086_war_CompetitionIterator_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'CompetitionIterator', 189);
-function $$init_25(this$static){
+var Lil_co_codeguru_corewars8086_war_CompetitionIterator_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'CompetitionIterator', 190);
+function $$init_26(this$static){
   this$static.rand = new Random;
 }
 
-$$init_25.displayName = 'il.co.codeguru.corewars8086.war.War.$$init';
-defineProperties($$init_25, {'name':{'value':'il.co.codeguru.corewars8086.war.War.$$init'}});
+$$init_26.displayName = 'il.co.codeguru.corewars8086.war.War.$$init';
+defineProperties($$init_26, {'name':{'value':'il.co.codeguru.corewars8086.war.War.$$init'}});
 function $allocateCoreMemory(this$static, size_0){
   var allocatedMemory;
   if (size_0 % 16 != 0) {
@@ -14257,7 +14466,7 @@ function $loadWarriorGroup(this$static, warriorGroup){
   groupSharedMemory = $allocateCoreMemory(this$static, $intern_15);
   playersPanel = s_instance.m_playersPanel;
   for (i = 0; i < warriors.array.length; ++i) {
-    warrior = (checkCriticalElementIndex(i, warriors.array.length) , castTo(warriors.array[i], 61));
+    warrior = (checkCriticalElementIndex(i, warriors.array.length) , castTo(warriors.array[i], 62));
     warriorName = warrior.m_name;
     warriorData = warrior.m_code;
     codeLines = $findCode(playersPanel, warrior.m_label).lines;
@@ -14427,7 +14636,7 @@ function War(memoryListener, warListener, startPaused){
 
 War.displayName = 'il.co.codeguru.corewars8086.war.War.War';
 defineProperties(War, {'name':{'value':'il.co.codeguru.corewars8086.war.War.War'}});
-defineClass(181, 1, {}, War);
+defineClass(182, 1, {}, War);
 _.isPaused = false;
 _.isSingleRound = false;
 _.m_breakpointCheck = null;
@@ -14437,7 +14646,7 @@ _.m_nextFreeAddress = 0;
 _.m_numWarriors = 0;
 _.m_numWarriorsAlive = 0;
 _.m_uiWarriorIndex = -1;
-var Lil_co_codeguru_corewars8086_war_War_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'War', 181);
+var Lil_co_codeguru_corewars8086_war_War_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'War', 182);
 function $initializeCpuState(this$static, loadAddress, initialStack, groupSharedMemory){
   $setAX(this$static.m_state, loadAddress.m_offset);
   $setBX(this$static.m_state, 0);
@@ -14522,7 +14731,7 @@ function WarriorData(name_0, code_0, label_0, debugLoadAddr){
 
 WarriorData.displayName = 'il.co.codeguru.corewars8086.war.WarriorData.WarriorData';
 defineProperties(WarriorData, {'name':{'value':'il.co.codeguru.corewars8086.war.WarriorData.WarriorData'}});
-defineClass(61, 1, {61:1}, WarriorData);
+defineClass(62, 1, {62:1}, WarriorData);
 _.toString_0 = function toString_9(){
   return this.m_name;
 }
@@ -14530,11 +14739,11 @@ _.toString_0 = function toString_9(){
 _.toString_0.displayName = 'il.co.codeguru.corewars8086.war.WarriorData.toString';
 defineProperties(_.toString_0, {'name':{'value':'il.co.codeguru.corewars8086.war.WarriorData.toString'}});
 _.m_debugFixedLoadAddress = 0;
-var Lil_co_codeguru_corewars8086_war_WarriorData_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorData', 61);
+var Lil_co_codeguru_corewars8086_war_WarriorData_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorData', 62);
 function $addScoreToWarrior(this$static, name_0, value_0){
   var i;
   for (i = 0; i < this$static.warriorData.array.length; i++) {
-    if ($equals_4(castTo($get_4(this$static.warriorData, i), 61).m_name, name_0)) {
+    if ($equals_4(castTo($get_4(this$static.warriorData, i), 62).m_name, name_0)) {
       $set_0(this$static.scores, i, new Float(castTo($get_4(this$static.scores, i), 30).value_0 + value_0));
       break;
     }
@@ -14715,9 +14924,9 @@ function WarriorRepository(){
 
 WarriorRepository.displayName = 'il.co.codeguru.corewars8086.war.WarriorRepository.WarriorRepository';
 defineProperties(WarriorRepository, {'name':{'value':'il.co.codeguru.corewars8086.war.WarriorRepository.WarriorRepository'}});
-defineClass(133, 1, {}, WarriorRepository);
+defineClass(135, 1, {}, WarriorRepository);
 var m_loadAddrChecker;
-var Lil_co_codeguru_corewars8086_war_WarriorRepository_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorRepository', 133);
+var Lil_co_codeguru_corewars8086_war_WarriorRepository_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorRepository', 135);
 function $compare(o1, o2){
   return $compareToIgnoreCase(o1.name_0, o2.name_0);
 }
@@ -14729,7 +14938,7 @@ function WarriorRepository$1(){
 
 WarriorRepository$1.displayName = 'il.co.codeguru.corewars8086.war.WarriorRepository$1.WarriorRepository$1';
 defineProperties(WarriorRepository$1, {'name':{'value':'il.co.codeguru.corewars8086.war.WarriorRepository$1.WarriorRepository$1'}});
-defineClass(134, 1, {}, WarriorRepository$1);
+defineClass(136, 1, {}, WarriorRepository$1);
 _.compare = function compare_3(o1, o2){
   return $compare(castTo(o1, 45), castTo(o2, 45));
 }
@@ -14742,7 +14951,7 @@ _.equals_0 = function equals_3(other){
 ;
 _.equals_0.displayName = 'il.co.codeguru.corewars8086.war.WarriorRepository$1.equals';
 defineProperties(_.equals_0, {'name':{'value':'il.co.codeguru.corewars8086.war.WarriorRepository$1.equals'}});
-var Lil_co_codeguru_corewars8086_war_WarriorRepository$1_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorRepository/1', 134);
+var Lil_co_codeguru_corewars8086_war_WarriorRepository$1_2_classLit = createForClass('il.co.codeguru.corewars8086.war', 'WarriorRepository/1', 136);
 function $replace0(this$static, start_0, end, toInsert){
   var length_0;
   length_0 = this$static.string.length;
@@ -14778,7 +14987,7 @@ function AbstractStringBuilder(string){
 
 AbstractStringBuilder.displayName = 'java.lang.AbstractStringBuilder.AbstractStringBuilder';
 defineProperties(AbstractStringBuilder, {'name':{'value':'java.lang.AbstractStringBuilder.AbstractStringBuilder'}});
-defineClass(87, 1, {115:1});
+defineClass(87, 1, {117:1});
 _.toString_0 = function toString_10(){
   return this.string;
 }
@@ -14826,8 +15035,8 @@ function ArrayIndexOutOfBoundsException_0(msg){
 
 ArrayIndexOutOfBoundsException_0.displayName = 'java.lang.ArrayIndexOutOfBoundsException.ArrayIndexOutOfBoundsException';
 defineProperties(ArrayIndexOutOfBoundsException_0, {'name':{'value':'java.lang.ArrayIndexOutOfBoundsException.ArrayIndexOutOfBoundsException'}});
-defineClass(108, 50, $intern_4, ArrayIndexOutOfBoundsException, ArrayIndexOutOfBoundsException_0);
-var Ljava_lang_ArrayIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'ArrayIndexOutOfBoundsException', 108);
+defineClass(110, 50, $intern_4, ArrayIndexOutOfBoundsException, ArrayIndexOutOfBoundsException_0);
+var Ljava_lang_ArrayIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'ArrayIndexOutOfBoundsException', 110);
 function ArrayStoreException(){
   RuntimeException.call(this);
 }
@@ -14884,8 +15093,8 @@ function compareTo_Ljava_lang_Object__I__devirtual$(this$static, other){
 
 compareTo_Ljava_lang_Object__I__devirtual$.displayName = 'java.lang.Boolean.compareTo_Ljava_lang_Object__I__devirtual$';
 defineProperties(compareTo_Ljava_lang_Object__I__devirtual$, {'name':{'value':'java.lang.Boolean.compareTo_Ljava_lang_Object__I__devirtual$'}});
-booleanCastMap = {3:1, 118:1, 33:1};
-var Ljava_lang_Boolean_2_classLit = createForClass('java.lang', 'Boolean', 118);
+booleanCastMap = {3:1, 120:1, 33:1};
+var Ljava_lang_Boolean_2_classLit = createForClass('java.lang', 'Boolean', 120);
 function digit(c, radix){
   if (radix < 2 || radix > 36) {
     return -1;
@@ -14910,8 +15119,8 @@ function ClassCastException(){
 
 ClassCastException.displayName = 'java.lang.ClassCastException.ClassCastException';
 defineProperties(ClassCastException, {'name':{'value':'java.lang.ClassCastException.ClassCastException'}});
-defineClass(120, 4, $intern_4, ClassCastException);
-var Ljava_lang_ClassCastException_2_classLit = createForClass('java.lang', 'ClassCastException', 120);
+defineClass(122, 4, $intern_4, ClassCastException);
+var Ljava_lang_ClassCastException_2_classLit = createForClass('java.lang', 'ClassCastException', 122);
 function __parseAndValidateInt(s, radix){
   var i, isTooLow, length_0, startIndex, toReturn;
   if (s == null) {
@@ -15065,8 +15274,8 @@ function compare_5(x_0, y_0){
 
 compare_5.displayName = 'java.lang.Double.compare';
 defineProperties(compare_5, {'name':{'value':'java.lang.Double.compare'}});
-doubleCastMap = {3:1, 33:1, 119:1, 58:1};
-var Ljava_lang_Double_2_classLit = createForClass('java.lang', 'Double', 119);
+doubleCastMap = {3:1, 33:1, 121:1, 58:1};
+var Ljava_lang_Double_2_classLit = createForClass('java.lang', 'Double', 121);
 function $compareTo_4(this$static, b){
   return compare_5(this$static.value_0, b.value_0);
 }
@@ -15126,8 +15335,8 @@ function IllegalStateException(){
 
 IllegalStateException.displayName = 'java.lang.IllegalStateException.IllegalStateException';
 defineProperties(IllegalStateException, {'name':{'value':'java.lang.IllegalStateException.IllegalStateException'}});
-defineClass(123, 4, $intern_4, IllegalStateException);
-var Ljava_lang_IllegalStateException_2_classLit = createForClass('java.lang', 'IllegalStateException', 123);
+defineClass(125, 4, $intern_4, IllegalStateException);
+var Ljava_lang_IllegalStateException_2_classLit = createForClass('java.lang', 'IllegalStateException', 125);
 function $compareTo_5(this$static, b){
   return compare_6(this$static.value_0, b.value_0);
 }
@@ -15331,7 +15540,7 @@ function get_1(l){
 get_1.displayName = 'java.lang.Long$BoxedValues.get';
 defineProperties(get_1, {'name':{'value':'java.lang.Long$BoxedValues.get'}});
 var boxedValues_0;
-defineClass(281, 1, {});
+defineClass(282, 1, {});
 function NullPointerException(){
   RuntimeException.call(this);
 }
@@ -15618,7 +15827,7 @@ function valueOf_3(x_0, count){
 
 valueOf_3.displayName = 'java.lang.String.valueOf';
 defineProperties(valueOf_3, {'name':{'value':'java.lang.String.valueOf'}});
-stringCastMap = {3:1, 115:1, 33:1, 2:1};
+stringCastMap = {3:1, 117:1, 33:1, 2:1};
 var Ljava_lang_String_2_classLit = createForClass('java.lang', 'String', 2);
 function $append_0(this$static, x_0){
   this$static.string += String.fromCharCode(x_0);
@@ -15674,7 +15883,7 @@ function StringBuilder_0(s){
 
 StringBuilder_0.displayName = 'java.lang.StringBuilder.StringBuilder';
 defineProperties(StringBuilder_0, {'name':{'value':'java.lang.StringBuilder.StringBuilder'}});
-defineClass(18, 87, {115:1}, StringBuilder, StringBuilder_0);
+defineClass(18, 87, {117:1}, StringBuilder, StringBuilder_0);
 var Ljava_lang_StringBuilder_2_classLit = createForClass('java.lang', 'StringBuilder', 18);
 function StringIndexOutOfBoundsException(message){
   IndexOutOfBoundsException_0.call(this, message);
@@ -15738,7 +15947,7 @@ function checkArrayCopyIndicies(src_0, srcOfs, dest, destOfs, len){
 
 checkArrayCopyIndicies.displayName = 'java.lang.System.checkArrayCopyIndicies';
 defineProperties(checkArrayCopyIndicies, {'name':{'value':'java.lang.System.checkArrayCopyIndicies'}});
-defineClass(287, 1, {});
+defineClass(288, 1, {});
 var err, out_0;
 function UnsupportedOperationException(){
   RuntimeException_1.call(this, 'Remove not supported on this list');
@@ -15746,8 +15955,8 @@ function UnsupportedOperationException(){
 
 UnsupportedOperationException.displayName = 'java.lang.UnsupportedOperationException.UnsupportedOperationException';
 defineProperties(UnsupportedOperationException, {'name':{'value':'java.lang.UnsupportedOperationException.UnsupportedOperationException'}});
-defineClass(124, 4, $intern_4, UnsupportedOperationException);
-var Ljava_lang_UnsupportedOperationException_2_classLit = createForClass('java.lang', 'UnsupportedOperationException', 124);
+defineClass(126, 4, $intern_4, UnsupportedOperationException);
+var Ljava_lang_UnsupportedOperationException_2_classLit = createForClass('java.lang', 'UnsupportedOperationException', 126);
 function $addAll(this$static, c){
   var changed, e, e$iterator, old;
   checkCriticalNotNull(c);
@@ -15821,7 +16030,7 @@ function $toString_4(this$static){
 
 $toString_4.displayName = 'java.util.AbstractCollection.$toString';
 defineProperties($toString_4, {'name':{'value':'java.util.AbstractCollection.$toString'}});
-defineClass(227, 1, {});
+defineClass(228, 1, {});
 _.contains_0 = function contains(o){
   return $advanceToFind(this, o);
 }
@@ -15834,7 +16043,7 @@ _.toString_0 = function toString_16(){
 ;
 _.toString_0.displayName = 'java.util.AbstractCollection.toString';
 defineProperties(_.toString_0, {'name':{'value':'java.util.AbstractCollection.toString'}});
-var Ljava_util_AbstractCollection_2_classLit = createForClass('java.util', 'AbstractCollection', 227);
+var Ljava_util_AbstractCollection_2_classLit = createForClass('java.util', 'AbstractCollection', 228);
 function $containsEntry(this$static, entry){
   var key, ourValue, value_0;
   key = entry.getKey();
@@ -15863,7 +16072,7 @@ function getEntryValueOrNull(entry){
 
 getEntryValueOrNull.displayName = 'java.util.AbstractMap.getEntryValueOrNull';
 defineProperties(getEntryValueOrNull, {'name':{'value':'java.util.AbstractMap.getEntryValueOrNull'}});
-defineClass(230, 1, {110:1});
+defineClass(231, 1, {112:1});
 _.equals_0 = function equals_8(obj){
   var entry, entry$iterator, otherMap;
   if (obj === this) {
@@ -15872,7 +16081,7 @@ _.equals_0 = function equals_8(obj){
   if (!instanceOf(obj, 35)) {
     return false;
   }
-  otherMap = castTo(obj, 110);
+  otherMap = castTo(obj, 112);
   if (this.hashCodeMap.size_0 + this.stringMap.size_0 != otherMap.hashCodeMap.size_0 + otherMap.stringMap.size_0) {
     return false;
   }
@@ -15905,7 +16114,7 @@ _.toString_0 = function toString_17(){
 ;
 _.toString_0.displayName = 'java.util.AbstractMap.toString';
 defineProperties(_.toString_0, {'name':{'value':'java.util.AbstractMap.toString'}});
-var Ljava_util_AbstractMap_2_classLit = createForClass('java.util', 'AbstractMap', 230);
+var Ljava_util_AbstractMap_2_classLit = createForClass('java.util', 'AbstractMap', 231);
 function $containsKey(this$static, key){
   return instanceOfString(key)?key == null?!!$getEntry(this$static.hashCodeMap, null):$contains_2(this$static.stringMap, key):!!$getEntry(this$static.hashCodeMap, key);
 }
@@ -16003,10 +16212,10 @@ function AbstractHashMap_1(ignored){
 
 AbstractHashMap_1.displayName = 'java.util.AbstractHashMap.AbstractHashMap';
 defineProperties(AbstractHashMap_1, {'name':{'value':'java.util.AbstractHashMap.AbstractHashMap'}});
-defineClass(79, 230, {110:1});
+defineClass(79, 231, {112:1});
 _.modCount = 0;
 var Ljava_util_AbstractHashMap_2_classLit = createForClass('java.util', 'AbstractHashMap', 79);
-defineClass(229, 227, {71:1});
+defineClass(230, 228, {71:1});
 _.equals_0 = function equals_9(o){
   var other;
   if (o === this) {
@@ -16030,7 +16239,7 @@ _.hashCode_0 = function hashCode_8(){
 ;
 _.hashCode_0.displayName = 'java.util.AbstractSet.hashCode';
 defineProperties(_.hashCode_0, {'name':{'value':'java.util.AbstractSet.hashCode'}});
-var Ljava_util_AbstractSet_2_classLit = createForClass('java.util', 'AbstractSet', 229);
+var Ljava_util_AbstractSet_2_classLit = createForClass('java.util', 'AbstractSet', 230);
 function $contains(this$static, o){
   if (instanceOf(o, 32)) {
     return $containsEntry(this$static.this$01, castTo(o, 32));
@@ -16052,7 +16261,7 @@ function AbstractHashMap$EntrySet(this$0){
 
 AbstractHashMap$EntrySet.displayName = 'java.util.AbstractHashMap$EntrySet.AbstractHashMap$EntrySet';
 defineProperties(AbstractHashMap$EntrySet, {'name':{'value':'java.util.AbstractHashMap$EntrySet.AbstractHashMap$EntrySet'}});
-defineClass(24, 229, {71:1}, AbstractHashMap$EntrySet);
+defineClass(24, 230, {71:1}, AbstractHashMap$EntrySet);
 _.contains_0 = function contains_0(o){
   return $contains(this, o);
 }
@@ -16072,15 +16281,15 @@ _.size_1 = function size_1(){
 _.size_1.displayName = 'java.util.AbstractHashMap$EntrySet.size';
 defineProperties(_.size_1, {'name':{'value':'java.util.AbstractHashMap$EntrySet.size'}});
 var Ljava_util_AbstractHashMap$EntrySet_2_classLit = createForClass('java.util', 'AbstractHashMap/EntrySet', 24);
-function $$init_26(this$static){
+function $$init_27(this$static){
   this$static.stringMapEntries = new InternalStringMap$1(this$static.this$01.stringMap);
   this$static.current = this$static.stringMapEntries;
   this$static.hasNext = $computeHasNext(this$static);
   this$static.lastModCount = this$static.this$01.modCount;
 }
 
-$$init_26.displayName = 'java.util.AbstractHashMap$EntrySetIterator.$$init';
-defineProperties($$init_26, {'name':{'value':'java.util.AbstractHashMap$EntrySetIterator.$$init'}});
+$$init_27.displayName = 'java.util.AbstractHashMap$EntrySetIterator.$$init';
+defineProperties($$init_27, {'name':{'value':'java.util.AbstractHashMap$EntrySetIterator.$$init'}});
 function $computeHasNext(this$static){
   if (this$static.current.hasNext_0()) {
     return true;
@@ -16161,16 +16370,16 @@ function $iterator_0(this$static){
 
 $iterator_0.displayName = 'java.util.AbstractList.$iterator';
 defineProperties($iterator_0, {'name':{'value':'java.util.AbstractList.$iterator'}});
-defineClass(228, 227, {64:1});
+defineClass(229, 228, {65:1});
 _.equals_0 = function equals_10(o){
   var elem, elem$iterator, elemOther, iterOther, other;
   if (o === this) {
     return true;
   }
-  if (!instanceOf(o, 64)) {
+  if (!instanceOf(o, 65)) {
     return false;
   }
-  other = castTo(o, 64);
+  other = castTo(o, 65);
   if (this.size_1() != other.size_1()) {
     return false;
   }
@@ -16205,12 +16414,12 @@ _.remove_0 = function remove(index_0){
 ;
 _.remove_0.displayName = 'java.util.AbstractList.remove';
 defineProperties(_.remove_0, {'name':{'value':'java.util.AbstractList.remove'}});
-var Ljava_util_AbstractList_2_classLit = createForClass('java.util', 'AbstractList', 228);
-function $$init_27(this$static){
+var Ljava_util_AbstractList_2_classLit = createForClass('java.util', 'AbstractList', 229);
+function $$init_28(this$static){
 }
 
-$$init_27.displayName = 'java.util.AbstractList$IteratorImpl.$$init';
-defineProperties($$init_27, {'name':{'value':'java.util.AbstractList$IteratorImpl.$$init'}});
+$$init_28.displayName = 'java.util.AbstractList$IteratorImpl.$$init';
+defineProperties($$init_28, {'name':{'value':'java.util.AbstractList$IteratorImpl.$$init'}});
 function $hasNext_0(this$static){
   return this$static.i < this$static.this$01.size_1();
 }
@@ -16263,8 +16472,8 @@ function AbstractList$ListIteratorImpl(this$0){
 
 AbstractList$ListIteratorImpl.displayName = 'java.util.AbstractList$ListIteratorImpl.AbstractList$ListIteratorImpl';
 defineProperties(AbstractList$ListIteratorImpl, {'name':{'value':'java.util.AbstractList$ListIteratorImpl.AbstractList$ListIteratorImpl'}});
-defineClass(127, 75, {}, AbstractList$ListIteratorImpl);
-var Ljava_util_AbstractList$ListIteratorImpl_2_classLit = createForClass('java.util', 'AbstractList/ListIteratorImpl', 127);
+defineClass(129, 75, {}, AbstractList$ListIteratorImpl);
+var Ljava_util_AbstractList$ListIteratorImpl_2_classLit = createForClass('java.util', 'AbstractList/ListIteratorImpl', 129);
 function $iterator_1(this$static){
   var outerIter;
   outerIter = new AbstractHashMap$EntrySetIterator((new AbstractHashMap$EntrySet(this$static.this$01)).this$01);
@@ -16279,7 +16488,7 @@ function AbstractMap$1(this$0){
 
 AbstractMap$1.displayName = 'java.util.AbstractMap$1.AbstractMap$1';
 defineProperties(AbstractMap$1, {'name':{'value':'java.util.AbstractMap$1.AbstractMap$1'}});
-defineClass(92, 229, {71:1}, AbstractMap$1);
+defineClass(92, 230, {71:1}, AbstractMap$1);
 _.contains_0 = function contains_1(key){
   return $containsKey(this.this$01, key);
 }
@@ -16343,7 +16552,7 @@ function AbstractMap$2(this$0){
 
 AbstractMap$2.displayName = 'java.util.AbstractMap$2.AbstractMap$2';
 defineProperties(AbstractMap$2, {'name':{'value':'java.util.AbstractMap$2.AbstractMap$2'}});
-defineClass(59, 227, {}, AbstractMap$2);
+defineClass(59, 228, {}, AbstractMap$2);
 _.contains_0 = function contains_2(value_0){
   return $containsValue(this.this$01, value_0);
 }
@@ -16406,7 +16615,7 @@ function AbstractMap$AbstractEntry(key, value_0){
 
 AbstractMap$AbstractEntry.displayName = 'java.util.AbstractMap$AbstractEntry.AbstractMap$AbstractEntry';
 defineProperties(AbstractMap$AbstractEntry, {'name':{'value':'java.util.AbstractMap$AbstractEntry.AbstractMap$AbstractEntry'}});
-defineClass(128, 1, $intern_26);
+defineClass(130, 1, $intern_26);
 _.equals_0 = function equals_11(other){
   var entry;
   if (!instanceOf(other, 32)) {
@@ -16451,7 +16660,7 @@ _.toString_0 = function toString_18(){
 ;
 _.toString_0.displayName = 'java.util.AbstractMap$AbstractEntry.toString';
 defineProperties(_.toString_0, {'name':{'value':'java.util.AbstractMap$AbstractEntry.toString'}});
-var Ljava_util_AbstractMap$AbstractEntry_2_classLit = createForClass('java.util', 'AbstractMap/AbstractEntry', 128);
+var Ljava_util_AbstractMap$AbstractEntry_2_classLit = createForClass('java.util', 'AbstractMap/AbstractEntry', 130);
 function AbstractMap$SimpleEntry(key, value_0){
   this.key_0 = key;
   this.value_0 = value_0;
@@ -16459,9 +16668,9 @@ function AbstractMap$SimpleEntry(key, value_0){
 
 AbstractMap$SimpleEntry.displayName = 'java.util.AbstractMap$SimpleEntry.AbstractMap$SimpleEntry';
 defineProperties(AbstractMap$SimpleEntry, {'name':{'value':'java.util.AbstractMap$SimpleEntry.AbstractMap$SimpleEntry'}});
-defineClass(129, 128, $intern_26, AbstractMap$SimpleEntry);
-var Ljava_util_AbstractMap$SimpleEntry_2_classLit = createForClass('java.util', 'AbstractMap/SimpleEntry', 129);
-defineClass(232, 1, $intern_26);
+defineClass(131, 130, $intern_26, AbstractMap$SimpleEntry);
+var Ljava_util_AbstractMap$SimpleEntry_2_classLit = createForClass('java.util', 'AbstractMap/SimpleEntry', 131);
+defineClass(233, 1, $intern_26);
 _.equals_0 = function equals_12(other){
   var entry;
   if (!instanceOf(other, 32)) {
@@ -16485,13 +16694,13 @@ _.toString_0 = function toString_19(){
 ;
 _.toString_0.displayName = 'java.util.AbstractMapEntry.toString';
 defineProperties(_.toString_0, {'name':{'value':'java.util.AbstractMapEntry.toString'}});
-var Ljava_util_AbstractMapEntry_2_classLit = createForClass('java.util', 'AbstractMapEntry', 232);
-function $$init_28(this$static){
+var Ljava_util_AbstractMapEntry_2_classLit = createForClass('java.util', 'AbstractMapEntry', 233);
+function $$init_29(this$static){
   this$static.array = initUnidimensionalArray(Ljava_lang_Object_2_classLit, $intern_2, 1, 0, 5, 1);
 }
 
-$$init_28.displayName = 'java.util.ArrayList.$$init';
-defineProperties($$init_28, {'name':{'value':'java.util.ArrayList.$$init'}});
+$$init_29.displayName = 'java.util.ArrayList.$$init';
+defineProperties($$init_29, {'name':{'value':'java.util.ArrayList.$$init'}});
 function $add_0(this$static, o){
   this$static.array.push(o);
   return true;
@@ -16580,19 +16789,19 @@ function $toArray_1(this$static, out){
 $toArray_1.displayName = 'java.util.ArrayList.$toArray';
 defineProperties($toArray_1, {'name':{'value':'java.util.ArrayList.$toArray'}});
 function ArrayList(){
-  $$init_28(this);
+  $$init_29(this);
 }
 
 ArrayList.displayName = 'java.util.ArrayList.ArrayList';
 defineProperties(ArrayList, {'name':{'value':'java.util.ArrayList.ArrayList'}});
 function ArrayList_0(initialCapacity){
-  $$init_28(this);
+  $$init_29(this);
   checkCriticalArgument_0(initialCapacity >= 0, 'Initial capacity must not be negative');
 }
 
 ArrayList_0.displayName = 'java.util.ArrayList.ArrayList';
 defineProperties(ArrayList_0, {'name':{'value':'java.util.ArrayList.ArrayList'}});
-defineClass(22, 228, $intern_27, ArrayList, ArrayList_0);
+defineClass(22, 229, $intern_27, ArrayList, ArrayList_0);
 _.contains_0 = function contains_3(o){
   return $indexOf_0(this, o, 0) != -1;
 }
@@ -16624,11 +16833,11 @@ _.size_1 = function size_4(){
 _.size_1.displayName = 'java.util.ArrayList.size';
 defineProperties(_.size_1, {'name':{'value':'java.util.ArrayList.size'}});
 var Ljava_util_ArrayList_2_classLit = createForClass('java.util', 'ArrayList', 22);
-function $$init_29(this$static){
+function $$init_30(this$static){
 }
 
-$$init_29.displayName = 'java.util.ArrayList$1.$$init';
-defineProperties($$init_29, {'name':{'value':'java.util.ArrayList$1.$$init'}});
+$$init_30.displayName = 'java.util.ArrayList$1.$$init';
+defineProperties($$init_30, {'name':{'value':'java.util.ArrayList$1.$$init'}});
 function $hasNext_2(this$static){
   return this$static.i < this$static.this$01.array.length;
 }
@@ -16788,7 +16997,7 @@ function Arrays$ArrayList(array){
 
 Arrays$ArrayList.displayName = 'java.util.Arrays$ArrayList.Arrays$ArrayList';
 defineProperties(Arrays$ArrayList, {'name':{'value':'java.util.Arrays$ArrayList.Arrays$ArrayList'}});
-defineClass(155, 228, $intern_27, Arrays$ArrayList);
+defineClass(157, 229, $intern_27, Arrays$ArrayList);
 _.contains_0 = function contains_4(o){
   return $indexOf(this, o) != -1;
 }
@@ -16807,7 +17016,7 @@ _.size_1 = function size_5(){
 ;
 _.size_1.displayName = 'java.util.Arrays$ArrayList.size';
 defineProperties(_.size_1, {'name':{'value':'java.util.Arrays$ArrayList.size'}});
-var Ljava_util_Arrays$ArrayList_2_classLit = createForClass('java.util', 'Arrays/ArrayList', 155);
+var Ljava_util_Arrays$ArrayList_2_classLit = createForClass('java.util', 'Arrays/ArrayList', 157);
 function hashCode_13(collection){
   var e, e$iterator, hashCode;
   hashCode = 0;
@@ -16853,7 +17062,7 @@ function Comparators$NaturalOrderComparator(){
 
 Comparators$NaturalOrderComparator.displayName = 'java.util.Comparators$NaturalOrderComparator.Comparators$NaturalOrderComparator';
 defineProperties(Comparators$NaturalOrderComparator, {'name':{'value':'java.util.Comparators$NaturalOrderComparator.Comparators$NaturalOrderComparator'}});
-defineClass(193, 1, $intern_12, Comparators$NaturalOrderComparator);
+defineClass(194, 1, $intern_12, Comparators$NaturalOrderComparator);
 _.compare = function compare_8(a, b){
   return $compare_0(castTo(a, 33), castTo(b, 33));
 }
@@ -16866,23 +17075,23 @@ _.equals_0 = function equals_13(other){
 ;
 _.equals_0.displayName = 'java.util.Comparators$NaturalOrderComparator.equals';
 defineProperties(_.equals_0, {'name':{'value':'java.util.Comparators$NaturalOrderComparator.equals'}});
-var Ljava_util_Comparators$NaturalOrderComparator_2_classLit = createForClass('java.util', 'Comparators/NaturalOrderComparator', 193);
+var Ljava_util_Comparators$NaturalOrderComparator_2_classLit = createForClass('java.util', 'Comparators/NaturalOrderComparator', 194);
 function ConcurrentModificationException(){
   RuntimeException.call(this);
 }
 
 ConcurrentModificationException.displayName = 'java.util.ConcurrentModificationException.ConcurrentModificationException';
 defineProperties(ConcurrentModificationException, {'name':{'value':'java.util.ConcurrentModificationException.ConcurrentModificationException'}});
-defineClass(204, 4, $intern_4, ConcurrentModificationException);
-var Ljava_util_ConcurrentModificationException_2_classLit = createForClass('java.util', 'ConcurrentModificationException', 204);
+defineClass(205, 4, $intern_4, ConcurrentModificationException);
+var Ljava_util_ConcurrentModificationException_2_classLit = createForClass('java.util', 'ConcurrentModificationException', 205);
 function EmptyStackException(){
   RuntimeException.call(this);
 }
 
 EmptyStackException.displayName = 'java.util.EmptyStackException.EmptyStackException';
 defineProperties(EmptyStackException, {'name':{'value':'java.util.EmptyStackException.EmptyStackException'}});
-defineClass(102, 4, $intern_4, EmptyStackException);
-var Ljava_util_EmptyStackException_2_classLit = createForClass('java.util', 'EmptyStackException', 102);
+defineClass(104, 4, $intern_4, EmptyStackException);
+var Ljava_util_EmptyStackException_2_classLit = createForClass('java.util', 'EmptyStackException', 104);
 function $equals_5(value1, value2){
   return maskUndefined(value1) === maskUndefined(value2) || value1 != null && equals_Ljava_lang_Object__Z__devirtual$(value1, value2);
 }
@@ -16914,7 +17123,7 @@ function HashMap_0(ignored){
 
 HashMap_0.displayName = 'java.util.HashMap.HashMap';
 defineProperties(HashMap_0, {'name':{'value':'java.util.HashMap.HashMap'}});
-defineClass(35, 79, {3:1, 35:1, 110:1}, HashMap, HashMap_0);
+defineClass(35, 79, {3:1, 35:1, 112:1}, HashMap, HashMap_0);
 var Ljava_util_HashMap_2_classLit = createForClass('java.util', 'HashMap', 35);
 function $add_1(this$static, o){
   var old;
@@ -16956,7 +17165,7 @@ function HashSet_0(c){
 
 HashSet_0.displayName = 'java.util.HashSet.HashSet';
 defineProperties(HashSet_0, {'name':{'value':'java.util.HashSet.HashSet'}});
-defineClass(98, 229, {3:1, 71:1}, HashSet, HashSet_0);
+defineClass(100, 230, {3:1, 71:1}, HashSet, HashSet_0);
 _.contains_0 = function contains_5(o){
   return $contains_1(this, o);
 }
@@ -16976,13 +17185,13 @@ _.size_1 = function size_6(){
 ;
 _.size_1.displayName = 'java.util.HashSet.size';
 defineProperties(_.size_1, {'name':{'value':'java.util.HashSet.size'}});
-var Ljava_util_HashSet_2_classLit = createForClass('java.util', 'HashSet', 98);
-function $$init_30(this$static){
+var Ljava_util_HashSet_2_classLit = createForClass('java.util', 'HashSet', 100);
+function $$init_31(this$static){
   this$static.backingMap = new $wnd.Map;
 }
 
-$$init_30.displayName = 'java.util.InternalHashCodeMap.$$init';
-defineProperties($$init_30, {'name':{'value':'java.util.InternalHashCodeMap.$$init'}});
+$$init_31.displayName = 'java.util.InternalHashCodeMap.$$init';
+defineProperties($$init_31, {'name':{'value':'java.util.InternalHashCodeMap.$$init'}});
 function $findEntryInChain(key, chain){
   var entry, entry$array, entry$index, entry$max;
   for (entry$array = chain , entry$index = 0 , entry$max = entry$array.length; entry$index < entry$max; ++entry$index) {
@@ -17068,7 +17277,7 @@ function InternalHashCodeMap(host){
 
 InternalHashCodeMap.displayName = 'java.util.InternalHashCodeMap.InternalHashCodeMap';
 defineProperties(InternalHashCodeMap, {'name':{'value':'java.util.InternalHashCodeMap.InternalHashCodeMap'}});
-defineClass(184, 1, {}, InternalHashCodeMap);
+defineClass(185, 1, {}, InternalHashCodeMap);
 _.iterator = function iterator_5(){
   return new InternalHashCodeMap$1(this);
 }
@@ -17076,14 +17285,14 @@ _.iterator = function iterator_5(){
 _.iterator.displayName = 'java.util.InternalHashCodeMap.iterator';
 defineProperties(_.iterator, {'name':{'value':'java.util.InternalHashCodeMap.iterator'}});
 _.size_0 = 0;
-var Ljava_util_InternalHashCodeMap_2_classLit = createForClass('java.util', 'InternalHashCodeMap', 184);
-function $$init_31(this$static){
+var Ljava_util_InternalHashCodeMap_2_classLit = createForClass('java.util', 'InternalHashCodeMap', 185);
+function $$init_32(this$static){
   this$static.chains = this$static.this$01.backingMap.entries();
   this$static.chain = initUnidimensionalArray(Ljava_lang_Object_2_classLit, $intern_2, 1, 0, 5, 1);
 }
 
-$$init_31.displayName = 'java.util.InternalHashCodeMap$1.$$init';
-defineProperties($$init_31, {'name':{'value':'java.util.InternalHashCodeMap$1.$$init'}});
+$$init_32.displayName = 'java.util.InternalHashCodeMap$1.$$init';
+defineProperties($$init_32, {'name':{'value':'java.util.InternalHashCodeMap$1.$$init'}});
 function InternalHashCodeMap$1(this$0){
   this.this$01 = this$0;
   this.chains = this.this$01.backingMap.entries();
@@ -17092,7 +17301,7 @@ function InternalHashCodeMap$1(this$0){
 
 InternalHashCodeMap$1.displayName = 'java.util.InternalHashCodeMap$1.InternalHashCodeMap$1';
 defineProperties(InternalHashCodeMap$1, {'name':{'value':'java.util.InternalHashCodeMap$1.InternalHashCodeMap$1'}});
-defineClass(96, 1, {}, InternalHashCodeMap$1);
+defineClass(98, 1, {}, InternalHashCodeMap$1);
 _.next_0 = function next_5(){
   return this.lastEntry = this.chain[this.itemIndex++] , this.lastEntry;
 }
@@ -17117,13 +17326,13 @@ _.hasNext_0.displayName = 'java.util.InternalHashCodeMap$1.hasNext';
 defineProperties(_.hasNext_0, {'name':{'value':'java.util.InternalHashCodeMap$1.hasNext'}});
 _.itemIndex = 0;
 _.lastEntry = null;
-var Ljava_util_InternalHashCodeMap$1_2_classLit = createForClass('java.util', 'InternalHashCodeMap/1', 96);
-function $$init_32(this$static){
+var Ljava_util_InternalHashCodeMap$1_2_classLit = createForClass('java.util', 'InternalHashCodeMap/1', 98);
+function $$init_33(this$static){
   this$static.backingMap = new $wnd.Map;
 }
 
-$$init_32.displayName = 'java.util.InternalStringMap.$$init';
-defineProperties($$init_32, {'name':{'value':'java.util.InternalStringMap.$$init'}});
+$$init_33.displayName = 'java.util.InternalStringMap.$$init';
+defineProperties($$init_33, {'name':{'value':'java.util.InternalStringMap.$$init'}});
 function $contains_2(this$static, key){
   return !(this$static.backingMap.get(key) === undefined);
 }
@@ -17165,7 +17374,7 @@ function InternalStringMap(host){
 
 InternalStringMap.displayName = 'java.util.InternalStringMap.InternalStringMap';
 defineProperties(InternalStringMap, {'name':{'value':'java.util.InternalStringMap.InternalStringMap'}});
-defineClass(185, 1, {}, InternalStringMap);
+defineClass(186, 1, {}, InternalStringMap);
 _.iterator = function iterator_6(){
   return new InternalStringMap$1(this);
 }
@@ -17174,14 +17383,14 @@ _.iterator.displayName = 'java.util.InternalStringMap.iterator';
 defineProperties(_.iterator, {'name':{'value':'java.util.InternalStringMap.iterator'}});
 _.size_0 = 0;
 _.valueMod = 0;
-var Ljava_util_InternalStringMap_2_classLit = createForClass('java.util', 'InternalStringMap', 185);
-function $$init_33(this$static){
+var Ljava_util_InternalStringMap_2_classLit = createForClass('java.util', 'InternalStringMap', 186);
+function $$init_34(this$static){
   this$static.entries_0 = this$static.this$01.backingMap.entries();
   this$static.current = this$static.entries_0.next();
 }
 
-$$init_33.displayName = 'java.util.InternalStringMap$1.$$init';
-defineProperties($$init_33, {'name':{'value':'java.util.InternalStringMap$1.$$init'}});
+$$init_34.displayName = 'java.util.InternalStringMap$1.$$init';
+defineProperties($$init_34, {'name':{'value':'java.util.InternalStringMap$1.$$init'}});
 function $next_6(this$static){
   this$static.last = this$static.current;
   this$static.current = this$static.entries_0.next();
@@ -17198,7 +17407,7 @@ function InternalStringMap$1(this$0){
 
 InternalStringMap$1.displayName = 'java.util.InternalStringMap$1.InternalStringMap$1';
 defineProperties(InternalStringMap$1, {'name':{'value':'java.util.InternalStringMap$1.InternalStringMap$1'}});
-defineClass(97, 1, {}, InternalStringMap$1);
+defineClass(99, 1, {}, InternalStringMap$1);
 _.next_0 = function next_6(){
   return this.last = this.current , this.current = this.entries_0.next() , new InternalStringMap$2(this.this$01, this.last, this.this$01.valueMod);
 }
@@ -17211,7 +17420,7 @@ _.hasNext_0 = function hasNext_6(){
 ;
 _.hasNext_0.displayName = 'java.util.InternalStringMap$1.hasNext';
 defineProperties(_.hasNext_0, {'name':{'value':'java.util.InternalStringMap$1.hasNext'}});
-var Ljava_util_InternalStringMap$1_2_classLit = createForClass('java.util', 'InternalStringMap/1', 97);
+var Ljava_util_InternalStringMap$1_2_classLit = createForClass('java.util', 'InternalStringMap/1', 99);
 function $getKey(this$static){
   return this$static.val$entry2.value[0];
 }
@@ -17235,7 +17444,7 @@ function InternalStringMap$2(this$0, val$entry, val$lastValueMod){
 
 InternalStringMap$2.displayName = 'java.util.InternalStringMap$2.InternalStringMap$2';
 defineProperties(InternalStringMap$2, {'name':{'value':'java.util.InternalStringMap$2.InternalStringMap$2'}});
-defineClass(186, 232, $intern_26, InternalStringMap$2);
+defineClass(187, 233, $intern_26, InternalStringMap$2);
 _.getKey = function getKey_0(){
   return this.val$entry2.value[0];
 }
@@ -17255,15 +17464,15 @@ _.setValue = function setValue_0(object){
 _.setValue.displayName = 'java.util.InternalStringMap$2.setValue';
 defineProperties(_.setValue, {'name':{'value':'java.util.InternalStringMap$2.setValue'}});
 _.val$lastValueMod3 = 0;
-var Ljava_util_InternalStringMap$2_2_classLit = createForClass('java.util', 'InternalStringMap/2', 186);
+var Ljava_util_InternalStringMap$2_2_classLit = createForClass('java.util', 'InternalStringMap/2', 187);
 function NoSuchElementException(){
   RuntimeException.call(this);
 }
 
 NoSuchElementException.displayName = 'java.util.NoSuchElementException.NoSuchElementException';
 defineProperties(NoSuchElementException, {'name':{'value':'java.util.NoSuchElementException.NoSuchElementException'}});
-defineClass(183, 4, $intern_4, NoSuchElementException);
-var Ljava_util_NoSuchElementException_2_classLit = createForClass('java.util', 'NoSuchElementException', 183);
+defineClass(184, 4, $intern_4, NoSuchElementException);
+var Ljava_util_NoSuchElementException_2_classLit = createForClass('java.util', 'NoSuchElementException', 184);
 function equals_14(a, b){
   return maskUndefined(a) === maskUndefined(b) || a != null && equals_Ljava_lang_Object__Z__devirtual$(a, b);
 }
@@ -17355,11 +17564,11 @@ function Random(){
 
 Random.displayName = 'java.util.Random.Random';
 defineProperties(Random, {'name':{'value':'java.util.Random.Random'}});
-defineClass(200, 1, {}, Random);
+defineClass(201, 1, {}, Random);
 _.seedhi = 0;
 _.seedlo = 0;
 var twoToTheXMinus24, twoToTheXMinus48, uniqueSeed = 0;
-var Ljava_util_Random_2_classLit = createForClass('java.util', 'Random', 200);
+var Ljava_util_Random_2_classLit = createForClass('java.util', 'Random', 201);
 function $get_7(this$static, index_0){
   checkArrayElementIndex(index_0, this$static.arrayList.array.length);
   return $get_4(this$static.arrayList, index_0);
@@ -17394,7 +17603,7 @@ function checkArrayElementIndex(index_0, size_0){
 
 checkArrayElementIndex.displayName = 'java.util.Vector.checkArrayElementIndex';
 defineProperties(checkArrayElementIndex, {'name':{'value':'java.util.Vector.checkArrayElementIndex'}});
-defineClass(190, 228, $intern_27);
+defineClass(191, 229, $intern_27);
 _.contains_0 = function contains_6(elem){
   return $indexOf_0(this.arrayList, elem, 0) != -1;
 }
@@ -17431,7 +17640,7 @@ _.toString_0 = function toString_20(){
 ;
 _.toString_0.displayName = 'java.util.Vector.toString';
 defineProperties(_.toString_0, {'name':{'value':'java.util.Vector.toString'}});
-var Ljava_util_Vector_2_classLit = createForClass('java.util', 'Vector', 190);
+var Ljava_util_Vector_2_classLit = createForClass('java.util', 'Vector', 191);
 function $peek(this$static){
   var sz;
   sz = this$static.arrayList.array.length;
@@ -17471,8 +17680,8 @@ function Stack(){
 
 Stack.displayName = 'java.util.Stack.Stack';
 defineProperties(Stack, {'name':{'value':'java.util.Stack.Stack'}});
-defineClass(191, 190, $intern_27, Stack);
-var Ljava_util_Stack_2_classLit = createForClass('java.util', 'Stack', 191);
+defineClass(192, 191, $intern_27, Stack);
+var Ljava_util_Stack_2_classLit = createForClass('java.util', 'Stack', 192);
 function $add_2(this$static, newElement){
   !this$static.builder?(this$static.builder = new StringBuilder_0(this$static.prefix)):$append_4(this$static.builder, this$static.delimiter);
   $append_3(this$static.builder, newElement);
@@ -17527,7 +17736,7 @@ function copy_0(src_0, srcOfs, dest, destOfs, len){
 
 copy_0.displayName = 'javaemul.internal.ArrayHelper.copy';
 defineProperties(copy_0, {'name':{'value':'javaemul.internal.ArrayHelper.copy'}});
-defineClass(283, 1, {});
+defineClass(284, 1, {});
 function stampJavaTypeInfo_1(array, referenceType){
   return getElementTypeCategory(referenceType) != 10 && stampJavaTypeInfo(getClass__Ljava_lang_Class___devirtual$(referenceType), referenceType.castableTypeMap, referenceType.__elementTypeId$, getElementTypeCategory(referenceType), array) , array;
 }
@@ -17695,16 +17904,16 @@ function unsafeCastToDouble(number){
 
 unsafeCastToDouble.displayName = 'javaemul.internal.JsUtils.unsafeCastToDouble';
 defineProperties(unsafeCastToDouble, {'name':{'value':'javaemul.internal.JsUtils.unsafeCastToDouble'}});
-defineClass(275, 1, {});
-defineClass(700, 1, {});
+defineClass(276, 1, {});
+defineClass(701, 1, {});
 function AbstractIntegerDistribution(rng){
   this.random = rng;
 }
 
 AbstractIntegerDistribution.displayName = 'org.apache.commons.math3.distribution.AbstractIntegerDistribution.AbstractIntegerDistribution';
 defineProperties(AbstractIntegerDistribution, {'name':{'value':'org.apache.commons.math3.distribution.AbstractIntegerDistribution.AbstractIntegerDistribution'}});
-defineClass(205, 1, {});
-var Lorg_apache_commons_math3_distribution_AbstractIntegerDistribution_2_classLit = createForClass('org.apache.commons.math3.distribution', 'AbstractIntegerDistribution', 205);
+defineClass(206, 1, {});
+var Lorg_apache_commons_math3_distribution_AbstractIntegerDistribution_2_classLit = createForClass('org.apache.commons.math3.distribution', 'AbstractIntegerDistribution', 206);
 function $sample(this$static){
   var max_0, r;
   max_0 = this$static.upper - this$static.lower + 1;
@@ -17734,10 +17943,10 @@ function UniformIntegerDistribution(rng, upper){
 
 UniformIntegerDistribution.displayName = 'org.apache.commons.math3.distribution.UniformIntegerDistribution.UniformIntegerDistribution';
 defineProperties(UniformIntegerDistribution, {'name':{'value':'org.apache.commons.math3.distribution.UniformIntegerDistribution.UniformIntegerDistribution'}});
-defineClass(206, 205, {}, UniformIntegerDistribution);
+defineClass(207, 206, {}, UniformIntegerDistribution);
 _.lower = 0;
 _.upper = 0;
-var Lorg_apache_commons_math3_distribution_UniformIntegerDistribution_2_classLit = createForClass('org.apache.commons.math3.distribution', 'UniformIntegerDistribution', 206);
+var Lorg_apache_commons_math3_distribution_UniformIntegerDistribution_2_classLit = createForClass('org.apache.commons.math3.distribution', 'UniformIntegerDistribution', 207);
 function MathArithmeticException(){
   ArithmeticException.call(this);
   new ExceptionContext;
@@ -17752,7 +17961,7 @@ function MathArithmeticException_0(){
 
 MathArithmeticException_0.displayName = 'org.apache.commons.math3.exception.MathArithmeticException.MathArithmeticException';
 defineProperties(MathArithmeticException_0, {'name':{'value':'org.apache.commons.math3.exception.MathArithmeticException.MathArithmeticException'}});
-defineClass(63, 74, $intern_4, MathArithmeticException, MathArithmeticException_0);
+defineClass(64, 74, $intern_4, MathArithmeticException, MathArithmeticException_0);
 _.getLocalizedMessage = function getLocalizedMessage_0(){
   return null;
 }
@@ -17765,7 +17974,7 @@ _.getMessage = function getMessage_1(){
 ;
 _.getMessage.displayName = 'org.apache.commons.math3.exception.MathArithmeticException.getMessage';
 defineProperties(_.getMessage, {'name':{'value':'org.apache.commons.math3.exception.MathArithmeticException.getMessage'}});
-var Lorg_apache_commons_math3_exception_MathArithmeticException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathArithmeticException', 63);
+var Lorg_apache_commons_math3_exception_MathArithmeticException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathArithmeticException', 64);
 function MathIllegalArgumentException(){
   IllegalArgumentException.call(this);
   new ExceptionContext;
@@ -17773,7 +17982,7 @@ function MathIllegalArgumentException(){
 
 MathIllegalArgumentException.displayName = 'org.apache.commons.math3.exception.MathIllegalArgumentException.MathIllegalArgumentException';
 defineProperties(MathIllegalArgumentException, {'name':{'value':'org.apache.commons.math3.exception.MathIllegalArgumentException.MathIllegalArgumentException'}});
-defineClass(198, 49, $intern_4);
+defineClass(199, 49, $intern_4);
 _.getLocalizedMessage = function getLocalizedMessage_1(){
   return null;
 }
@@ -17786,7 +17995,7 @@ _.getMessage = function getMessage_2(){
 ;
 _.getMessage.displayName = 'org.apache.commons.math3.exception.MathIllegalArgumentException.getMessage';
 defineProperties(_.getMessage, {'name':{'value':'org.apache.commons.math3.exception.MathIllegalArgumentException.getMessage'}});
-var Lorg_apache_commons_math3_exception_MathIllegalArgumentException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathIllegalArgumentException', 198);
+var Lorg_apache_commons_math3_exception_MathIllegalArgumentException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathIllegalArgumentException', 199);
 function $clinit_MathIllegalNumberException(){
   $clinit_MathIllegalNumberException = emptyMethod;
   valueOf_0(0);
@@ -17801,8 +18010,8 @@ function MathIllegalNumberException(){
 
 MathIllegalNumberException.displayName = 'org.apache.commons.math3.exception.MathIllegalNumberException.MathIllegalNumberException';
 defineProperties(MathIllegalNumberException, {'name':{'value':'org.apache.commons.math3.exception.MathIllegalNumberException.MathIllegalNumberException'}});
-defineClass(106, 198, $intern_4);
-var Lorg_apache_commons_math3_exception_MathIllegalNumberException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathIllegalNumberException', 106);
+defineClass(108, 199, $intern_4);
+var Lorg_apache_commons_math3_exception_MathIllegalNumberException_2_classLit = createForClass('org.apache.commons.math3.exception', 'MathIllegalNumberException', 108);
 function NumberIsTooSmallException(){
   NumberIsTooSmallException_0.call(this);
 }
@@ -17815,7 +18024,7 @@ function NumberIsTooSmallException_0(){
 
 NumberIsTooSmallException_0.displayName = 'org.apache.commons.math3.exception.NumberIsTooSmallException.NumberIsTooSmallException';
 defineProperties(NumberIsTooSmallException_0, {'name':{'value':'org.apache.commons.math3.exception.NumberIsTooSmallException.NumberIsTooSmallException'}});
-defineClass(69, 106, $intern_4);
+defineClass(69, 108, $intern_4);
 var Lorg_apache_commons_math3_exception_NumberIsTooSmallException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NumberIsTooSmallException', 69);
 function NotPositiveException(){
   $clinit_MathIllegalNumberException();
@@ -17824,8 +18033,8 @@ function NotPositiveException(){
 
 NotPositiveException.displayName = 'org.apache.commons.math3.exception.NotPositiveException.NotPositiveException';
 defineProperties(NotPositiveException, {'name':{'value':'org.apache.commons.math3.exception.NotPositiveException.NotPositiveException'}});
-defineClass(199, 69, $intern_4, NotPositiveException);
-var Lorg_apache_commons_math3_exception_NotPositiveException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NotPositiveException', 199);
+defineClass(200, 69, $intern_4, NotPositiveException);
+var Lorg_apache_commons_math3_exception_NotPositiveException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NotPositiveException', 200);
 function NotStrictlyPositiveException(){
   $clinit_MathIllegalNumberException();
   NumberIsTooSmallException_0.call(this);
@@ -17840,8 +18049,8 @@ function NotStrictlyPositiveException_0(){
 
 NotStrictlyPositiveException_0.displayName = 'org.apache.commons.math3.exception.NotStrictlyPositiveException.NotStrictlyPositiveException';
 defineProperties(NotStrictlyPositiveException_0, {'name':{'value':'org.apache.commons.math3.exception.NotStrictlyPositiveException.NotStrictlyPositiveException'}});
-defineClass(107, 69, $intern_4, NotStrictlyPositiveException, NotStrictlyPositiveException_0);
-var Lorg_apache_commons_math3_exception_NotStrictlyPositiveException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NotStrictlyPositiveException', 107);
+defineClass(109, 69, $intern_4, NotStrictlyPositiveException, NotStrictlyPositiveException_0);
+var Lorg_apache_commons_math3_exception_NotStrictlyPositiveException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NotStrictlyPositiveException', 109);
 function NumberIsTooLargeException(){
   $clinit_MathIllegalNumberException();
   MathIllegalNumberException.call(this);
@@ -17849,7 +18058,7 @@ function NumberIsTooLargeException(){
 
 NumberIsTooLargeException.displayName = 'org.apache.commons.math3.exception.NumberIsTooLargeException.NumberIsTooLargeException';
 defineProperties(NumberIsTooLargeException, {'name':{'value':'org.apache.commons.math3.exception.NumberIsTooLargeException.NumberIsTooLargeException'}});
-defineClass(83, 106, $intern_4, NumberIsTooLargeException);
+defineClass(83, 108, $intern_4, NumberIsTooLargeException);
 var Lorg_apache_commons_math3_exception_NumberIsTooLargeException_2_classLit = createForClass('org.apache.commons.math3.exception', 'NumberIsTooLargeException', 83);
 function ExceptionContext(){
   new ArrayList;
@@ -17879,8 +18088,8 @@ function $nextInt_0(this$static, n){
 
 $nextInt_0.displayName = 'org.apache.commons.math3.random.BitsStreamGenerator.$nextInt';
 defineProperties($nextInt_0, {'name':{'value':'org.apache.commons.math3.random.BitsStreamGenerator.$nextInt'}});
-defineClass(234, 1, {});
-var Lorg_apache_commons_math3_random_BitsStreamGenerator_2_classLit = createForClass('org.apache.commons.math3.random', 'BitsStreamGenerator', 234);
+defineClass(235, 1, {});
+var Lorg_apache_commons_math3_random_BitsStreamGenerator_2_classLit = createForClass('org.apache.commons.math3.random', 'BitsStreamGenerator', 235);
 function $setSeed_3(this$static, seed){
   var i, l;
   arraycopy(seed, 0, this$static.v, 0, $wnd.Math.min(seed.length, this$static.v.length));
@@ -17922,14 +18131,14 @@ function AbstractWell_0(seed){
 
 AbstractWell_0.displayName = 'org.apache.commons.math3.random.AbstractWell.AbstractWell';
 defineProperties(AbstractWell_0, {'name':{'value':'org.apache.commons.math3.random.AbstractWell.AbstractWell'}});
-defineClass(105, 234, {});
+defineClass(107, 235, {});
 _.index_0 = 0;
-var Lorg_apache_commons_math3_random_AbstractWell_2_classLit = createForClass('org.apache.commons.math3.random', 'AbstractWell', 105);
-function $$init_34(this$static){
+var Lorg_apache_commons_math3_random_AbstractWell_2_classLit = createForClass('org.apache.commons.math3.random', 'AbstractWell', 107);
+function $$init_35(this$static){
 }
 
-$$init_34.displayName = 'org.apache.commons.math3.random.RandomDataGenerator.$$init';
-defineProperties($$init_34, {'name':{'value':'org.apache.commons.math3.random.RandomDataGenerator.$$init'}});
+$$init_35.displayName = 'org.apache.commons.math3.random.RandomDataGenerator.$$init';
+defineProperties($$init_35, {'name':{'value':'org.apache.commons.math3.random.RandomDataGenerator.$$init'}});
 function $initRan(this$static, seed){
   this$static.rand = new Well19937c(seed);
 }
@@ -17956,9 +18165,9 @@ function RandomDataGenerator(){
 
 RandomDataGenerator.displayName = 'org.apache.commons.math3.random.RandomDataGenerator.RandomDataGenerator';
 defineProperties(RandomDataGenerator, {'name':{'value':'org.apache.commons.math3.random.RandomDataGenerator.RandomDataGenerator'}});
-defineClass(192, 1, {}, RandomDataGenerator);
+defineClass(193, 1, {}, RandomDataGenerator);
 _.rand = null;
-var Lorg_apache_commons_math3_random_RandomDataGenerator_2_classLit = createForClass('org.apache.commons.math3.random', 'RandomDataGenerator', 192);
+var Lorg_apache_commons_math3_random_RandomDataGenerator_2_classLit = createForClass('org.apache.commons.math3.random', 'RandomDataGenerator', 193);
 function $next_7(this$static, bits){
   var indexRm1, indexRm2, v0, vM1, vM2, vM3, z0, z1, z2, z3, z4;
   indexRm1 = this$static.iRm1[this$static.index_0];
@@ -17989,8 +18198,8 @@ function Well19937c(seed){
 
 Well19937c.displayName = 'org.apache.commons.math3.random.Well19937c.Well19937c';
 defineProperties(Well19937c, {'name':{'value':'org.apache.commons.math3.random.Well19937c.Well19937c'}});
-defineClass(197, 105, {}, Well19937c);
-var Lorg_apache_commons_math3_random_Well19937c_2_classLit = createForClass('org.apache.commons.math3.random', 'Well19937c', 197);
+defineClass(198, 107, {}, Well19937c);
+var Lorg_apache_commons_math3_random_Well19937c_2_classLit = createForClass('org.apache.commons.math3.random', 'Well19937c', 198);
 function gcd(p, q){
   var k, t, u, v;
   u = p;

@@ -1364,15 +1364,17 @@ function create_options_dlg()
     add_auto_save_warning(g_opt_dlg, autoSave.sel)
     add_dark_mode_option(g_opt_dlg)
     add_option_checkbox(g_opt_dlg, "Alternate opcode color", "opcode_alt_col", changed_alt_opcode_color)
-    add_option_checkbox(g_opt_dlg, "Registers pointers in memory view", "reg_in_mem", changed_reg_in_mem)
+    const show_ptrs = add_option_checkbox(g_opt_dlg, "Registers pointers in memory view", "reg_in_mem", changed_reg_in_mem)
+    const ptrs_box = add_div(g_opt_dlg, "opt_ptrs_box")
     const regs_area = []
     for(let i = 0; i < 4; ++i)
-        regs_area.push(add_div(g_opt_dlg, "opt_regs_area"))
+        regs_area.push(add_div(ptrs_box, "opt_regs_area"))
     for(let pos of regs_possibilites) {
         const addr_name = reg_name(pos[0]), seg_name = reg_name(pos[1])
         const obj = add_option_checkbox(regs_area[pos[2]], addr_name + ":" + seg_name, "reg_" + seg_name + "_" + addr_name, (v)=>{ enable_reg_ptr(v, pos[0], pos[1]) })
         obj.line.classList.add("opt_reg_line")
     }
+    add_custom_ptrs_option(ptrs_box, show_ptrs.inp)
     add_option_checkbox(g_opt_dlg, "Continue Forever (no max-round, only in debugger)", "no_max_round", changed_no_max_round)
 
 }
@@ -1455,9 +1457,13 @@ function make_reg_ptr(both_name, both_idx)
     obj.text_elem = add_div(obj.cont_elem, "reg_ptr_text")
     obj.text_elem.innerText = both_name
 
-    const count = Object.keys(reg_ptrs).length // TBD this can cause them to be on top of each other
+    // first free place, so that they don't start on top of each other
+    const used = Object.values(reg_ptrs).map((p)=>p.slot)
+    obj.slot = 0
+    while (used.includes(obj.slot))
+        ++obj.slot
     const start_x = 50;
-    const start_y = 30 + count * 40
+    const start_y = 30 + obj.slot * 40
 
     const set_pos = (rel_x, rel_y)=>{
         obj.cont_elem.style.left = rel_x + "px"
@@ -1500,18 +1506,136 @@ function enable_reg_ptr(v, seg, addr)
     const both_name = seg_name + ":" + addr_name
     const both_idx = addr | (seg << 8)
     j_reg_ptr_enabled(v, both_idx)
+    show_reg_ptr_elem(v, both_name, both_name, both_idx)
+}
+
+// the label in the memory view that the line starts from
+function show_reg_ptr_elem(v, key, text, idx)
+{
     if (v) {
-        if (reg_ptrs[both_name] === undefined)
-            reg_ptrs[both_name] = make_reg_ptr(both_name, both_idx)
-        reg_ptrs[both_name].cont_elem.style.display = g_reg_ptrs_enabled ? "initial":"none"
+        if (reg_ptrs[key] === undefined)
+            reg_ptrs[key] = make_reg_ptr(text, idx)
+        reg_ptrs[key].cont_elem.style.display = g_reg_ptrs_enabled ? "initial":"none"
     }
     else {
-        if (reg_ptrs[both_name] !== undefined) {
-            let obj = reg_ptrs[both_name]
+        if (reg_ptrs[key] !== undefined) {
+            let obj = reg_ptrs[key]
             obj.cont_elem.parentElement.removeChild(obj.cont_elem)
-            delete reg_ptrs[both_name]
+            delete reg_ptrs[key]
         }
     }
+}
+
+// ---- pointers that the user wrote, like DS:(BX + SI + 4) ----
+
+let custom_ptr_id_gen = 0x10000 // above all the both_idx of enable_reg_ptr()
+let g_custom_ptrs = []  // {id, text, on}
+
+function save_custom_ptrs()
+{
+    localStorage["opt_custom_ptrs"] = JSON.stringify(g_custom_ptrs.map((p)=>({text:p.text, on:p.on})))
+}
+
+function load_custom_ptrs()
+{
+    try {
+        const loaded = JSON.parse(localStorage["opt_custom_ptrs"] || "[]")
+        return loaded.filter((p)=>typeof p.text === "string" && j_check_custom_ptr(p.text) == null)
+    }
+    catch(e) {
+        console.error("failed loading pointers", e)
+        return []
+    }
+}
+
+function enable_custom_ptr(ptr, v)
+{
+    ptr.on = v
+    j_custom_ptr_enabled(v, ptr.id, ptr.text)
+    show_reg_ptr_elem(v, "custom_" + ptr.id, ptr.text, ptr.id)
+}
+
+// "ds:( bx+si + 4 )" -> "DS:(BX + SI + 4)"
+function format_ptr_text(s)
+{
+    return s.toUpperCase().replace(/\b0X/g, "0x")
+            .replace(/\s+/g, "")
+            .replace(/(\*\*|<<|>>|[+\-*\/%|&^])/g, " $1 ")
+            .replace(/(^|[(\[:]|[+\-*\/%|&^<>] ) ([+\-]) /g, "$1$2") // sign of a single value
+}
+
+function add_custom_ptrs_option(parent, show_ptrs_inp)
+{
+    const list = add_div(parent, "opt_ptr_list")
+    const form = add_elem(parent, "form", "opt_ptr_form")
+    const inp = add_elem(form, "input", "opt_ptr_input")
+    inp.type = "text"
+    inp.spellcheck = false
+    inp.autocomplete = "off"
+    inp.placeholder = "DS:(BX + SI + 4)"
+    inp.setAttribute("aria-label", "New pointer")
+    const add_btn = add_elem(form, "button", ["sc-btn", "opt_ptr_add"])
+    add_btn.type = "submit"
+    add_btn.innerText = "Add"
+    const error = add_div(parent, "opt_ptr_error")
+    error.setAttribute("role", "alert")
+
+    const set_error = (msg)=>{
+        error.innerText = msg
+        inp.classList.toggle("opt_ptr_bad", msg != "")
+    }
+
+    const add_ptr = (text, on)=>{
+        const ptr = {id:custom_ptr_id_gen++, text:text, on:false}
+        g_custom_ptrs.push(ptr)
+        const {line, inp:check} = add_checkbox_line(list, text)
+        line.classList.add("opt_ptr_line")
+        line.title = text
+        check.checked = on
+        check.addEventListener("change", ()=>{
+            enable_custom_ptr(ptr, check.checked)
+            save_custom_ptrs()
+        })
+        const del = add_elem(line, "button", "opt_ptr_del")
+        del.type = "button"
+        del.title = "Remove pointer"
+        del.setAttribute("aria-label", "Remove " + text)
+        del.addEventListener("click", ()=>{
+            if (ptr.on)
+                enable_custom_ptr(ptr, false)
+            g_custom_ptrs.splice(g_custom_ptrs.indexOf(ptr), 1)
+            list.removeChild(line)
+            save_custom_ptrs()
+        })
+        if (on)
+            enable_custom_ptr(ptr, true)
+    }
+
+    inp.addEventListener("input", ()=>{ set_error("") })
+    form.addEventListener("submit", (e)=>{
+        e.preventDefault()
+        const text = inp.value.trim()
+        if (text == "")
+            return
+        const problem = j_check_custom_ptr(text)
+        if (problem != null) {
+            set_error(problem)
+            return
+        }
+        const nice = format_ptr_text(text)
+        if (g_custom_ptrs.some((p)=>p.text == nice)) {
+            set_error("This pointer is already in the list")
+            return
+        }
+        if (!show_ptrs_inp.checked)
+            show_ptrs_inp.click() // it would not be visible otherwise
+        add_ptr(nice, true)
+        save_custom_ptrs()
+        inp.value = ""
+    })
+
+    for(let p of load_custom_ptrs())
+        add_ptr(p.text, !!p.on)
 }
 
 

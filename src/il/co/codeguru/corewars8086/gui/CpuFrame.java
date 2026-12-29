@@ -380,7 +380,7 @@ public class CpuFrame  implements CompetitionEventListener, MemoryEventListener 
 
 
 
-	private static class StateAccess implements ExpressionParser.IStateAccess {
+	static class StateAccess implements ExpressionParser.IStateAccess {
 		public CpuState state;
 		public RealModeMemoryImpl memory;
 

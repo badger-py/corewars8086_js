@@ -96,14 +96,23 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         public RegPtrInf(int _reg_idx, int _seg_idx) { reg_idx = _reg_idx; seg_idx = _seg_idx; }
         int elem_x, elem_y; // in untransformed canvas coordinates
         int reg_idx, seg_idx;
+        ExpressionParser.AddressNode expr = null; // for pointers the user wrote, instead of the registers above
     };
     private HashMap<Integer, RegPtrInf> m_reg_ptrs = new HashMap<Integer, RegPtrInf>();
     // counts how many times we're using each register (for register editing)
     private int[] m_reg_refcounts = new int[CpuState.REG_COUNT];
+    private int m_custom_ptr_count = 0;
+    private CpuFrame.StateAccess m_ptrStateAccess = new CpuFrame.StateAccess();
+    private ExpressionParser m_ptrParser = new ExpressionParser();
     String m_selectedPlayerLabel;
 
-    private String m_marginColor, m_fieldColor, m_gridColor, m_borderColor, m_labelColor;
-    private int m_gridStep = 32;
+    private static final int MIN_GRID_SPACING = 32; // css pixels, leaves place for the axis labels
+    private static final int MIN_CELL_FOR_LINES = 8; // css pixels
+
+    private String m_marginColor, m_borderColor, m_labelColor;
+    private String m_fieldColor, m_columnLineColor, m_rowLineColor, m_cellLineColor, m_ownedColumnLineColor, m_ownedRowLineColor;
+    private int m_gridStep = 16;
+    private boolean m_showCellLines = false; // lines between all cells, only when they are big enough
     private double m_dpr = 1; // screen pixels in a css pixel
 
     private boolean m_showContent = false;
@@ -149,6 +158,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
         //ctx.clip(m_memclip);
 
+        m_ptrParser.m_stateAccess = m_ptrStateAccess;
         m_dummyInput = (HTMLInputElement)DomGlobal.document.getElementById("warCanvasDummyInput");
         m_hoverCellInfo = (HTMLElement)DomGlobal.document.getElementById("hoverCellInfo");
 
@@ -261,8 +271,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 
         if (colorByte != -1) {
             color = ColorHolder.getInstance().getColor(colorByte, false, altColor);
-            ctx.fillStyle = FillStyleUnionType.of(color.toString());
-            fillCell(x, y);
+            fillOwnedCell(x, y, color);
         }
         else {
             // color remains null so that fill text would keep it gray
@@ -277,11 +286,15 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     private void paintEmptyCell(int x, int y) {
         ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
         fillCell(x, y);
-        ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
-        if (x > 0 && x % m_gridStep == 0)
-            ctx.fillRect(cellX(x), cellY(y), 1/(m_zrHscale*m_dpr), cellY(y+1) - cellY(y));
-        if (y > 0 && y % m_gridStep == 0)
-            ctx.fillRect(cellX(x), cellY(y), cellX(x+1) - cellX(x), 1/(m_zrVscale*m_dpr));
+        boolean isGridRow = y % m_gridStep == 0, isGridColumn = x % m_gridStep == 0;
+        if (y > 0 && (isGridRow || m_showCellLines)) {
+            ctx.fillStyle = FillStyleUnionType.of(isGridRow ? m_rowLineColor : m_cellLineColor);
+            fillRowLine(y, cellX(x), cellX(x+1) - cellX(x));
+        }
+        if (x > 0 && (isGridColumn || m_showCellLines)) {
+            ctx.fillStyle = FillStyleUnionType.of(isGridColumn ? m_columnLineColor : m_cellLineColor);
+            fillColumnLine(x, cellY(y), cellY(y+1) - cellY(y));
+        }
     }
 
     // The canvas has a pixel for every pixel of the screen, m_dpr of them for each css pixel.
@@ -313,26 +326,52 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         ctx.fillRect(left, top, cellX(x+1) - left, cellY(y+1) - top);
     }
 
-    private void paintGrid() {
-        ctx.fillStyle = FillStyleUnionType.of(m_gridColor);
-        for (int x = m_gridStep; x < BOARD_WIDTH; x += m_gridStep)
-            ctx.fillRect(cellX(x), 0, 1/(m_zrHscale*m_dpr), BOARD_HEIGHT_PX);
-        for (int y = m_gridStep; y < BOARD_HEIGHT; y += m_gridStep)
-            ctx.fillRect(0, cellY(y), BOARD_WIDTH_PX, 1/(m_zrVscale*m_dpr));
+    // cell that belongs to a warrior. Bytes in a row are continuous until zoomed in, rows are always separated
+    private void fillOwnedCell(int x, int y, Color color) {
+        ctx.fillStyle = FillStyleUnionType.of(color.toString());
+        fillCell(x, y);
+        if (m_showCellLines) {
+            ctx.fillStyle = FillStyleUnionType.of(m_ownedColumnLineColor);
+            fillColumnLine(x, cellY(y), cellY(y+1) - cellY(y));
+        }
+        ctx.fillStyle = FillStyleUnionType.of(m_ownedRowLineColor);
+        fillRowLine(y, cellX(x), cellX(x+1) - cellX(x));
     }
 
-    // how many cells between grid lines and axis labels, less when zoomed in
+    // lines are one screen pixel wide, at the start of the cell
+    private void fillColumnLine(int x, double top, double height) {
+        ctx.fillRect(cellX(x), top, 1/(m_zrHscale*m_dpr), height);
+    }
+    private void fillRowLine(int y, double left, double width) {
+        ctx.fillRect(left, cellY(y), width, 1/(m_zrVscale*m_dpr));
+    }
+
+    // same as paintEmptyCell() on all cells
+    private void paintEmptyBoard() {
+        ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
+        ctx.fillRect(0, 0, BOARD_WIDTH_PX, BOARD_HEIGHT_PX);
+
+        if (m_showCellLines) {
+            ctx.fillStyle = FillStyleUnionType.of(m_cellLineColor);
+            for (int x = 1; x < BOARD_WIDTH; ++x)
+                fillColumnLine(x, 0, BOARD_HEIGHT_PX);
+            for (int y = 1; y < BOARD_HEIGHT; ++y)
+                fillRowLine(y, 0, BOARD_WIDTH_PX);
+        }
+        ctx.fillStyle = FillStyleUnionType.of(m_rowLineColor);
+        for (int y = m_gridStep; y < BOARD_HEIGHT; y += m_gridStep)
+            fillRowLine(y, 0, BOARD_WIDTH_PX);
+        ctx.fillStyle = FillStyleUnionType.of(m_columnLineColor);
+        for (int x = m_gridStep; x < BOARD_WIDTH; x += m_gridStep)
+            fillColumnLine(x, 0, BOARD_HEIGHT_PX);
+    }
+
+    // how many cells between grid lines and axis labels, 0x10 when all the memory is visible and less when zoomed in
     private int calcGridStep() {
-        int rc = (int)m_zrVscale * DOT_SCALE;
-        if (rc >= 16)
-            return 2;
-        if (rc >= 8)
-            return 4;
-        if (rc >= 4)
-            return 8;
-        if (rc >= 2)
-            return 16;
-        return 32;
+        int step = 16;
+        while (step > 1 && step/2 * DOT_SIZE * m_zrHscale >= MIN_GRID_SPACING)
+            step /= 2;
+        return step;
     }
 
     // the colors are defined in theme.css
@@ -343,7 +382,11 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
     private void readThemeColors() {
         m_marginColor = themeColor("--map-margin");
         m_fieldColor = themeColor("--map-field");
-        m_gridColor = themeColor("--map-grid");
+        m_columnLineColor = themeColor("--map-column-line");
+        m_rowLineColor = themeColor("--map-row-line");
+        m_cellLineColor = themeColor("--map-cell-line");
+        m_ownedColumnLineColor = themeColor("--map-owned-column-line");
+        m_ownedRowLineColor = themeColor("--map-owned-row-line");
         m_borderColor = themeColor("--map-border");
         m_labelColor = themeColor("--map-label");
     }
@@ -371,8 +414,7 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         boolean altColor = m_alt_opcode_color && has_flag(x, y, FLAG_ALT_OPCODE_COL);
 	    Color color = ColorHolder.getInstance().getColor(colorByte, true, altColor);
 
-        ctx.fillStyle = FillStyleUnionType.of(color.toString());
-        fillCell(x, y);
+        fillOwnedCell(x, y, color);
         if (m_showContent)
             paintTextValue(x, y, color);
 
@@ -467,20 +509,67 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         m_indebug = false;
     }
 
-	private Color paintMemCellBack(int x, int y) {
+	// null if the cell doesn't belong to anyone
+	private Color getCellColor(int x, int y) {
+        int cellVal = data(x, y);
+        if (cellVal == EMPTY)
+            return null;
         byte flags = get_flags(x, y);
         boolean ipHere = (flags & FLAG_IP_HERE) != 0;
         boolean altColor = m_alt_opcode_color && ((flags & FLAG_ALT_OPCODE_COL) != 0);
-        int cellVal = data(x, y);
-        if (cellVal == -1)
-            return null;
-        Color col = ColorHolder.getInstance().getColor(cellVal, ipHere, altColor);
+        return ColorHolder.getInstance().getColor(cellVal, ipHere, altColor);
+    }
 
-        if (col != null) {
-            ctx.fillStyle = FillStyleUnionType.of(col.toString());
-            fillCell(x, y);
-        }
+	private Color paintMemCellBack(int x, int y) {
+        Color col = getCellColor(x, y);
+        if (col != null)
+            fillOwnedCell(x, y, col);
 	    return col;
+    }
+
+    // Same as fillOwnedCell() on all the cells that belong to warriors, but with much less calls to the
+    // canvas since this happens on every step when register pointers are shown
+    private void paintOwnedCells() {
+        for (int y = 0; y < BOARD_HEIGHT; y++) {
+            double top = cellY(y), height = cellY(y+1) - top;
+            int x = 0;
+            while (x < BOARD_WIDTH) {
+                Color col = getCellColor(x, y);
+                int start = x++;
+                if (col == null)
+                    continue;
+                while (x < BOARD_WIDTH && getCellColor(x, y) == col)
+                    ++x;
+                ctx.fillStyle = FillStyleUnionType.of(col.toString());
+                ctx.fillRect(cellX(start), top, cellX(x) - cellX(start), height);
+            }
+        }
+
+        ctx.fillStyle = FillStyleUnionType.of(m_ownedColumnLineColor);
+        for (int x = 0; m_showCellLines && x < BOARD_WIDTH; x++) {
+            int y = 0;
+            while (y < BOARD_HEIGHT) {
+                int start = y;
+                while (y < BOARD_HEIGHT && data(x, y) != EMPTY)
+                    ++y;
+                if (y > start)
+                    fillColumnLine(x, cellY(start), cellY(y) - cellY(start));
+                ++y;
+            }
+        }
+
+        ctx.fillStyle = FillStyleUnionType.of(m_ownedRowLineColor);
+        for (int y = 0; y < BOARD_HEIGHT; y++) {
+            int x = 0;
+            while (x < BOARD_WIDTH) {
+                int start = x;
+                while (x < BOARD_WIDTH && data(x, y) != EMPTY)
+                    ++x;
+                if (x > start)
+                    fillRowLine(y, cellX(start), cellX(x) - cellX(start));
+                ++x;
+            }
+        }
     }
 
     private static final class Rect {
@@ -499,15 +588,14 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
 	public void paint() {
         readThemeColors();
         m_gridStep = calcGridStep();
+        m_showCellLines = DOT_SIZE * m_zrHscale >= MIN_CELL_FOR_LINES;
 
 		ctx.fillStyle = FillStyleUnionType.of(m_marginColor);
         ctx.fillRect(0, 0, CANVAS_WIDTH + 1, CANVAS_HEIGHT + 1); // +1 to cover the last pixel when the size in screen pixels is rounded up
 
         saveAndEnter();
 
-        ctx.fillStyle = FillStyleUnionType.of(m_fieldColor);
-		ctx.fillRect(0, 0, BOARD_WIDTH_PX, BOARD_HEIGHT_PX);
-        paintGrid();
+        paintEmptyBoard();
 
         if (m_showContent) {
 		    //ctx.font = Integer.toString((int)(DOT_SIZE * m_zrHscale)) + "px monospace";
@@ -516,17 +604,13 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         }
 
 
-		for (int y = 0; y < BOARD_HEIGHT; y++)
-		{
-			for (int x = 0; x < BOARD_WIDTH; x++)
-			{
-                boolean textVisible = m_showContent && m_contentVisibleRect.isInside(x, y);
-                Color col = paintMemCellBack(x, y);
-                if (textVisible) {
-                    paintTextValue(x, y, col);
-                }
-			}
-		}
+        paintOwnedCells();
+        if (m_showContent) {
+            for (int y = 0; y < BOARD_HEIGHT; y++)
+                for (int x = 0; x < BOARD_WIDTH; x++)
+                    if (m_contentVisibleRect.isInside(x, y))
+                        paintTextValue(x, y, getCellColor(x, y));
+        }
 		//Console.log("textCount=" + Integer.toString(textVisCount));
 		if (m_showContent && m_intervalId != null)
 		    paintCursor(true);
@@ -623,9 +707,22 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
             if (rp == null)
                 continue;
 
-            short addr = state.getByIndex(rp.reg_idx);
-            short seg = state.getByIndex(rp.seg_idx);
-   
+            short addr, seg;
+            if (rp.expr != null) {
+                m_ptrStateAccess.state = state;
+                m_ptrStateAccess.memory = competition.getCurrentWar().getMemory();
+                try {
+                    addr = (short)rp.expr.offset.eval();
+                    seg = (rp.expr.seg != null) ? (short)rp.expr.seg.eval() : state.getDS();
+                } catch (Exception e) {
+                    continue; // doesn't point anywhere right now, like when dividing by a register that is 0
+                }
+            }
+            else {
+                addr = state.getByIndex(rp.reg_idx);
+                seg = state.getByIndex(rp.seg_idx);
+            }
+
             int addrInsideArena = RealModeAddress.linearAddress(seg, addr) - CodeEditor.CODE_ARENA_OFFSET;
             if (addrInsideArena < 0 || addrInsideArena > BOARD_LEN)
                 continue;
@@ -712,6 +809,8 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         $wnd.j_set_alt_opcode_color = $entry(function(a) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_set_alt_opcode_color(Z)(a) });
         $wnd.j_changed_reg_in_mem = $entry(function(a) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_changed_reg_in_mem(Z)(a) });
         $wnd.j_reg_ptr_elem_moved = $entry(function(a,b,c) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_reg_ptr_elem_moved(III)(a,b,c) });
+        $wnd.j_check_custom_ptr = $entry(function(s) { return that.@il.co.codeguru.corewars8086.gui.Canvas::j_check_custom_ptr(Ljava/lang/String;)(s) });
+        $wnd.j_custom_ptr_enabled = $entry(function(a,b,s) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_custom_ptr_enabled(ZILjava/lang/String;)(a,b,s) });
         $wnd.j_reg_ptr_enabled = $entry(function(a,b) { that.@il.co.codeguru.corewars8086.gui.Canvas::j_reg_ptr_enabled(ZI)(a,b) });
     }-*/;
 
@@ -805,12 +904,42 @@ public class Canvas extends JComponent<HTMLCanvasElement> {
         }
     }
 
+    // returns what's wrong with the expression or null if it's good
+    public String j_check_custom_ptr(String text) {
+        try {
+            m_ptrParser.parseAddress(text);
+            return null;
+        } catch (Exception e) {
+            return e.getMessage();
+        }
+    }
+
+    // ids are given by the js, different from the indices of the pointers in j_reg_ptr_enabled()
+    public void j_custom_ptr_enabled(boolean v, int id, String text) {
+        if (!v) {
+            if (m_reg_ptrs.remove(id) != null)
+                --m_custom_ptr_count;
+            paint();
+            return;
+        }
+        RegPtrInf rp = new RegPtrInf(0, 0);
+        try {
+            rp.expr = m_ptrParser.parseAddress(text);
+        } catch (Exception e) {
+            Console.error("bad pointer: " + e.getMessage()); // should not happen, checked before
+            return;
+        }
+        m_reg_ptrs.put(id, rp);
+        ++m_custom_ptr_count;
+        // paint is called when it's moved to position
+    }
+
     public void registerManullyChanged(int rindex)
     {
         if (!m_show_reg_ptrs)
             return;
         // is this register shown?
-        if (m_reg_refcounts[rindex] > 0) 
+        if (m_reg_refcounts[rindex] > 0 || m_custom_ptr_count > 0)
             paint();
     }
 

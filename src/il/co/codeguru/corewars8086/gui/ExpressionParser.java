@@ -147,6 +147,38 @@ public class ExpressionParser
         return result;
     }
 
+    public static class AddressNode {
+        public INode seg; // null if the expression doesn't have a segment
+        public INode offset;
+    }
+
+    /// Parse an address with an optional segment, for example "DS:(BX + SI + 4)" or "BX + 4".
+    /// Anything that's not a register or a number is an error, unlike in eval() where it's found only
+    /// when the value is needed.
+    /// @throw error if parsing fails.
+    ///
+    public AddressNode parseAddress(String expr) throws Exception {
+        index_ = 0;
+        expr_ = expr;
+        onlyRegisters_ = true;
+        try {
+            AddressNode result = new AddressNode();
+            result.offset = parseExpr();
+            if (getCharacter() == ':') {
+                index_++;
+                result.seg = result.offset;
+                result.offset = parseExpr();
+            }
+            if (!isEnd())
+                unexpected();
+            return result;
+        }
+        finally {
+            onlyRegisters_ = false;
+            stack_.clear();
+        }
+    }
+
     /// Get the integer value of a character.
    /* int eval(char c) {
         std::string expr(1, c);
@@ -215,6 +247,8 @@ public class ExpressionParser
     /// top of the stack has lower precedence.
     private Stack<OperatorValue> stack_ = new Stack<OperatorValue>();
     public IStateAccess m_stateAccess = null;
+    /// Fail on identifiers that are not a register
+    private boolean onlyRegisters_ = false;
 
     /// Exponentiation by squaring, x^n.
     private static int pow(int x, int n) {
@@ -365,7 +399,7 @@ public class ExpressionParser
 
 
 
-    private INode parseIdentifier() {
+    private INode parseIdentifier() throws Exception {
         StringBuilder sb = new StringBuilder();
         while(true) {
             char c = getCharacter();
@@ -381,6 +415,8 @@ public class ExpressionParser
         if (m_registers.contains(idup)) {
             return new RegisterNode(idup, m_stateAccess);
         }
+        if (onlyRegisters_)
+            throw new Exception("Unknown register \"" + ident + "\"");
         return new IdentifierNode(idup, m_stateAccess);
     }
 

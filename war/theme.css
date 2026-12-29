@@ -20,8 +20,12 @@
 
     /* read by Canvas.java */
     --map-margin: var(--bg);
-    --map-field: #0d1117;
-    --map-grid: #1d2530;
+    --map-field: #000000;
+    --map-column-line: #26303c;
+    --map-row-line: #171d25;
+    --map-cell-line: #11161c;
+    --map-owned-column-line: rgba(0, 0, 0, 0.2);
+    --map-owned-row-line: rgba(0, 0, 0, 0.6);
     --map-border: #8a94a3;
     --map-label: #667283;
 
@@ -127,7 +131,8 @@ input:disabled + .sc-btn:active,
 #debugBtnIn,
 #competeRunBtnIn,
 .pl_close_icon::before,
-.opt_close_btn::before {
+.opt_close_btn::before,
+.opt_ptr_del::before {
     content: "";
     display: block;
     flex: none;
@@ -474,7 +479,7 @@ input, select, textarea, .codearea:disabled {
 
 #hoverCellInfo { color: var(--muted); font-size: 13px; }
 .reg_ptr_cont { background: rgba(27, 33, 42, 0.92); border-color: #6b7a8e; border-radius: 6px; }
-.reg_ptr_text { height: auto; margin: 3px 7px; font: 13px monospace; }
+.reg_ptr_text { height: auto; max-width: 260px; margin: 3px 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px monospace; }
 
 /* ---------------- menu and dialogs ---------------- */
 
@@ -494,7 +499,60 @@ input, select, textarea, .codearea:disabled {
 .opt_select { height: 28px; }
 .opt_auto_save_sel { width: 180px; }
 .opt_checkbox { width: 16px; height: 16px; margin-right: 8px; }
-.opt_regs_area { margin-left: 24px; }
+.opt_ptrs_box {
+    margin: 9px 0 0 24px;
+    padding: 3px 12px 12px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.opt_regs_area { margin: 0; }
+.opt_ptr_list { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 6px; max-height: 170px; overflow: auto; }
+.opt_ptr_list:empty { padding-top: 0; }
+.opt_ptr_line { display: flex; align-items: center; margin: 0; padding: 0 4px 0 0; height: 28px; border-radius: 6px; }
+.opt_ptr_line:hover { background: var(--hover); }
+.opt_ptr_line > .opt_checkbox { flex: none; }
+.opt_ptr_line > .opt_check_label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 14px monospace;
+}
+.opt_ptr_del {
+    --icon: var(--icon-x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: var(--muted);
+    cursor: pointer;
+}
+.opt_ptr_del:hover { background: var(--error); color: var(--danger); }
+.opt_ptr_form { display: flex; gap: 8px; margin-top: 6px; }
+.opt_ptr_input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font: 14px monospace;
+}
+.opt_ptr_input::placeholder { color: var(--muted); opacity: 0.7; }
+.opt_ptr_input:focus { border-color: var(--accent); }
+.opt_ptr_input.opt_ptr_bad { border-color: var(--danger); }
+.opt_ptr_add { flex: none; width: auto; height: 32px; margin: 0; padding: 0 16px; cursor: pointer; }
+.opt_ptr_error { margin-top: 6px; color: var(--danger); font-size: 13px; overflow-wrap: anywhere; }
+.opt_ptr_error:empty { display: none; }
 .opt_auto_save_warn {
     position: static;
     display: block;
@@ -522,6 +580,7 @@ input, select, textarea, .codearea:disabled {
     color: var(--muted);
 }
 .opt_close_btn::before { width: 16px; height: 16px; }
+.opt_ptr_del::before { width: 14px; height: 14px; }
 .opt_close_btn:hover { background: var(--hover); color: var(--text); }
 
 .popupWin a { color: var(--accent); }
